@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
 <script>
 (function(){
   try {
@@ -450,11 +451,11 @@ dialog::backdrop{background:rgba(11,11,12,.65);backdrop-filter:blur(2px)}
           </form>
           <div class="grid2">
             <button class="btn" id="pasteListBtn">Colar lista</button>
-            <button class="btn" id="importCsvBtn">Importar CSV</button>
+            <button class="btn" id="importCsvBtn">Importação inteligente</button>
             <button class="btn" id="manage-classes-btn">Gerir turmas</button>
             <button class="btn danger" id="deleteAllStudentsBtn">Apagar todos</button>
           </div>
-          <input type="file" id="csvFileInput" accept=".csv" hidden>
+          <input type="file" id="csvFileInput" accept=".csv,.json,.txt,.pdf" hidden>
         </section>
         <section>
           <h3>Chamada do dia</h3>
@@ -626,6 +627,21 @@ dialog::backdrop{background:rgba(11,11,12,.65);backdrop-filter:blur(2px)}
   <label class="lbl" for="pasteTextarea">Um nome por linha. Linhas vazias e nomes repetidos são ignorados.</label>
   <textarea class="field" id="pasteTextarea" placeholder="Aluno 1&#10;Aluno 2"></textarea>
   <div class="actions"><button class="btn primary" id="confirmPasteButton">Adicionar alunos</button></div>
+</dialog>
+
+<dialog id="smartImportDlg" class="wide">
+  <div class="sheet-head">
+    <div>
+      <h2>Importação inteligente</h2>
+      <p class="muted" id="si-subtitle">Revise e confirme os dados antes de importar</p>
+    </div>
+    <button class="icon-btn" data-close aria-label="Fechar"><svg class="i"><use href="#i-x"/></svg></button>
+  </div>
+  <div id="si-body" class="stack"></div>
+  <div class="actions">
+    <button class="btn" data-close>Cancelar</button>
+    <button class="btn primary" id="si-confirm">Importar para a turma</button>
+  </div>
 </dialog>
 
 <dialog id="classDlg">
@@ -1086,6 +1102,175 @@ document.addEventListener('DOMContentLoaded', () => {
     if (/^\s*(nome|aluno|nome do aluno)\s*$/i.test(names[0] || '')) names.shift();
     toast(`${addNames(names)} aluno(s) importado(s).`);
   }
+
+  /* ---------- Importação Inteligente (CSV, JSON, TXT e PDF) ---------- */
+  let siState = { mode: 'names', names: [], headers: [], rows: [], nameCol: 0, statusCol: -1, noteCol: -1 };
+  const normTxt = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+
+  function detectDelimiter(text) {
+    const first = text.split(/\r?\n/).slice(0, 5).join('\n');
+    const c = (first.match(/,/g) || []).length;
+    const sc = (first.match(/;/g) || []).length;
+    const tb = (first.match(/\t/g) || []).length;
+    if (tb >= sc && tb >= c && tb > 0) return '\t';
+    if (sc >= c && sc > 0) return ';';
+    return ',';
+  }
+  function parseCsvLine(line, delim) {
+    const out = []; let cur = '', q = false;
+    for (let i = 0; i < line.length; i++) {
+      const ch = line[i];
+      if (ch === '"') {
+        if (q && line[i + 1] === '"') { cur += '"'; i++; }
+        else q = !q;
+      } else if (ch === delim && !q) { out.push(cur.trim()); cur = ''; }
+      else cur += ch;
+    }
+    out.push(cur.trim());
+    return out;
+  }
+  function mapStatus(val) {
+    const v = normTxt(val);
+    if (['p', 'presente', 'ok', '1', 'sim', 'compareceu'].includes(v)) return 'P';
+    if (['f', 'falta', 'ausente', '0', 'nao', 'a'].includes(v)) return 'F';
+    if (['j', 'justificado', 'justificativa', 'atestado', 'abono'].includes(v)) return 'J';
+    return '';
+  }
+  function renderSmartImportPreview() {
+    const body = $('#si-body');
+    if (siState.mode === 'csv') {
+      const opts = (sel) => `<option value="-1" ${sel === -1 ? 'selected' : ''}>— Ignorar —</option>` +
+        siState.headers.map((h, i) => `<option value="${i}" ${sel === i ? 'selected' : ''}>${esc(h || `Coluna ${i + 1}`)}</option>`).join('');
+      const sample = siState.rows.slice(0, 5);
+      body.innerHTML = `
+        <div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">
+          <div><label class="lbl" for="si-name-col">Coluna do Nome</label><select class="field" id="si-name-col">${opts(siState.nameCol)}</select></div>
+          <div><label class="lbl" for="si-status-col">Coluna da Situação (opcional)</label><select class="field" id="si-status-col">${opts(siState.statusCol)}</select></div>
+          <div><label class="lbl" for="si-note-col">Coluna de Observação (opcional)</label><select class="field" id="si-note-col">${opts(siState.noteCol)}</select></div>
+        </div>
+        <div class="diary" style="max-height:240px">
+          <table>
+            <thead><tr><th>Nome detectado</th><th>Situação (hoje)</th><th>Observação</th></tr></thead>
+            <tbody>${sample.map(r => `<tr>
+              <td style="text-align:left;padding:6px 10px">${esc(r[siState.nameCol] || '')}</td>
+              <td>${siState.statusCol >= 0 ? esc(mapStatus(r[siState.statusCol]) || r[siState.statusCol] || '—') : '—'}</td>
+              <td style="text-align:left;padding:6px 10px">${siState.noteCol >= 0 ? esc(r[siState.noteCol] || '') : '—'}</td>
+            </tr>`).join('')}</tbody>
+          </table>
+        </div>
+        <p class="muted">Total de linhas encontradas: <b>${siState.rows.length}</b>. As situações serão aplicadas na data atual da chamada (${br(dateVal())}).</p>`;
+      $('#si-name-col').onchange = e => { siState.nameCol = +e.target.value; renderSmartImportPreview(); };
+      $('#si-status-col').onchange = e => { siState.statusCol = +e.target.value; renderSmartImportPreview(); };
+      $('#si-note-col').onchange = e => { siState.noteCol = +e.target.value; renderSmartImportPreview(); };
+    } else {
+      body.innerHTML = `
+        <label class="lbl" for="si-names-area">Um nome por linha (edite ou remova o que não for aluno):</label>
+        <textarea class="field" id="si-names-area" style="min-height:220px">${esc(siState.names.join('\n'))}</textarea>
+        <p class="muted">Detectamos <b>${siState.names.length}</b> nome(s) no arquivo.</p>`;
+    }
+  }
+  function handleSmartCsv(text) {
+    const clean = text.replace(/^\ufeff/, '');
+    const lines = clean.split(/\r?\n/).filter(l => l.trim());
+    if (!lines.length) return toast('O arquivo CSV está vazio.', 'error');
+    const delim = detectDelimiter(clean);
+    const parsed = lines.map(l => parseCsvLine(l, delim));
+    const firstNorm = parsed[0].map(normTxt);
+    const nameRe = /(nome|aluno|estudante|discente|name|student)/;
+    const statusRe = /(status|situacao|presenca|falta|frequencia|attendance)/;
+    const noteRe = /(obs|nota|observacao|justificativa|comentario)/;
+    const hasHeader = firstNorm.some(h => nameRe.test(h) || statusRe.test(h) || noteRe.test(h));
+    const headers = hasHeader ? parsed[0] : parsed[0].map((_, i) => `Coluna ${i + 1}`);
+    const rows = hasHeader ? parsed.slice(1) : parsed;
+    let nameCol = hasHeader ? firstNorm.findIndex(h => nameRe.test(h)) : 0;
+    let statusCol = hasHeader ? firstNorm.findIndex(h => statusRe.test(h)) : -1;
+    let noteCol = hasHeader ? firstNorm.findIndex(h => noteRe.test(h)) : -1;
+    if (nameCol < 0) nameCol = 0;
+    siState = { mode: 'csv', headers, rows, nameCol, statusCol, noteCol, names: [] };
+    $('#si-subtitle').textContent = `CSV detectado (separador: ${delim === '\t' ? 'Tab' : `"${delim}"`})`;
+    renderSmartImportPreview();
+    openModal('#smartImportDlg');
+  }
+  function extractNamesFromJson(obj) {
+    const found = [];
+    const pick = arr => {
+      arr.forEach(item => {
+        if (typeof item === 'string' && item.trim()) found.push(item.trim());
+        else if (item && typeof item === 'object') {
+          const k = Object.keys(item).find(key => /(nome|name|fullname|aluno|estudante|student)/i.test(key));
+          if (k && typeof item[k] === 'string' && item[k].trim()) found.push(item[k].trim());
+        }
+      });
+    };
+    if (Array.isArray(obj)) pick(obj);
+    else if (obj && typeof obj === 'object') {
+      for (const v of Object.values(obj)) {
+        if (Array.isArray(v)) pick(v);
+        if (found.length) break;
+      }
+    }
+    return [...new Set(found)];
+  }
+  function handleSmartJson(text) {
+    let data;
+    try { data = JSON.parse(text); } catch { return toast('JSON inválido ou corrompido.', 'error'); }
+    const isBackup = data && Array.isArray(data.classes) && data.classes.length && data.classes.every(c => c && typeof c.name === 'string' && Array.isArray(c.students));
+    if (isBackup) {
+      return ask('Backup completo detectado', 'Este arquivo é um backup oficial do app. Deseja restaurar todos os dados?', 'Restaurar tudo', () => {
+        const { schedule, freqCard, ...rest } = data;
+        state = { ...state, ...rest };
+        state.classes.forEach(c => { if (!c.notes) c.notes = {}; });
+        state.activeClassId = active().id; save();
+        if (schedule) write(SCH_KEY, JSON.stringify(schedule));
+        if (freqCard && typeof freqCard === 'object') { fc = { ...fc, ...freqCard }; saveFc(); }
+        render(); renderSchedule(); renderFc(); toast('Backup restaurado.');
+      });
+    }
+    const names = extractNamesFromJson(data);
+    if (!names.length) return toast('Não encontramos nomes de alunos neste JSON.', 'error');
+    siState = { mode: 'names', names, headers: [], rows: [], nameCol: 0, statusCol: -1, noteCol: -1 };
+    $('#si-subtitle').textContent = 'JSON externo normalizado automaticamente';
+    renderSmartImportPreview();
+    openModal('#smartImportDlg');
+  }
+  async function handleSmartPdf(file) {
+    if (!window.pdfjsLib) return toast('Leitor de PDF indisponível (verifique a internet).', 'error');
+    toast('Lendo PDF...');
+    try {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      const pdfDoc = await window.pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
+      let fullText = '';
+      for (let i = 1; i <= pdfDoc.numPages; i++) {
+        const page = await pdfDoc.getPage(i);
+        const tc = await page.getTextContent();
+        fullText += tc.items.map(it => it.str).join('\n') + '\n';
+      }
+      const names = [...new Set(fullText.split(/\r?\n/)
+        .map(l => l.replace(/^\s*\d{1,3}[\.\)\-\s]+/, '').trim())
+        .filter(l => l.length >= 3 && l.length <= 60 && /[A-Za-zÀ-ÿ]/.test(l) && !/^(nome|aluno|turma|data|pagina|página|assinatura|sala|turno|presen)/i.test(l)))];
+      if (!names.length) return toast('Nenhum nome legível encontrado no PDF.', 'error');
+      siState = { mode: 'names', names, headers: [], rows: [], nameCol: 0, statusCol: -1, noteCol: -1 };
+      $('#si-subtitle').textContent = `PDF lido (${pdfDoc.numPages} página(s)) — revise os nomes`;
+      renderSmartImportPreview();
+      openModal('#smartImportDlg');
+    } catch {
+      toast('Não foi possível ler este PDF.', 'error');
+    }
+  }
+  async function smartImportFile(file) {
+    const ext = (file.name.split('.').pop() || '').toLowerCase();
+    closeTools();
+    if (ext === 'pdf') return handleSmartPdf(file);
+    const text = await file.text();
+    if (ext === 'json') return handleSmartJson(text);
+    if (ext === 'csv') return handleSmartCsv(text);
+    const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+    if (!lines.length) return toast('Arquivo vazio.', 'error');
+    siState = { mode: 'names', names: lines, headers: [], rows: [], nameCol: 0, statusCol: -1, noteCol: -1 };
+    $('#si-subtitle').textContent = 'Lista de texto detectada';
+    renderSmartImportPreview();
+    openModal('#smartImportDlg');
+  }
   async function share() {
     const c = active(), d = daily();
     const group = k => c.students.filter(s => d[s.id] === k).sort(byName).map(s => s.name);
@@ -1497,7 +1682,34 @@ document.addEventListener('DOMContentLoaded', () => {
     $('#pasteTextarea').value = ''; $('#pasteDlg').close(); toast(`${n} aluno(s) adicionado(s).`);
   };
   $('#importCsvBtn').onclick = () => $('#csvFileInput').click();
-  $('#csvFileInput').onchange = async e => { const f = e.target.files[0]; if (f) { importCsv(await f.text()); closeTools(); } e.target.value = ''; };
+  $('#csvFileInput').onchange = async e => { const f = e.target.files[0]; if (f) await smartImportFile(f); e.target.value = ''; };
+  $('#si-confirm').onclick = () => {
+    const c = active(), d = dateVal();
+    if (siState.mode === 'csv') {
+      if (siState.nameCol < 0) return toast('Selecione a coluna do Nome.', 'error');
+      const seen = new Map(c.students.map(s => [s.name.toLowerCase(), s]));
+      let added = 0, marked = 0;
+      siState.rows.forEach(r => {
+        const name = (r[siState.nameCol] || '').trim();
+        if (!name) return;
+        let stObj = seen.get(name.toLowerCase());
+        if (!stObj) { stObj = { id: uid(), name }; c.students.push(stObj); seen.set(name.toLowerCase(), stObj); added++; }
+        if (siState.statusCol >= 0) {
+          const st = mapStatus(r[siState.statusCol]);
+          if (st) { (c.history[d] ||= {})[stObj.id] = st; marked++; }
+        }
+        if (siState.noteCol >= 0 && r[siState.noteCol]?.trim()) {
+          (c.notes[d] ||= {})[stObj.id] = r[siState.noteCol].trim();
+        }
+      });
+      save(); render(); $('#smartImportDlg').close();
+      toast(`${added} aluno(s) adicionado(s)${marked ? `, ${marked} chamada(s) aplicada(s)` : ''}.`);
+    } else {
+      const n = addNames($('#si-names-area').value.split(/\r?\n/));
+      $('#smartImportDlg').close();
+      toast(`${n} aluno(s) importado(s).`);
+    }
+  };
   $('#deleteAllStudentsBtn').onclick = () => {
     const c = active(); if (!c.students.length) return toast('A turma já está vazia.');
     ask('Apagar todos os alunos?', `Os ${c.students.length} alunos desta turma sairão da lista.`, 'Apagar todos', () => {
