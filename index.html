@@ -3,42 +3,30 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f4f4f6" id="meta-theme-color">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Diário Pro">
+<meta name="theme-color" content="#1c1c1e" id="meta-theme">
 <title>Diário de Classe Pro</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%231c1c1e'/%3E%3Cpath fill='none' stroke='%23f5b800' stroke-width='11' stroke-linecap='round' stroke-linejoin='round' d='M25 52l18 18 32-36'/%3E%3C/svg%3E">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%231c1c1e'/%3E%3Cpath fill='none' stroke='%23f5b800' stroke-width='11' stroke-linecap='round' stroke-linejoin='round' d='M25 52l18 18 32-36'/%3E%3C/svg%3E">
-<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Di%C3%A1rio%20de%20Classe%20Pro%22%2C%22short_name%22%3A%22Di%C3%A1rio%20Pro%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%231c1c1e%22%2C%22theme_color%22%3A%22%23f5b800%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%200%20100%20100%27%253E%253Crect%2520width%3D%27100%27%2520height%3D%27100%27%2520rx%3D%2724%27%2520fill%3D%27%25231c1c1e%27%2F%253E%253Cpath%2520fill%3D%27none%27%2520stroke%3D%27%2523f5b800%27%2520stroke-width%3D%2711%27%2520stroke-linecap%3D%27round%27%2520stroke-linejoin%3D%27round%27%2520d%3D%27M25%2052l18%2018%2032-36%27%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22any%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23252528'/%3E%3Cpath fill='none' stroke='%23f5b800' stroke-width='11' stroke-linecap='round' stroke-linejoin='round' d='M25 52l18 18 32-36'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23252528'/%3E%3Cpath fill='none' stroke='%23f5b800' stroke-width='11' stroke-linecap='round' stroke-linejoin='round' d='M25 52l18 18 32-36'/%3E%3C/svg%3E">
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Di%C3%A1rio%20de%20Classe%20Pro%22%2C%22short_name%22%3A%22Di%C3%A1rio%20Pro%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%231c1c1e%22%2C%22theme_color%22%3A%22%231c1c1e%22%7D">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
 <script>
-(function(){
-  try {
-    var t = localStorage.getItem('theme');
-    var dark = t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches);
-    if (dark) {
-      document.documentElement.dataset.theme = 'dark';
-      var m = document.getElementById('meta-theme-color');
-      if (m) m.setAttribute('content', '#1c1c1e');
-    }
-  } catch (e) {}
-})();
+(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark'}catch(e){}})();
 </script>
 <style>
 :root{
-  --bg:#f4f4f6; --sheet:#ffffff; --sunk:#f8f8fa; --ink:#111111; --muted:#5f6672; --line:#e5e7eb;
-  --board:#1c1c1e; --board-2:#252528; --on-board:#ffffff; --chalk:#f5b800; --chalk-soft:#fef7db; --chalk-ink:#111111;
-  --p:#16a34a; --p-d:#15803d; --p-bg:#dcfce7;
-  --f:#dc2626; --f-d:#b91c1c; --f-bg:#fee2e2;
-  --j:#d97706; --j-d:#b45309; --j-bg:#fef3c7;
+  --bg:#f4f4f6; --sheet:#ffffff; --sunk:#ebebf0; --ink:#111111; --muted:#63636b; --line:#dcdce2;
+  --board:#252528; --board-2:#1c1c1e; --on-board:#f4f4f6; --chalk:#f5b800; --chalk-soft:#fff6d6; --chalk-ink:#111111;
+  --p:#16a34a; --p-d:#117a37; --p-bg:#dcfce7;
+  --f:#dc2626; --f-d:#a51b1b; --f-bg:#fee2e2;
+  --j:#d97706; --j-d:#a35704; --j-bg:#fef3c7;
+  --h:#7c3aed; --h-bg:#ede9fe;
   --edge:#d1d5db;
-  --lift:0 2px 6px rgba(17,17,17,.04),0 10px 24px -12px rgba(17,17,17,.10);
+  --lift:0 1px 0 rgba(255,255,255,.9) inset,0 3px 0 rgba(17,17,17,.06),0 10px 24px -10px rgba(17,17,17,.14);
+  --inset:inset 0 2px 4px rgba(17,17,17,.07),0 1px 0 rgba(255,255,255,.7);
   --display:'Bricolage Grotesque',system-ui,sans-serif;
   --body:'Atkinson Hyperlegible',system-ui,sans-serif;
   --nav:calc(68px + env(safe-area-inset-bottom));
@@ -48,8 +36,9 @@
   --bg:#1c1c1e; --sheet:#252528; --sunk:#2f2f33; --ink:#f4f4f6; --muted:#a8a8b3; --line:#3a3a3f;
   --board:#252528; --board-2:#1c1c1e; --chalk:#f5b800; --chalk-soft:#3d3210; --chalk-ink:#111111;
   --edge:#141416;
-  --p-bg:#0c2e1c; --f-bg:#3b1214; --j-bg:#3b2606;
-  --lift:0 2px 8px rgba(0,0,0,.3),0 12px 28px -12px rgba(0,0,0,.55);
+  --p-bg:#0c2e1c; --f-bg:#3b1214; --j-bg:#3b2606; --h-bg:#2e1065;
+  --lift:0 1px 0 rgba(255,255,255,.06) inset,0 3px 0 rgba(0,0,0,.35),0 12px 28px -10px rgba(0,0,0,.6);
+  --inset:inset 0 2px 5px rgba(0,0,0,.35),0 1px 0 rgba(255,255,255,.05);
   color-scheme:dark;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -64,63 +53,63 @@ button{cursor:pointer;border:0;background:none;touch-action:manipulation}
 svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;pointer-events:none}
 .muted{color:var(--muted);font-size:.875rem}
 
-/* Campos e botões */
-.field{width:100%;min-height:46px;padding:10px 14px;background:var(--sunk);border:1px solid var(--line);border-radius:14px;transition:border-color .15s,box-shadow .15s}
-.field:focus{border-color:var(--chalk);box-shadow:0 0 0 3px rgba(245,184,0,.22);outline:none}
+/* Campos e botões em relevo */
+.field{width:100%;min-height:46px;padding:10px 14px;background:var(--sunk);border:1px solid var(--line);border-radius:14px;box-shadow:var(--inset);transition:border-color .15s,box-shadow .15s}
+.field:focus{border-color:var(--chalk);box-shadow:var(--inset),0 0 0 3px rgba(245,184,0,.22);outline:none}
 textarea.field{min-height:160px;resize:vertical}
 label.lbl{display:block;font-size:.82rem;color:var(--muted);margin:0 0 4px;font-weight:700}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:14px;font-weight:700;background:var(--sheet);border:1px solid var(--line);box-shadow:0 2px 0 var(--edge);transition:transform .08s,box-shadow .08s,background .15s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:14px;font-weight:700;background:var(--sheet);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 3px 0 var(--edge),0 6px 12px -6px rgba(0,0,0,.18);transition:transform .08s,box-shadow .08s,background .15s}
 .btn:hover{background:var(--sunk)}
-.btn:active{transform:translateY(2px);box-shadow:0 0 0 var(--edge)}
-.btn.primary{background:var(--chalk);border-color:var(--chalk);color:#111111;box-shadow:0 2px 0 #c99600}
-.btn.primary:hover{background:#e5ac00}
-.btn.chalk{background:#111111;border-color:#111111;color:#f5b800;box-shadow:0 2px 0 #000000}
-:root[data-theme=dark] .btn.chalk{background:#2f2f33;border-color:#44444a;color:#f5b800}
+.btn:active{transform:translateY(3px);box-shadow:0 0 0 var(--edge)}
+.btn.primary{background:linear-gradient(180deg,#ffca1a,#f5b800);border-color:#d99e00;color:#111111;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 3px 0 #b88700,0 8px 16px -6px rgba(245,184,0,.45)}
+.btn.primary:hover{background:linear-gradient(180deg,#f5b800,#e5ac00)}
+.btn.chalk{background:linear-gradient(180deg,#262629,#141416);border-color:#0b0b0c;color:#f5b800;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 3px 0 #000000,0 8px 16px -6px rgba(0,0,0,.45)}
+:root[data-theme=dark] .btn.chalk{background:linear-gradient(180deg,#3a3a3f,#2a2a2e);border-color:#44444a;color:#f5b800;box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 3px 0 #111112}
 .btn.danger{color:var(--f)}
 :root[data-theme=dark] .btn.danger{color:#fca5a5}
-.btn.solid-danger{background:var(--f);border-color:var(--f);color:#fff;box-shadow:0 2px 0 var(--f-d)}
-.btn.ok{background:var(--p);border-color:var(--p);color:#fff;box-shadow:0 2px 0 var(--p-d)}
-.btn.warn{background:var(--j);border-color:var(--j);color:#fff;box-shadow:0 2px 0 var(--j-d)}
+.btn.solid-danger{background:linear-gradient(180deg,#ef4444,#dc2626);border-color:#b91c1c;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 3px 0 var(--f-d)}
+.btn.ok{background:linear-gradient(180deg,#22c55e,#16a34a);border-color:#15803d;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 3px 0 var(--p-d)}
+.btn.warn{background:linear-gradient(180deg,#f59e0b,#d97706);border-color:#b45309;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 3px 0 var(--j-d)}
 .btn.sm{min-height:36px;padding:6px 12px;font-size:.85rem;border-radius:10px}
-.icon-btn{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:12px;flex:none;transition:background .15s}
-.icon-btn:hover{background:rgba(156,163,175,.18)}
+.icon-btn{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:12px;flex:none;transition:background .15s}
+.icon-btn:hover{background:rgba(128,128,140,.18)}
 
 /* Estrutura principal */
 .shell{min-height:100dvh;padding-bottom:calc(var(--nav) + 84px)}
-.board{background:radial-gradient(110% 130% at 100% 0,rgba(245,184,0,.15) 0,transparent 55%),linear-gradient(180deg,#232326,#2d2d31);color:var(--on-board);padding:calc(12px + env(safe-area-inset-top)) 16px 20px;border-radius:0 0 28px 28px;box-shadow:var(--lift)}
+.board{background:radial-gradient(120% 140% at 0 0,#34343a 0,transparent 55%),var(--board);color:var(--on-board);padding:calc(12px + env(safe-area-inset-top)) 16px 20px;border-radius:0 0 28px 28px;box-shadow:inset 0 -5px 0 var(--board-2),var(--lift)}
 .top{display:flex;align-items:center;gap:4px}
 .class-pick{flex:1;min-width:0;display:flex;align-items:center}
-.class-pick select{appearance:none;-webkit-appearance:none;max-width:100%;min-width:0;border:0;background:transparent;color:inherit;font:800 1.7rem/1.2 var(--display);text-overflow:ellipsis;cursor:pointer;padding-right:4px}
-.class-pick select option{color:#111111;background:#fff;font:400 1rem var(--body)}
-.class-pick svg{margin-left:2px;opacity:.7}
-.meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.875rem;color:#d1d5db;margin-top:4px;cursor:pointer}
+.class-pick select{appearance:none;-webkit-appearance:none;max-width:100%;min-width:0;border:0;background:transparent;color:inherit;font:800 1.65rem/1.2 var(--display);text-overflow:ellipsis;cursor:pointer;padding-right:4px}
+.class-pick select option{color:#111;background:#fff;font:400 1rem var(--body)}
+.class-pick svg{margin-left:2px;opacity:.75}
+.meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.85rem;color:#c9c9d1;margin-top:2px;cursor:pointer}
 .meta b{color:#fff}
 .meta .clock{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--chalk);font-weight:700}
-.datebar{display:flex;align-items:center;gap:6px;margin-top:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:4px}
+.datebar{display:flex;align-items:center;gap:6px;margin-top:14px;background:var(--board-2);border-radius:14px;padding:4px;box-shadow:inset 0 2px 6px rgba(0,0,0,.35)}
 .datebar label{flex:1;position:relative;text-align:center;min-width:0;cursor:pointer}
 .datebar strong{display:block;font:600 1rem var(--display)}
-.datebar small{display:block;color:#c4c4cc;font-size:.75rem}
+.datebar small{display:block;color:#b4b4bd;font-size:.75rem}
 .datebar input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}
 .datebar label:focus-within{outline:3px solid var(--chalk);border-radius:10px}
-.meter{display:flex;height:8px;border-radius:9px;overflow:hidden;background:rgba(255,255,255,.12);margin-top:14px}
+.meter{display:flex;height:10px;border-radius:9px;overflow:hidden;background:rgba(0,0,0,.35);margin-top:14px}
 .meter i{display:block;height:100%;transition:width .3s}
-.tally{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
-.tally button{color:inherit;border-radius:14px;padding:6px 2px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);font-size:.72rem;line-height:1.2;transition:background .15s}
-.tally b{display:flex;justify-content:center;align-items:center;gap:6px;font:800 1.35rem var(--display);font-variant-numeric:tabular-nums}
+.tally{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.tally button{color:inherit;border-radius:12px;padding:6px 2px;border:1px solid rgba(255,255,255,.12);font-size:.72rem;line-height:1.2;transition:background .15s,color .15s}
+.tally b{display:flex;justify-content:center;align-items:center;gap:6px;font:800 1.3rem var(--display);font-variant-numeric:tabular-nums}
 .tally b::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--dot)}
-.tally button[aria-pressed=true]{background:var(--chalk);color:#111111;border-color:transparent}
+.tally button[aria-pressed=true]{background:var(--chalk);color:#111111;border-color:transparent;font-weight:700}
 .tally button[aria-pressed=true] b::before{background:#111111}
 
-.content{max-width:1180px;margin:0 auto;padding:14px 12px}
+.content{max-width:1200px;margin:0 auto;padding:14px 12px}
 
 /* Chamada */
-.search{position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0 10px;display:flex;gap:8px;align-items:center}
+.search{position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0 10px;display:flex;gap:8px}
 .search .wrap{position:relative;flex:1}
 .search .wrap svg{position:absolute;left:13px;top:12px;color:var(--muted)}
 .search input{padding-left:44px;background:var(--sheet)}
 .search select{width:auto;flex:none;background:var(--sheet)}
 .roll{list-style:none;display:grid;gap:10px}
-.student{background:var(--sheet);border-radius:16px;box-shadow:var(--lift);padding:12px;display:grid;gap:10px;border-left:6px solid var(--line);transition:outline-color .12s,transform .12s}
+.student{background:var(--sheet);border-radius:16px;border:1px solid var(--line);border-left:6px solid var(--line);box-shadow:var(--lift);padding:12px;display:grid;gap:10px;transition:outline-color .12s,transform .12s}
 .student.kb-active{outline:2px solid var(--chalk);outline-offset:2px}
 .student[data-s=P]{border-left-color:var(--p)}
 .student[data-s=F]{border-left-color:var(--f)}
@@ -128,25 +117,23 @@ label.lbl{display:block;font-size:.82rem;color:var(--muted);margin:0 0 4px;font-
 .who-row{display:flex;align-items:center;gap:6px;min-width:0}
 .who{display:flex;align-items:center;gap:10px;text-align:left;flex:1;min-width:0}
 .num{width:30px;height:30px;border-radius:9px;background:var(--sunk);display:grid;place-items:center;font-size:.8rem;color:var(--muted);flex:none;font-variant-numeric:tabular-nums;font-weight:700}
-.who span.n{flex:1;min-width:0;font-weight:700;font-size:1.03rem;overflow-wrap:anywhere}
-.who .note-badge{display:inline-flex;align-items:center;gap:4px;font-size:.72rem;background:var(--chalk-soft);color:#92400e;padding:2px 8px;border-radius:999px;font-weight:700;max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-:root[data-theme=dark] .who .note-badge{color:#fde68a}
-.note-btn{color:var(--muted)}
-.note-btn.has{color:var(--chalk)}
+.who span.n{flex:1;min-width:0;font-weight:700;font-size:1.02rem;overflow-wrap:anywhere}
+.who small.note-tag{display:block;font-size:.75rem;color:var(--j);font-weight:400;margin-top:2px}
+.note-btn{width:36px;height:36px;border-radius:10px;color:var(--muted)}
+.note-btn.has{color:var(--j);background:var(--j-bg)}
 .keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.key{min-height:46px;border-radius:12px;background:var(--sunk);border:1px solid var(--line);box-shadow:0 3px 0 var(--edge);font:800 1.05rem var(--display);color:var(--muted);transition:transform .08s,box-shadow .08s;display:flex;align-items:center;justify-content:center;gap:6px}
+.key{min-height:46px;border-radius:12px;background:var(--sunk);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 4px 0 var(--edge);font:800 1.05rem var(--display);color:var(--muted);transition:transform .08s,box-shadow .08s;display:flex;align-items:center;justify-content:center;gap:6px}
 .key small{font:400 .75rem var(--body)}
-.key:active,.key[aria-pressed=true]{transform:translateY(2px);box-shadow:0 1px 0 var(--edge)}
+.key:active,.key[aria-pressed=true]{transform:translateY(3px);box-shadow:0 1px 0 var(--edge)}
 .key[aria-pressed=true]{color:#fff;border-color:transparent}
-.key.P[aria-pressed=true]{background:var(--p);box-shadow:0 1px 0 var(--p-d)}
-.key.F[aria-pressed=true]{background:var(--f);box-shadow:0 1px 0 var(--f-d)}
-.key.J[aria-pressed=true]{background:var(--j);box-shadow:0 1px 0 var(--j-d)}
+.key.P[aria-pressed=true]{background:linear-gradient(180deg,#22c55e,#16a34a);box-shadow:0 1px 0 var(--p-d),inset 0 2px 5px rgba(0,0,0,.22)}
+.key.F[aria-pressed=true]{background:linear-gradient(180deg,#ef4444,#dc2626);box-shadow:0 1px 0 var(--f-d),inset 0 2px 5px rgba(0,0,0,.22)}
+.key.J[aria-pressed=true]{background:linear-gradient(180deg,#f59e0b,#d97706);box-shadow:0 1px 0 var(--j-d),inset 0 2px 5px rgba(0,0,0,.22)}
 .empty{text-align:center;padding:40px 20px;background:var(--sheet);border-radius:18px;border:2px dashed var(--line)}
 .empty p{margin:6px 0 16px}
-.kb-hint{display:none;font-size:.75rem;color:var(--muted);margin-bottom:8px}
 
-/* Ferramentas laterais / drawer mobile */
-.tools{position:fixed;left:0;right:0;bottom:0;z-index:30;max-height:86dvh;overflow:auto;background:var(--sheet);border-radius:24px 24px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.25);transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility .25s}
+/* Ferramentas */
+.tools{position:fixed;left:0;right:0;bottom:0;z-index:30;max-height:86dvh;overflow:auto;background:var(--sheet);border-radius:24px 24px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.35);transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility .25s}
 .tools.open{transform:none;visibility:visible}
 .tools section+section{margin-top:20px}
 .tools h3{margin-bottom:10px}
@@ -154,47 +141,48 @@ label.lbl{display:block;font-size:.82rem;color:var(--muted);margin:0 0 4px;font-
 .grid2 .btn{font-size:.86rem;justify-content:flex-start;padding-inline:12px;text-align:left;line-height:1.2}
 .add{display:flex;gap:8px;margin-bottom:10px}
 .sheet-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
-.scrim{position:fixed;inset:0;background:rgba(11,11,12,.6);backdrop-filter:blur(2px);z-index:25}
-.fab{position:fixed;right:16px;bottom:calc(var(--nav) + 14px);z-index:15;border-radius:18px;min-height:54px;padding-inline:20px;box-shadow:0 10px 24px -6px rgba(245,184,0,.5)}
+.scrim{position:fixed;inset:0;background:rgba(10,10,12,.6);z-index:25}
+.fab{position:fixed;right:16px;bottom:calc(var(--nav) + 14px);z-index:15;border-radius:18px;min-height:54px;padding-inline:18px}
 
 /* Navegação */
-.nav{position:fixed;bottom:0;left:0;right:0;z-index:20;display:grid;grid-template-columns:repeat(6,1fr);background:#232326;border-top:1px solid #35353a;padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px -8px rgba(0,0,0,.35)}
-.nav button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.66rem;color:#c4c4cc;padding:4px 0;border-radius:14px;min-height:54px;justify-content:center}
-.nav button svg{width:42px;height:26px;padding:3px 0;border-radius:20px}
-.nav button[aria-current=page]{color:#ffffff;font-weight:700}
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:20;display:grid;grid-template-columns:repeat(6,1fr);background:var(--board);color:#c9c9d1;border-top:1px solid rgba(255,255,255,.08);padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px -10px rgba(0,0,0,.4)}
+.nav button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.66rem;color:inherit;padding:4px 0;border-radius:12px;min-height:54px;justify-content:center;transition:color .15s}
+.nav button svg{width:40px;height:26px;padding:3px 0;border-radius:18px;transition:background .15s,color .15s}
+.nav button[aria-current=page]{color:#fff;font-weight:700}
 .nav button[aria-current=page] svg{background:var(--chalk);color:#111111}
 .brand{display:none}
 
-/* Cartões genéricos e Grade escolar */
+/* Cartões e Grade */
 .card{background:var(--sheet);border-radius:18px;box-shadow:var(--lift);padding:16px;border:1px solid var(--line)}
 .card + .card{margin-top:12px}
 .sch-top{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-bottom:14px}
 .sch-times{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.sch-times>div,.sch-times>label{background:var(--sunk);border-radius:12px;padding:8px 10px;font-size:.75rem;color:var(--muted);min-width:0;border:1px solid var(--line)}
+.sch-times>div,.sch-times>label{background:var(--sunk);border-radius:12px;padding:8px 10px;font-size:.75rem;color:var(--muted);min-width:0;box-shadow:var(--inset)}
 .sch-times b,.sch-times input{display:block;border:0;background:transparent;width:100%;min-width:0;font:800 1.05rem var(--display);color:var(--ink);min-height:28px;padding:0}
 .sch-times input{border-bottom:2px dotted var(--line);border-radius:0;cursor:pointer}
-.progress{height:10px;background:var(--sunk);border-radius:9px;overflow:hidden;margin-top:6px;border:1px solid var(--line)}
-.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--chalk),var(--p));transition:width .6s}
+.progress{height:10px;background:var(--sunk);border-radius:9px;overflow:hidden;margin-top:6px;box-shadow:var(--inset)}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--p),var(--chalk));transition:width .6s}
 .row-between{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
 .days{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:12px}
-.days button{min-height:46px;border-radius:14px;background:var(--sheet);border:1px solid var(--line);font:600 .95rem var(--display);position:relative}
-.days button[aria-selected=true]{background:var(--chalk);color:#111111;border-color:var(--chalk);box-shadow:0 3px 0 #c99600}
-.days button.today::after{content:"";position:absolute;bottom:5px;left:calc(50% - 3px);width:6px;height:6px;border-radius:50%;background:var(--ink)}
+.days button{min-height:46px;border-radius:14px;background:var(--sheet);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 3px 0 var(--edge);font:600 .95rem var(--display);position:relative;transition:transform .08s,box-shadow .08s}
+.days button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--edge)}
+.days button[aria-selected=true]{background:linear-gradient(180deg,#ffca1a,#f5b800);color:#111111;border-color:#d99e00;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 3px 0 #b88700}
+.days button.today::after{content:"";position:absolute;bottom:5px;left:calc(50% - 3px);width:6px;height:6px;border-radius:50%;background:var(--chalk)}
+.days button[aria-selected=true].today::after{background:#111111}
 .week{display:grid;gap:8px}
 .slot-time{font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums;line-height:1.3}
 .slot-time b{display:block;color:var(--ink);font-size:.95rem}
-.lesson{display:grid;grid-template-columns:58px 1fr;align-items:center;gap:12px;background:var(--sheet);border-radius:14px;padding:12px;box-shadow:var(--lift);border:2px solid transparent}
+.lesson{display:grid;grid-template-columns:58px 1fr;align-items:center;gap:12px;background:var(--sheet);border-radius:14px;padding:12px;box-shadow:var(--lift);border:2px solid var(--line)}
 .cell input{display:block;width:100%;border:0;background:transparent;border-radius:6px;text-overflow:ellipsis}
 .cell input:first-child{font:600 1.05rem var(--display)}
-.cell input+input{color:var(--muted);font-size:.9rem}
+.cell input+input{color:var(--muted);font-size:.88rem}
 .cell input:not([readonly]){background:var(--sunk);box-shadow:0 0 0 1px var(--line);padding:4px 6px;margin:3px 0}
-.now{border-color:var(--chalk)!important;background:var(--chalk-soft)!important}
+.now{border-color:var(--chalk)!important;background:var(--chalk-soft)!important;color:#111111}
+:root[data-theme=dark] .now{color:var(--ink)}
 .break{text-align:center;padding:10px;border-radius:14px;border:2px dashed var(--chalk);font-size:.9rem;background:var(--sheet)}
 .wk-table{display:none}
-
-/* Edição da grade */
 .tedit{display:grid;gap:6px;min-width:0}
-.tedit input,.brk-edit input{min-height:40px;width:100%;min-width:0;border:1px solid var(--line);background:var(--sunk);border-radius:10px;padding:4px 6px;font-size:.92rem}
+.tedit input,.brk-edit input{min-height:40px;width:100%;min-width:0;border:1px solid var(--line);background:var(--sunk);border-radius:10px;padding:4px 6px;font-size:.92rem;box-shadow:var(--inset)}
 .lesson.edit{grid-template-columns:minmax(0,1fr);gap:8px}
 .lesson-head{display:flex;gap:8px;align-items:center;justify-content:space-between;min-width:0}
 .lesson-head .tedit{grid-template-columns:repeat(2,minmax(0,1fr));flex:1}
@@ -204,67 +192,53 @@ label.lbl{display:block;font-size:.82rem;color:var(--muted);margin:0 0 4px;font-
 .brk-edit input{flex:1}
 .del-row{color:var(--f)}
 .addbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-input[data-label]{min-height:40px;width:100%;max-width:440px;min-width:0;border:1px solid var(--line);background:var(--sunk);border-radius:10px;padding:4px 10px;font-size:.95rem}
+input[data-label]{min-height:40px;width:100%;max-width:440px;min-width:0;border:1px solid var(--line);background:var(--sunk);border-radius:10px;padding:4px 10px;font-size:.92rem;box-shadow:var(--inset)}
 
 /* Cartão de Frequência Mensal */
-.fc-alert{background:var(--j-bg);border:1px solid var(--chalk);border-radius:18px;padding:14px 16px;margin-bottom:12px;display:flex;flex-direction:column;gap:10px}
-.fc-alert strong{font-family:var(--display);font-size:1rem;color:var(--ink)}
-.fc-grid{display:grid;grid-template-columns:1fr;gap:12px}
-.fc-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
-.fc-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-.fc-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:.78rem;font-weight:700;background:var(--sunk);border:1px solid var(--line)}
+.fc-alert{background:var(--j-bg);border:1px solid var(--j);border-radius:16px;padding:14px;margin-bottom:12px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--lift)}
+.fc-alert b{color:var(--ink)}
+.fc-fields{display:grid;grid-template-columns:1fr;gap:10px}
+.fc-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.fc-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.fc-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;font-size:.78rem;font-weight:700;background:var(--sunk);border:1px solid var(--line)}
 .fc-chip.P{background:var(--p-bg);color:var(--p-d);border-color:transparent}
 .fc-chip.A{background:var(--f-bg);color:var(--f-d);border-color:transparent}
 .fc-chip.V{background:var(--j-bg);color:var(--j-d);border-color:transparent}
-.fc-chip.H{background:var(--chalk-soft);color:#92400e;border-color:transparent}
-.fc-chip.W{background:var(--sunk);color:var(--muted)}
-:root[data-theme=dark] .fc-chip.P{color:#6ee7b7}
+.fc-chip.H{background:var(--h-bg);color:var(--h);border-color:transparent}
+:root[data-theme=dark] .fc-chip.P{color:#86efac}
 :root[data-theme=dark] .fc-chip.A{color:#fca5a5}
-:root[data-theme=dark] .fc-chip.V{color:#fcd34d}
-:root[data-theme=dark] .fc-chip.H{color:#fde68a}
-.fc-cols{display:grid;grid-template-columns:1fr;gap:10px}
+:root[data-theme=dark] .fc-chip.V{color:#fde68a}
+:root[data-theme=dark] .fc-chip.H{color:#c4b5fd}
+.fc-cols{display:grid;grid-template-columns:1fr;gap:8px}
 .fc-list{display:grid;gap:6px}
-.fc-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:var(--sunk);transition:background .15s,border-color .15s}
-.fc-row[data-status=P]{background:var(--p-bg);border-color:rgba(22,163,74,.35)}
-.fc-row[data-status=A]{background:var(--f-bg);border-color:rgba(239,68,68,.35)}
-.fc-row[data-status=V]{background:var(--j-bg);border-color:rgba(217,119,6,.35)}
-.fc-row[data-status=H]{background:var(--chalk-soft);border-color:rgba(245,184,0,.45)}
-.fc-row.today{outline:2px solid var(--chalk);outline-offset:1px}
-.fc-day{display:flex;align-items:center;gap:6px;min-width:64px;font-variant-numeric:tabular-nums}
-.fc-day b{font-family:var(--display);font-size:.95rem}
-.fc-day small{font-size:.72rem;text-transform:uppercase;color:var(--muted);font-weight:700}
-.fc-row select{min-height:36px;padding:4px 8px;border-radius:10px;border:1px solid var(--line);background:var(--sheet);font-size:.85rem;font-weight:700}
-.fc-row input{flex:1;min-width:110px;min-height:36px;padding:4px 10px;border-radius:10px;border:1px solid var(--line);background:var(--sheet);font-size:.85rem}
+.fc-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:var(--sunk);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 0 rgba(0,0,0,.06);transition:background .15s,border-color .15s}
+.fc-row[data-st=P]{background:var(--p-bg);border-color:rgba(22,163,74,.28)}
+.fc-row[data-st=A]{background:var(--f-bg);border-color:rgba(220,38,38,.28)}
+.fc-row[data-st=V]{background:var(--j-bg);border-color:rgba(217,119,6,.28)}
+.fc-row[data-st=H]{background:var(--h-bg);border-color:rgba(124,58,237,.28)}
+.fc-row.today{outline:2px solid var(--chalk)}
+.fc-day{min-width:56px;font-weight:800;font-size:.88rem;font-variant-numeric:tabular-nums}
+.fc-day small{color:var(--muted);font-weight:700;margin-left:4px;text-transform:uppercase;font-size:.7rem}
+.fc-sel{min-height:36px;border-radius:10px;border:1px solid var(--line);background:var(--sheet);padding:4px 8px;font-size:.82rem;font-weight:700;cursor:pointer}
+.fc-rub{flex:1;min-width:110px;min-height:36px;border-radius:10px;border:1px solid var(--line);background:var(--sheet);padding:4px 10px;font-size:.82rem}
 
-/* Alert box (backup / relatório) */
-.info-banner{background:var(--chalk-soft);border:1px solid var(--chalk);border-radius:14px;padding:10px 14px;font-size:.85rem;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;color:#78350f}
-:root[data-theme=dark] .info-banner{color:#fde68a}
-.warn-banner{background:var(--f-bg);border:1px solid var(--f);border-radius:14px;padding:12px 14px;font-size:.85rem;margin-bottom:14px;color:var(--f-d)}
-:root[data-theme=dark] .warn-banner{color:#fca5a5}
-.storage-meter{background:var(--sunk);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:.82rem;margin-top:10px}
-
-/* Modais */
-dialog{margin:auto auto 0;width:100%;max-width:100%;max-height:90dvh;border:0;border-radius:24px 24px 0 0;background:var(--sheet);color:var(--ink);padding:18px 16px calc(20px + env(safe-area-inset-bottom));overflow:auto;box-shadow:0 -10px 50px rgba(0,0,0,.35)}
-dialog[open]{animation:up .2s ease-out}
-dialog::backdrop{background:rgba(11,11,12,.65);backdrop-filter:blur(2px)}
-@keyframes up{from{transform:translateY(24px);opacity:0}}
+/* Janelas / Modais */
+dialog{margin:auto auto 0;width:100%;max-width:100%;max-height:90dvh;border:0;border-radius:24px 24px 0 0;background:var(--sheet);color:var(--ink);padding:18px 16px calc(20px + env(safe-area-inset-bottom));overflow:auto;box-shadow:0 -10px 50px rgba(0,0,0,.4)}
+dialog[open]{animation:up .22s ease-out}
+dialog::backdrop{background:rgba(10,10,12,.62)}
+@keyframes up{from{transform:translateY(30px);opacity:0}}
 .actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
 .actions .btn{flex:1}
 .stack{display:grid;gap:12px}
 .rows{list-style:none;border:1px solid var(--line);border-radius:14px;overflow:auto;max-height:38dvh}
 .rows li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;min-height:48px}
 .rows li+li{border-top:1px solid var(--line)}
-.pill{padding:3px 12px;border-radius:30px;font-size:.8rem;font-weight:700}
-.pill.P{background:var(--p-bg);color:var(--p-d)}
-.pill.F{background:var(--f-bg);color:var(--f-d)}
-.pill.J{background:var(--j-bg);color:var(--j-d)}
-:root[data-theme=dark] .pill.P{color:#6ee7b7}
-:root[data-theme=dark] .pill.F{color:#fca5a5}
-:root[data-theme=dark] .pill.J{color:#fcd34d}
-.donut-wrap{display:flex;gap:20px;align-items:center;margin-bottom:16px}
-.donut{width:132px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;flex:none}
-.donut div{width:96px;aspect-ratio:1;border-radius:50%;background:var(--sheet);display:grid;place-content:center;text-align:center;font-size:.75rem;color:var(--muted)}
-.donut b{font:800 1.6rem var(--display);color:var(--ink)}
+.pill{padding:3px 10px;border-radius:30px;font-size:.78rem;font-weight:700}
+.pill.P{background:var(--p-bg)}.pill.F{background:var(--f-bg)}.pill.J{background:var(--j-bg)}
+.donut-wrap{display:flex;gap:20px;align-items:center;margin-bottom:14px}
+.donut{width:124px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;flex:none}
+.donut div{width:88px;aspect-ratio:1;border-radius:50%;background:var(--sheet);display:grid;place-content:center;text-align:center;font-size:.72rem;color:var(--muted)}
+.donut b{font:800 1.5rem var(--display);color:var(--ink)}
 .legend{list-style:none;display:grid;gap:6px}
 .freq{flex:1;min-width:0}
 .freq .bar{height:6px;border-radius:6px;background:var(--sunk);margin-top:5px;overflow:hidden}
@@ -272,75 +246,74 @@ dialog::backdrop{background:rgba(11,11,12,.65);backdrop-filter:blur(2px)}
 .freq.low .bar i{background:var(--f)}
 .month{display:flex;align-items:center;gap:6px;justify-content:space-between;margin-bottom:10px}
 .diary{overflow:auto;max-height:56dvh;border:1px solid var(--line);border-radius:14px}
-.diary table{border-collapse:separate;border-spacing:0;font-size:.85rem;width:100%}
+.diary table{border-collapse:separate;border-spacing:0;font-size:.84rem;width:100%}
 .diary th,.diary td{border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-width:38px;height:38px;text-align:center;background:var(--sheet)}
-.diary thead th{position:sticky;top:0;background:var(--sunk);z-index:2;line-height:1.1;font-size:.75rem;padding:4px}
-.diary th:first-child{position:sticky;left:0;z-index:3;text-align:left;padding:0 10px;min-width:128px;max-width:140px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.diary thead th{position:sticky;top:0;background:var(--sunk);z-index:2;line-height:1.1;font-size:.72rem;padding:4px}
+.diary th:first-child{position:sticky;left:0;z-index:3;text-align:left;padding:0 10px;min-width:124px;max-width:124px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .diary tbody th{z-index:1}
 .diary td button{width:100%;height:38px;font-weight:700;color:var(--muted)}
 .diary td[data-s=P]{background:var(--p)}.diary td[data-s=F]{background:var(--f)}.diary td[data-s=J]{background:var(--j)}
 .diary td[data-s=P] button,.diary td[data-s=F] button,.diary td[data-s=J] button{color:#fff}
 .diary .we{background:var(--sunk)}
-.check{display:flex;gap:10px;align-items:center;min-height:44px}
+.check{display:flex;gap:10px;align-items:center;min-height:42px}
 .check input{width:20px;height:20px;accent-color:var(--chalk)}
+.imp-table{overflow:auto;max-height:220px;border:1px solid var(--line);border-radius:12px;margin-top:10px}
+.imp-table table{width:100%;border-collapse:collapse;font-size:.82rem}
+.imp-table th,.imp-table td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}
+.imp-table th{background:var(--sunk);position:sticky;top:0}
 
-/* Toast & Login */
-.toast{position:fixed;inset:auto 12px calc(var(--nav) + 80px) 12px;margin:auto;width:fit-content;max-width:calc(100% - 24px);background:#252528;color:#fff;border:1px solid #3a3a3f;border-radius:16px;padding:6px 8px 6px 16px;min-height:46px;display:none;align-items:center;gap:12px;z-index:60;box-shadow:var(--lift)}
+.toast{position:fixed;inset:auto 12px calc(var(--nav) + 80px) 12px;margin:auto;width:fit-content;max-width:calc(100% - 24px);background:#252528;color:#fff;border:1px solid #3a3a3f;border-radius:14px;padding:6px 8px 6px 16px;min-height:48px;display:none;align-items:center;gap:12px;z-index:60;box-shadow:var(--lift)}
 .toast.show{display:flex}
-.toast.error{background:#b91c1c;border-color:#dc2626}
+.toast.error{background:#991b1b;border-color:#dc2626}
 .toast button{color:var(--chalk);font-weight:700;min-height:36px;padding:0 10px}
 
-.login{min-height:100dvh;display:grid;place-items:center;padding:20px;background:radial-gradient(120% 140% at 100% 0,rgba(245,184,0,.18) 0,transparent 55%),#232326}
+.login{min-height:100dvh;display:grid;place-items:center;padding:20px;background:var(--board-2)}
 .login form{width:100%;max-width:360px;display:grid;gap:14px}
-.login h1{font-size:1.8rem}
-#login-error{color:var(--f);min-height:1.4em;font-weight:700}
-:root[data-theme=dark] #login-error{color:#fca5a5}
+.login h1{font-size:1.75rem}
+#login-error{color:var(--f);min-height:1.2em;font-weight:700;font-size:.9rem}
 
 @media (min-width:640px){
-  dialog{margin:auto;width:min(560px,92vw);border-radius:22px;padding:24px}
+  dialog{margin:auto;width:min(580px,92vw);border-radius:22px;padding:24px}
   dialog.wide{width:min(1100px,94vw)}
   .actions .btn{flex:none}
   .student{grid-template-columns:1fr 300px;align-items:center}
-  .fc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fc-fields{grid-template-columns:1fr 1fr}
+  .fc-fields .span2{grid-column:1/-1}
 }
 @media (min-width:1024px){
-  .shell{padding:0 0 40px 228px}
-  .nav{top:0;right:auto;width:228px;display:flex;flex-direction:column;gap:6px;padding:20px 12px;border-top:0;border-right:1px solid #35353a}
-  .nav button{flex-direction:row;justify-content:flex-start;gap:12px;font-size:.98rem;padding:0 14px;min-height:48px}
-  .nav button svg{width:24px;height:24px;padding:0;background:none!important}
+  .shell{padding:0 0 40px 220px}
+  .nav{top:0;right:auto;width:220px;display:flex;flex-direction:column;gap:4px;padding:20px 12px;border-top:0;border-right:1px solid rgba(255,255,255,.08)}
+  .nav button{flex-direction:row;justify-content:flex-start;gap:12px;font-size:.96rem;padding:0 14px;min-height:48px}
+  .nav button svg{width:22px;height:22px;padding:0;background:none!important}
   .nav button[aria-current=page]{background:var(--chalk);color:#111111}
   .nav [data-nav=more],.fab,.scrim,.tools-close{display:none!important}
-  .brand{display:block;font:800 1.2rem var(--display);padding:0 12px 18px;color:#ffffff}
+  .brand{display:block;font:800 1.2rem var(--display);padding:0 14px 18px;color:#fff}
+  .brand span{color:var(--chalk)}
   .board{margin:16px 24px 0;border-radius:24px;padding:20px 24px 22px}
-  .hero{display:grid;grid-template-columns:minmax(260px,340px) 1fr;gap:0 24px;align-items:end}
+  .hero{display:grid;grid-template-columns:minmax(260px,330px) 1fr;gap:0 24px;align-items:end}
   .hero .meter,.hero .tally{grid-column:1/-1}
   .content{padding:18px 24px}
-  .att{display:grid;grid-template-columns:1fr 310px;gap:20px;align-items:start}
+  .att{display:grid;grid-template-columns:1fr 318px;gap:20px;align-items:start}
   .tools{position:sticky;top:16px;transform:none;visibility:visible;max-height:calc(100dvh - 32px);border-radius:18px;box-shadow:var(--lift);border:1px solid var(--line);z-index:1;padding:18px}
   .sch-top{grid-template-columns:1fr 1fr;align-items:center}
   .days,.day-list{display:none}
   .wk-table{display:block;overflow-x:auto;background:var(--sheet);border-radius:18px;box-shadow:var(--lift);border:1px solid var(--line);padding:8px}
   .wk-table table{width:100%;border-collapse:separate;border-spacing:6px;table-layout:fixed;min-width:680px}
-  .wk-table th{font:600 1rem var(--display);padding:6px}
+  .wk-table th{font:600 .95rem var(--display);padding:6px}
   .wk-table th:first-child{width:84px}
   .wk-table th.today{background:var(--chalk);color:#111111;border-radius:10px}
   .wk-table td{background:var(--sunk);border-radius:12px;padding:10px 6px;text-align:center;border:2px solid transparent}
   .wk-table .cell input{text-align:center}
-  .fc-cols{grid-template-columns:1fr 1fr;gap:14px}
-  .kb-hint{display:block}
+  .wk-table .cell input:first-child{font-size:.95rem}
+  .fc-cols{grid-template-columns:1fr 1fr;gap:12px}
+}
+@media print{
+  .nav,.board,.tools,.fab,.scrim,.toast,dialog,.search,.fc-actions,.fc-alert,#sch-addbar{display:none!important}
+  .shell{padding:0!important}
+  body{background:#fff!important;color:#000!important}
+  .card,.student,.lesson,.fc-row{box-shadow:none!important;border:1px solid #ccc!important;break-inside:avoid}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-
-/* Impressão offline (fallback para PDF) */
-@media print{
-  body{background:#fff!important;color:#111!important}
-  .nav,.tools,.fab,.scrim,.search,.toast,.icon-btn,.datebar button,.actions,.addbar,.fc-actions,.kb-hint{display:none!important}
-  .shell{padding:0!important}
-  .board{background:#fff!important;color:#111!important;border-bottom:2px solid #111;border-radius:0!important;box-shadow:none!important}
-  .card,.student{box-shadow:none!important;border:1px solid #d1d5db!important;break-inside:avoid}
-  #print-area{display:block!important}
-}
-#print-area{display:none}
 </style>
 </head>
 <body>
@@ -348,7 +321,7 @@ dialog::backdrop{background:rgba(11,11,12,.65);backdrop-filter:blur(2px)}
 <svg xmlns="http://www.w3.org/2000/svg" hidden>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10"/></symbol>
   <symbol id="i-grid" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
-  <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M8 15h4M15 15h1"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></symbol>
   <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
   <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
   <symbol id="i-more" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
@@ -358,28 +331,29 @@ dialog::backdrop{background:rgba(11,11,12,.65);backdrop-filter:blur(2px)}
   <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
   <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
   <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
-  <symbol id="i-note" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
 </svg>
 
+<!-- Tela de Login -->
 <main class="login" id="login-screen" hidden>
   <form id="login-form" class="card">
-    <h1>Diário de Classe Pro</h1>
-    <div>
-      <label class="lbl" for="login-password">Senha de acesso</label>
-      <input class="field" type="password" id="login-password" autocomplete="current-password" placeholder="Padrão: 1234">
-    </div>
-    <button class="btn primary" type="submit">Entrar</button>
+    <h1>Diário de Classe <span style="color:var(--chalk)">Pro</span></h1>
+    <p class="muted">Senha padrão inicial: <b>1234</b></p>
+    <div><label class="lbl" for="login-password">Senha de acesso</label><input class="field" type="password" id="login-password" autocomplete="current-password"></div>
+    <button class="btn primary">Entrar</button>
     <p id="login-error" role="alert"></p>
-    <p class="muted" style="text-align:center;font-size:.8rem">Senha padrão: <b>1234</b></p>
   </form>
 </main>
 
+<!-- App Principal -->
 <div class="shell" id="app" hidden>
   <nav class="nav" aria-label="Principal">
-    <div class="brand">Diário de Classe Pro</div>
+    <div class="brand">Diário <span>Pro</span></div>
     <button data-nav="attendance" aria-current="page"><svg class="i"><use href="#i-check"/></svg>Chamada</button>
     <button data-nav="schedule"><svg class="i"><use href="#i-grid"/></svg>Grade</button>
     <button data-nav="freqcard"><svg class="i"><use href="#i-card"/></svg>Cartão</button>
@@ -390,16 +364,13 @@ dialog::backdrop{background:rgba(11,11,12,.65);backdrop-filter:blur(2px)}
 
   <header class="board">
     <div class="top">
-      <div class="class-pick">
-        <select id="class-selector" aria-label="Turma"></select>
-        <svg class="i"><use href="#i-down"/></svg>
-      </div>
-      <button class="icon-btn" id="edit-class-btn" aria-label="Editar dados da turma" title="Editar turma"><svg class="i"><use href="#i-edit"/></svg></button>
-      <button class="icon-btn" id="theme-toggle" aria-label="Alternar tema claro e escuro" title="Tema"><svg class="i"><use href="#i-moon"/></svg></button>
-      <button class="icon-btn" id="logout-btn" aria-label="Bloquear o app" title="Bloquear"><svg class="i"><use href="#i-lock"/></svg></button>
+      <div class="class-pick"><select id="class-selector" aria-label="Turma"></select><svg class="i"><use href="#i-down"/></svg></div>
+      <button class="icon-btn" id="edit-class-btn" aria-label="Editar turma" title="Editar turma"><svg class="i"><use href="#i-edit"/></svg></button>
+      <button class="icon-btn" id="theme-toggle" aria-label="Alternar tema" title="Alternar tema"><svg class="i"><use href="#i-moon"/></svg></button>
+      <button class="icon-btn" id="logout-btn" aria-label="Bloquear app" title="Bloquear"><svg class="i"><use href="#i-lock"/></svg></button>
     </div>
     <div class="meta" id="meta-bar" title="Toque para editar os dados da turma">
-      <span id="classInstitutionWrap"><b id="classInstitution"></b></span>
+      <span id="classSchoolWrap">Instituição: <b id="classSchool"></b></span>
       <span>Sala <b id="classRoom"></b></span>
       <span>Turno <b id="classShift"></b></span>
       <span><b id="classBimester"></b></span>
@@ -408,81 +379,57 @@ dialog::backdrop{background:rgba(11,11,12,.65);backdrop-filter:blur(2px)}
     <div class="hero" id="hero">
       <div class="datebar">
         <button class="icon-btn" id="prev-day" aria-label="Dia anterior"><svg class="i"><use href="#i-left"/></svg></button>
-        <label>
-          <strong id="date-main"></strong>
-          <small id="date-sub"></small>
-          <input type="date" id="attendanceDate" aria-label="Data da chamada">
-        </label>
+        <label><strong id="date-main"></strong><small id="date-sub"></small><input type="date" id="attendanceDate" aria-label="Data da chamada"></label>
         <button class="icon-btn" id="next-day" aria-label="Próximo dia"><svg class="i"><use href="#i-right"/></svg></button>
       </div>
       <div></div>
-      <div class="meter" aria-hidden="true">
-        <i id="m-P" style="background:#22c55e"></i>
-        <i id="m-F" style="background:#ef4444"></i>
-        <i id="m-J" style="background:#f5b800"></i>
-      </div>
+      <div class="meter" aria-hidden="true"><i id="m-P" style="background:#22c55e"></i><i id="m-F" style="background:#ef4444"></i><i id="m-J" style="background:#f5b800"></i></div>
       <div class="tally" id="tally" aria-label="Filtrar por situação"></div>
     </div>
   </header>
 
   <div class="content">
-    <!-- ==================== CHAMADA ==================== -->
+    <!-- Aba Chamada -->
     <div id="view-attendance" class="att">
       <div>
         <div class="search">
-          <div class="wrap">
-            <svg class="i"><use href="#i-search"/></svg>
-            <input class="field" type="search" id="searchStudent" placeholder="Buscar aluno" aria-label="Buscar aluno">
-          </div>
-          <select class="field" id="sort" aria-label="Ordenar lista">
-            <option value="name">A–Z</option>
-            <option value="name-desc">Z–A</option>
-            <option value="status">Situação</option>
-          </select>
+          <div class="wrap"><svg class="i"><use href="#i-search"/></svg><input class="field" type="search" id="searchStudent" placeholder="Buscar aluno (↑/↓ e P/F/J no teclado)" aria-label="Buscar aluno"></div>
+          <select class="field" id="sort" aria-label="Ordenar lista"><option value="name">A–Z</option><option value="name-desc">Z–A</option><option value="status">Situação</option></select>
         </div>
-        <p class="kb-hint">Atalhos: use <b>↑</b> / <b>↓</b> para navegar e <b>P</b>, <b>F</b> ou <b>J</b> para marcar.</p>
         <ul class="roll" id="roll"></ul>
         <div class="empty" id="empty" hidden></div>
       </div>
 
       <aside class="tools" id="tools" aria-label="Ações da turma">
         <section>
-          <div class="sheet-head">
-            <h2>Alunos</h2>
-            <button class="icon-btn tools-close" aria-label="Fechar"><svg class="i"><use href="#i-x"/></svg></button>
-          </div>
-          <form class="add" id="add-form">
-            <input class="field" id="studentName" placeholder="Nome do novo aluno" aria-label="Nome do novo aluno" autocomplete="off">
-            <button class="btn primary" type="submit" aria-label="Adicionar aluno"><svg class="i"><use href="#i-plus"/></svg></button>
-          </form>
+          <div class="sheet-head"><h2>Alunos</h2><button class="icon-btn tools-close" aria-label="Fechar"><svg class="i"><use href="#i-x"/></svg></button></div>
+          <form class="add" id="add-form"><input class="field" id="studentName" placeholder="Nome do novo aluno" aria-label="Nome do novo aluno" autocomplete="off"><button class="btn primary" aria-label="Adicionar aluno"><svg class="i"><use href="#i-plus"/></svg></button></form>
           <div class="grid2">
             <button class="btn" id="pasteListBtn">Colar lista</button>
-            <button class="btn" id="importCsvBtn">Importação inteligente</button>
-            <button class="btn" id="templatesBtn" style="grid-column:1/-1">Modelos prontos (CSV, JSON, TXT, PDF)</button>
+            <button class="btn primary" id="smartImportBtn"><svg class="i"><use href="#i-upload"/></svg>Importar</button>
+            <button class="btn" id="templatesBtn"><svg class="i"><use href="#i-download"/></svg>Modelos</button>
             <button class="btn" id="manage-classes-btn">Gerir turmas</button>
-            <button class="btn danger" id="deleteAllStudentsBtn">Apagar todos</button>
+            <button class="btn danger" id="deleteAllStudentsBtn" style="grid-column:1/-1">Apagar todos os alunos</button>
           </div>
-          <input type="file" id="csvFileInput" accept=".csv,.json,.txt,.pdf" hidden>
+          <input type="file" id="smartFileInput" accept=".csv,.json,.txt,.pdf" hidden>
         </section>
         <section>
           <h3>Chamada do dia</h3>
           <div class="grid2">
             <button class="btn" id="markAllPresentBtn">Todos presentes</button>
-            <button class="btn" id="markAbsenteesBtn">Falta nos não marcados</button>
-            <button class="btn" id="copyPrevDayBtn">Copiar dia anterior</button>
+            <button class="btn" id="markAbsenteesBtn">Falta nos vazios</button>
+            <button class="btn" id="copyPrevDayBtn">Copiar dia ant.</button>
             <button class="btn" id="clearAllBtn">Limpar o dia</button>
             <button class="btn chalk" id="shareBtn">Compartilhar</button>
             <button class="btn" id="exportPdfBtn">Baixar PDF</button>
             <button class="btn" id="exportCsvBtn" style="grid-column:1/-1">Exportar CSV</button>
           </div>
         </section>
-        <section>
-          <button class="btn" id="settings-btn" style="width:100%">Senha e backup</button>
-        </section>
+        <section><button class="btn" id="settings-btn" style="width:100%">Senha e backup</button></section>
       </aside>
     </div>
 
-    <!-- ==================== GRADE ==================== -->
+    <!-- Aba Grade -->
     <div id="view-schedule" hidden>
       <div class="card sch-top">
         <div class="sch-times">
@@ -509,75 +456,66 @@ dialog::backdrop{background:rgba(11,11,12,.65);backdrop-filter:blur(2px)}
       </div>
     </div>
 
-    <!-- ==================== CARTÃO DE FREQUÊNCIA MENSAL ==================== -->
+    <!-- Aba Cartão de Frequência Mensal -->
     <div id="view-freqcard" hidden>
-      <div id="fc-alert" class="fc-alert" hidden>
-        <div>
-          <strong>Hoje (<span id="fc-alert-date"></span>) ainda não foi marcado</strong>
-          <div class="muted">Marque rapidamente o status de hoje:</div>
-        </div>
-        <div style="display:flex;flex-wrap:wrap;gap:8px">
-          <button class="btn sm ok" data-fc-quick="P">Presente</button>
-          <button class="btn sm solid-danger" data-fc-quick="A">Ausente</button>
-          <button class="btn sm warn" data-fc-quick="V">Férias</button>
+      <div class="fc-alert" id="fc-today-alert" hidden>
+        <div><b>Hoje (<span id="fc-today-date"></span>) ainda não foi marcado</b><p class="muted">Marque rapidamente o status de hoje:</p></div>
+        <div class="fc-actions" style="margin-top:0">
+          <button class="btn ok sm" data-fc-today="P">Presente</button>
+          <button class="btn solid-danger sm" data-fc-today="A">Ausente</button>
+          <button class="btn warn sm" data-fc-today="V">Férias</button>
         </div>
       </div>
 
-      <section class="card">
-        <div class="row-between" style="margin-bottom:12px">
-          <h2>Dados do Cartão Mensal</h2>
+      <div class="card">
+        <div class="row-between" style="margin-bottom:10px">
+          <h2>Dados do Cartão</h2>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button class="btn sm" id="fc-pdf-btn">Baixar PDF</button>
-            <button class="btn sm" id="fc-csv-btn">Exportar CSV</button>
+            <button class="btn sm" id="fc-pdf-btn">PDF</button>
+            <button class="btn sm" id="fc-csv-btn">CSV</button>
           </div>
         </div>
-        <div class="fc-grid">
-          <div><label class="lbl" for="fc-userName">Nome</label><input class="field" id="fc-userName" placeholder="Ex.: Nome do aluno(a) ou servidor"></div>
-          <div><label class="lbl" for="fc-nb">Matrícula / Registro</label><input class="field" id="fc-nb" placeholder="Ex.: 000.000.000-0"></div>
-          <div><label class="lbl" for="fc-course">Curso / Atividade</label><input class="field" id="fc-course" placeholder="Ex.: Curso Técnico"></div>
-          <div><label class="lbl" for="fc-institution">Instituição</label><input class="field" id="fc-institution" placeholder="Ex.: Nome da Instituição"></div>
+        <div class="fc-fields">
+          <div><label class="lbl" for="fc-userName">Nome</label><input class="field" id="fc-userName" placeholder="Ex.: Nome Completo"></div>
+          <div><label class="lbl" for="fc-nb">Matrícula / ID</label><input class="field" id="fc-nb" placeholder="Ex.: 000.000-0"></div>
+          <div><label class="lbl" for="fc-course">Curso / Atividade</label><input class="field" id="fc-course" placeholder="Ex.: Curso Exemplo"></div>
+          <div><label class="lbl" for="fc-institution">Instituição</label><input class="field" id="fc-institution" placeholder="Ex.: Instituição de Ensino"></div>
           <div><label class="lbl" for="fc-period">Período</label><input class="field" id="fc-period" placeholder="Ex.: 01/01/2026 a 31/12/2026"></div>
-          <div><label class="lbl" for="fc-rubric">Rubrica padrão (auto)</label><input class="field" id="fc-rubric" placeholder="Ex.: Iniciais ou assinatura"></div>
+          <div><label class="lbl" for="fc-defaultRubric">Rubrica padrão</label><input class="field" id="fc-defaultRubric" placeholder="Ex.: Iniciais"></div>
         </div>
-      </section>
+      </div>
 
-      <section class="card">
+      <div class="card">
         <div class="row-between">
-          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-            <select class="field" id="fc-month" style="width:auto"></select>
-            <select class="field" id="fc-year" style="width:auto"></select>
-            <button class="btn sm" id="fc-today-btn">Ir para Hoje</button>
+          <div style="display:flex;gap:8px;align-items:center;flex:1;min-width:220px">
+            <select class="field" id="fc-month" aria-label="Mês"></select>
+            <select class="field" id="fc-year" aria-label="Ano" style="width:110px"></select>
           </div>
+          <button class="btn sm" id="fc-go-today">Hoje</button>
         </div>
         <div class="fc-actions">
-          <button class="btn sm primary" id="fc-mark-today">Marcar Hoje (P)</button>
-          <button class="btn sm ok" id="fc-mark-weekdays">Marcar Úteis (P)</button>
-          <button class="btn sm warn" id="fc-vac-btn">Férias (intervalo)</button>
+          <button class="btn primary sm" id="fc-mark-today">Marcar Hoje (P)</button>
+          <button class="btn ok sm" id="fc-mark-weekdays">Marcar Úteis (P)</button>
+          <button class="btn warn sm" id="fc-vacation-btn">Férias (intervalo)</button>
           <button class="btn sm" id="fc-holidays-btn">Feriados nacionais</button>
-          <button class="btn sm" id="fc-fill-rubrics">Preencher Rubricas</button>
-          <button class="btn sm danger" id="fc-clear-month">Limpar Mês</button>
+          <button class="btn sm" id="fc-fill-rubrics">Preencher rubricas</button>
+          <button class="btn danger sm" id="fc-clear-month">Limpar mês</button>
         </div>
-      </section>
+      </div>
 
-      <section class="card">
-        <div class="row-between" style="margin-bottom:8px">
-          <h3>Resumo do Mês</h3>
-          <b id="fc-freq-val">—</b>
-        </div>
-        <div class="fc-chips" id="fc-chips"></div>
+      <div class="card">
+        <div class="fc-chips" id="fc-summary-chips"></div>
+        <div class="row-between muted"><span>Frequência do mês</span><b id="fc-freq-pct">—</b></div>
         <div class="progress"><i id="fc-freq-bar"></i></div>
-      </section>
+      </div>
 
-      <section class="card">
-        <div class="row-between" style="margin-bottom:10px">
-          <h3>Registro Diário</h3>
-          <span class="muted">Status e rubrica salvos automaticamente</span>
-        </div>
+      <div class="card">
+        <h3 style="margin-bottom:10px">Registro Diário</h3>
         <div class="fc-cols">
           <div class="fc-list" id="fc-col-left"></div>
           <div class="fc-list" id="fc-col-right"></div>
         </div>
-      </section>
+      </div>
     </div>
   </div>
 
@@ -585,210 +523,111 @@ dialog::backdrop{background:rgba(11,11,12,.65);backdrop-filter:blur(2px)}
   <button class="btn primary fab" id="fab"><svg class="i"><use href="#i-plus"/></svg>Aluno</button>
 </div>
 
-<div id="print-area"></div>
-
-<!-- ==================== MODAIS ==================== -->
+<!-- Modais -->
 <dialog id="confirmDlg">
-  <h2 id="c-title"></h2>
-  <p id="c-msg" style="margin-top:8px"></p>
-  <div class="actions">
-    <button class="btn" data-close>Cancelar</button>
-    <button class="btn solid-danger" id="c-ok"></button>
-  </div>
-</dialog>
-
-<dialog id="noteDlg">
-  <form id="note-form">
-    <div class="sheet-head">
-      <h2 id="note-title">Observação</h2>
-      <button type="button" class="icon-btn" data-close aria-label="Fechar"><svg class="i"><use href="#i-x"/></svg></button>
-    </div>
-    <label class="lbl" for="note-input">Anotação para o dia selecionado (ex.: atraso, atestado, saída antecipada)</label>
-    <textarea class="field" id="note-input" placeholder="Digite a observação..." style="min-height:110px"></textarea>
-    <div class="actions">
-      <button type="button" class="btn danger" id="note-clear">Limpar nota</button>
-      <button class="btn primary" type="submit">Salvar nota</button>
-    </div>
-  </form>
-</dialog>
-
-<dialog id="vacDlg">
-  <div class="sheet-head">
-    <h2>Férias em intervalo</h2>
-    <button class="icon-btn" data-close aria-label="Fechar"><svg class="i"><use href="#i-x"/></svg></button>
-  </div>
-  <div class="grid2">
-    <div><label class="lbl" for="vac-start">Dia inicial</label><input class="field" type="number" id="vac-start" min="1" max="31" value="1"></div>
-    <div><label class="lbl" for="vac-end">Dia final</label><input class="field" type="number" id="vac-end" min="1" max="31" value="31"></div>
-  </div>
-  <div class="actions">
-    <button class="btn" data-close>Cancelar</button>
-    <button class="btn primary" id="vac-confirm">Aplicar Férias</button>
-  </div>
+  <h2 id="c-title"></h2><p id="c-msg" style="margin-top:8px"></p>
+  <div class="actions"><button class="btn" data-close>Cancelar</button><button class="btn solid-danger" id="c-ok"></button></div>
 </dialog>
 
 <dialog id="pasteDlg">
-  <div class="sheet-head">
-    <h2>Colar lista de nomes</h2>
-    <button class="icon-btn" data-close aria-label="Fechar"><svg class="i"><use href="#i-x"/></svg></button>
-  </div>
+  <div class="sheet-head"><h2>Colar lista de nomes</h2><button class="icon-btn" data-close aria-label="Fechar"><svg class="i"><use href="#i-x"/></svg></button></div>
   <label class="lbl" for="pasteTextarea">Um nome por linha. Linhas vazias e nomes repetidos são ignorados.</label>
-  <textarea class="field" id="pasteTextarea" placeholder="Aluno 1&#10;Aluno 2"></textarea>
+  <textarea class="field" id="pasteTextarea" placeholder="Aluno Exemplo 1&#10;Aluno Exemplo 2"></textarea>
   <div class="actions"><button class="btn primary" id="confirmPasteButton">Adicionar alunos</button></div>
-</dialog>
-
-<dialog id="smartImportDlg" class="wide">
-  <div class="sheet-head">
-    <div>
-      <h2>Importação inteligente</h2>
-      <p class="muted" id="si-subtitle">Revise e confirme os dados antes de importar</p>
-    </div>
-    <button class="icon-btn" data-close aria-label="Fechar"><svg class="i"><use href="#i-x"/></svg></button>
-  </div>
-  <div id="si-body" class="stack"></div>
-  <div class="actions">
-    <button class="btn" data-close>Cancelar</button>
-    <button class="btn primary" id="si-confirm">Importar para a turma</button>
-  </div>
-</dialog>
-
-<dialog id="templatesDlg">
-  <div class="sheet-head">
-    <div>
-      <h2>Modelos para Importação</h2>
-      <p class="muted">Baixe um arquivo modelo, preencha com seus dados e use "Importação inteligente"</p>
-    </div>
-    <button class="icon-btn" data-close aria-label="Fechar"><svg class="i"><use href="#i-x"/></svg></button>
-  </div>
-  <div class="stack">
-    <div class="card" style="padding:12px">
-      <div class="row-between">
-        <div>
-          <h3>Planilha CSV (Excel / Sheets)</h3>
-          <p class="muted">Colunas: Nome, Situação (P/F/J) e Observação</p>
-        </div>
-        <button class="btn sm primary" id="dl-tpl-csv">Baixar CSV</button>
-      </div>
-    </div>
-    <div class="card" style="padding:12px">
-      <div class="row-between">
-        <div>
-          <h3>Arquivo JSON (Lista de Alunos)</h3>
-          <p class="muted">Estrutura simples pronta para sistemas ou edição rápida</p>
-        </div>
-        <button class="btn sm primary" id="dl-tpl-json">Baixar JSON</button>
-      </div>
-    </div>
-    <div class="card" style="padding:12px">
-      <div class="row-between">
-        <div>
-          <h3>Lista em Texto (TXT)</h3>
-          <p class="muted">Um nome por linha, ideal para copiar e colar</p>
-        </div>
-        <button class="btn sm primary" id="dl-tpl-txt">Baixar TXT</button>
-      </div>
-    </div>
-    <div class="card" style="padding:12px">
-      <div class="row-between">
-        <div>
-          <h3>Modelo PDF (Texto selecionável)</h3>
-          <p class="muted">Formato limpo que o leitor de PDF do app reconhece facilmente</p>
-        </div>
-        <button class="btn sm primary" id="dl-tpl-pdf">Baixar PDF</button>
-      </div>
-    </div>
-  </div>
-  <div class="actions">
-    <button class="btn" data-close>Fechar</button>
-    <button class="btn chalk" id="tpl-go-import">Já tenho o arquivo (Importar)</button>
-  </div>
 </dialog>
 
 <dialog id="classDlg">
   <form id="class-form">
-    <div class="sheet-head">
-      <h2>Editar turma</h2>
-      <button type="button" class="icon-btn" data-close aria-label="Fechar"><svg class="i"><use href="#i-x"/></svg></button>
-    </div>
+    <div class="sheet-head"><h2>Editar turma</h2><button type="button" class="icon-btn" data-close aria-label="Fechar"><svg class="i"><use href="#i-x"/></svg></button></div>
     <div class="stack">
-      <div><label class="lbl" for="e-inst">Instituição / Escola</label><input class="field" id="e-inst" placeholder="Ex.: Instituição de Ensino"></div>
       <div><label class="lbl" for="e-name">Nome da turma</label><input class="field" id="e-name" required></div>
+      <div><label class="lbl" for="e-school">Instituição / Escola</label><input class="field" id="e-school" placeholder="Ex.: Instituição de Ensino"></div>
       <div><label class="lbl" for="e-room">Sala</label><input class="field" id="e-room" placeholder="Ex.: 101"></div>
       <div><label class="lbl" for="e-shift">Turno</label><input class="field" id="e-shift" placeholder="Ex.: Manhã"></div>
       <div><label class="lbl" for="e-bim">Período</label><input class="field" id="e-bim" placeholder="Ex.: 1º Período"></div>
     </div>
-    <div class="actions"><button class="btn primary" type="submit">Salvar turma</button></div>
+    <div class="actions"><button class="btn primary">Salvar turma</button></div>
   </form>
 </dialog>
 
 <dialog id="classesDlg">
-  <div class="sheet-head">
-    <h2>Gerir turmas</h2>
-    <button class="icon-btn" data-close aria-label="Fechar"><svg class="i"><use href="#i-x"/></svg></button>
-  </div>
-  <form class="add" id="new-class-form">
-    <input class="field" id="newClassName" placeholder="Nome da nova turma" aria-label="Nome da nova turma">
-    <button class="btn primary" type="submit">Criar</button>
-  </form>
+  <div class="sheet-head"><h2>Gerir turmas</h2><button class="icon-btn" data-close aria-label="Fechar"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <form class="add" id="new-class-form"><input class="field" id="newClassName" placeholder="Nome da nova turma" aria-label="Nome da nova turma"><button class="btn primary">Criar</button></form>
   <ul class="rows" id="classList"></ul>
 </dialog>
 
 <dialog id="studentDlg">
-  <div class="sheet-head">
-    <h2>Ficha do aluno</h2>
-    <button class="icon-btn" data-close aria-label="Fechar"><svg class="i"><use href="#i-x"/></svg></button>
-  </div>
-  <form class="add" id="rename-form">
-    <input class="field" id="s-name" aria-label="Nome do aluno" required>
-    <button class="btn primary" type="submit">Salvar</button>
-  </form>
+  <div class="sheet-head"><h2>Ficha do aluno</h2><button class="icon-btn" data-close aria-label="Fechar"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <form class="add" id="rename-form"><input class="field" id="s-name" aria-label="Nome do aluno" required><button class="btn primary">Salvar</button></form>
   <p class="muted" id="s-summary" style="margin-bottom:8px"></p>
   <ul class="rows" id="s-history"></ul>
   <div class="actions"><button class="btn danger" id="s-delete">Excluir aluno</button></div>
 </dialog>
 
+<dialog id="noteDlg">
+  <form id="note-form">
+    <div class="sheet-head"><h2 id="note-title">Observação do dia</h2><button type="button" class="icon-btn" data-close aria-label="Fechar"><svg class="i"><use href="#i-x"/></svg></button></div>
+    <label class="lbl" for="note-text">Anotação curta (ex.: atraso, atestado, ocorrência)</label>
+    <input class="field" id="note-text" placeholder="Digite a observação..." autocomplete="off">
+    <div class="actions"><button type="button" class="btn danger" id="note-clear">Limpar</button><button class="btn primary">Salvar</button></div>
+  </form>
+</dialog>
+
 <dialog id="reportsDlg">
-  <div class="sheet-head">
-    <div><h2>Relatório de assiduidade</h2><p class="muted">Todos os dias registrados nesta turma</p></div>
-    <button class="icon-btn" data-close aria-label="Fechar"><svg class="i"><use href="#i-x"/></svg></button>
+  <div class="sheet-head"><div><h2>Relatório de assiduidade</h2><p class="muted">Todos os dias registrados nesta turma</p></div><button class="icon-btn" data-close aria-label="Fechar"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div class="row-between" style="margin-bottom:12px">
+    <label class="check"><input type="checkbox" id="rep-only-low">Apenas abaixo de 75%</label>
+    <button class="btn sm" id="rep-copy-low">Copiar lista &lt;75%</button>
   </div>
   <div id="reports-content"></div>
 </dialog>
 
 <dialog id="diaryDlg" class="wide">
-  <div class="sheet-head">
-    <div><h2>Diário mensal</h2><p class="muted">Toque na célula para alternar entre P, F, J e vazio</p></div>
-    <button class="icon-btn" data-close aria-label="Fechar"><svg class="i"><use href="#i-x"/></svg></button>
-  </div>
-  <div class="month">
-    <button class="btn" id="prev-month" aria-label="Mês anterior"><svg class="i"><use href="#i-left"/></svg></button>
-    <h3 id="month-label"></h3>
-    <button class="btn" id="next-month" aria-label="Próximo mês"><svg class="i"><use href="#i-right"/></svg></button>
-  </div>
+  <div class="sheet-head"><div><h2>Diário mensal</h2><p class="muted">Toque na célula para alternar entre P, F, J e vazio</p></div><button class="icon-btn" data-close aria-label="Fechar"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div class="month"><button class="btn sm" id="prev-month" aria-label="Mês anterior"><svg class="i"><use href="#i-left"/></svg></button><h3 id="month-label"></h3><button class="btn sm" id="next-month" aria-label="Próximo mês"><svg class="i"><use href="#i-right"/></svg></button></div>
   <div class="diary" id="diary-content"></div>
 </dialog>
 
-<dialog id="settingsDlg">
-  <div class="sheet-head">
-    <h2>Senha e backup</h2>
-    <button class="icon-btn" data-close aria-label="Fechar"><svg class="i"><use href="#i-x"/></svg></button>
+<dialog id="vacationDlg">
+  <div class="sheet-head"><h2>Férias em intervalo</h2><button class="icon-btn" data-close aria-label="Fechar"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div class="grid2">
+    <div><label class="lbl" for="vac-start">Dia inicial</label><input class="field" type="number" id="vac-start" min="1" max="31" value="1"></div>
+    <div><label class="lbl" for="vac-end">Dia final</label><input class="field" type="number" id="vac-end" min="1" max="31" value="31"></div>
   </div>
-  <div id="backup-reminder" class="info-banner" hidden></div>
+  <div class="actions"><button class="btn" data-close>Cancelar</button><button class="btn warn" id="vac-confirm">Aplicar Férias</button></div>
+</dialog>
+
+<dialog id="importDlg" class="wide">
+  <div class="sheet-head"><div><h2>Importação inteligente</h2><p class="muted">Pré-visualize e confirme os dados antes de adicionar à turma</p></div><button class="icon-btn" data-close aria-label="Fechar"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div id="imp-csv-controls" class="grid2" hidden>
+    <div><label class="lbl" for="imp-col-name">Coluna de Nome</label><select class="field" id="imp-col-name"></select></div>
+    <div><label class="lbl" for="imp-col-status">Coluna de Situação (opcional)</label><select class="field" id="imp-col-status"></select></div>
+    <div style="grid-column:1/-1"><label class="lbl" for="imp-col-note">Coluna de Observação (opcional)</label><select class="field" id="imp-col-note"></select></div>
+  </div>
+  <div class="imp-table" id="imp-preview"></div>
+  <div class="actions"><button class="btn" data-close>Cancelar</button><button class="btn primary" id="imp-confirm">Importar para a turma</button></div>
+</dialog>
+
+<dialog id="templatesDlg">
+  <div class="sheet-head"><div><h2>Modelos prontos</h2><p class="muted">Baixe um exemplo genérico, preencha e suba em "Importar"</p></div><button class="icon-btn" data-close aria-label="Fechar"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div class="grid2">
+    <button class="btn" id="dl-tpl-csv"><svg class="i"><use href="#i-download"/></svg>Modelo CSV</button>
+    <button class="btn" id="dl-tpl-json"><svg class="i"><use href="#i-download"/></svg>Modelo JSON</button>
+    <button class="btn" id="dl-tpl-txt"><svg class="i"><use href="#i-download"/></svg>Modelo TXT</button>
+    <button class="btn" id="dl-tpl-pdf"><svg class="i"><use href="#i-download"/></svg>Modelo PDF</button>
+  </div>
+</dialog>
+
+<dialog id="settingsDlg">
+  <div class="sheet-head"><h2>Senha e backup</h2><button class="icon-btn" data-close aria-label="Fechar"><svg class="i"><use href="#i-x"/></svg></button></div>
   <form id="settings-form" class="stack">
     <label class="check"><input type="checkbox" id="requireLogin">Pedir senha ao abrir o app</label>
-    <div>
-      <label class="lbl" for="newPassword">Nova senha (mínimo de 4 caracteres — salva com SHA-256)</label>
-      <input class="field" type="password" id="newPassword" autocomplete="new-password" placeholder="Deixe vazio para manter a atual">
-    </div>
-    <button class="btn primary" type="submit">Salvar</button>
+    <div><label class="lbl" for="newPassword">Nova senha (mínimo de 4 caracteres)</label><input class="field" type="password" id="newPassword" autocomplete="new-password" placeholder="Deixe vazio para manter a atual"></div>
+    <button class="btn primary">Salvar</button>
   </form>
-  <h3 style="margin:22px 0 4px">Backup completo</h3>
-  <p class="muted" style="margin-bottom:10px">Turmas, alunos, chamadas, observações, grade e cartão mensal em um único arquivo JSON.</p>
-  <div class="grid2">
-    <button class="btn" id="exportDataBtn">Exportar backup</button>
-    <button class="btn" id="restoreBtn">Restaurar backup</button>
-  </div>
-  <div class="storage-meter" id="storage-meter"></div>
+  <h3 style="margin:20px 0 4px">Backup completo</h3>
+  <p class="muted" id="storage-info" style="margin-bottom:10px"></p>
+  <div class="grid2"><button class="btn" id="exportDataBtn">Exportar backup</button><button class="btn" id="restoreBtn">Restaurar backup</button></div>
   <input type="file" id="importDataInput" accept=".json" hidden>
 </dialog>
 
@@ -796,1310 +635,781 @@ dialog::backdrop{background:rgba(11,11,12,.65);backdrop-filter:blur(2px)}
 
 <script>
 document.addEventListener('DOMContentLoaded', () => {
-  const $ = s => document.querySelector(s);
-  const $$ = s => document.querySelectorAll(s);
+const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
+const KEY = 'diarioClassePro_final_v1', SESSION = 'diarioClassePro_logged_v1', SCH_KEY = 'gradeMaster_unified_v1';
+const FC_KEY = 'diarioClassePro_freqcard_v1', LAST_BK = 'diarioClassePro_lastBackup';
+const ST = { P: 'Presente', F: 'Falta', J: 'Justificado' };
+const MONTHS = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const WD = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+const DAYS = ['Segunda','Terça','Quarta','Quinta','Sexta'];
+const FC_ST = { '':'—', P:'Presente', A:'Ausente', V:'Férias', H:'Feriado', W:'Fim de semana' };
 
-  const KEY = 'diarioClassePro_final_v1';
-  const SESSION = 'diarioClassePro_logged_v1';
-  const SCH_KEY = 'gradeMaster_unified_v1';
-  const FC_KEY = 'cartaoFrequencia_v1';
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => crypto.randomUUID ? crypto.randomUUID() : `id_${Date.now()}_${Math.random().toString(16).slice(2)}`;
+const pad = n => String(n).padStart(2, '0');
+const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const fromIso = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const br = s => s.split('-').reverse().join('/');
+const byName = (a, b) => a.name.localeCompare(b.name, 'pt-BR');
+const read = k => { try { return localStorage.getItem(k); } catch { return null; } };
+const write = (k, v) => { try { localStorage.setItem(k, v); return true; } catch { return false; } };
 
-  const ST = { P: 'Presente', F: 'Falta', J: 'Justificado' };
-  const MONTHS = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
-  const WD_SHORT = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
-  const DAYS = ['Segunda','Terça','Quarta','Quinta','Sexta'];
+/* ---------- Hash SHA-256 ---------- */
+async function sha256(str) {
+  if (crypto?.subtle) {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+    return 'sha256:' + [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+  return btoa(str);
+}
+async function checkPass(input, stored) {
+  if (!stored) return input === '1234';
+  if (stored.startsWith('sha256:')) return (await sha256(input)) === stored;
+  try { return input === atob(stored); } catch { return input === '1234'; }
+}
 
-  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const uid = () => (crypto.randomUUID ? crypto.randomUUID() : `id_${Date.now()}_${Math.random().toString(16).slice(2)}`);
-  const pad = n => String(n).padStart(2, '0');
-  const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-  const fromIso = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
-  const br = s => s.split('-').reverse().join('/');
-  const byName = (a, b) => a.name.localeCompare(b.name, 'pt-BR');
-  const read = k => { try { return localStorage.getItem(k); } catch { return null; } };
-  const write = (k, v) => { try { localStorage.setItem(k, v); return true; } catch { return false; } };
-  const debounce = (fn, ms = 250) => { let t; return (...args) => { clearTimeout(t); t = setTimeout(() => fn(...args), ms); }; };
+/* ---------- Estado Principal ---------- */
+let state = { password: btoa('1234'), requireLogin: false, activeClassId: null, classes: [] };
+const newClass = name => ({ id: uid(), name, school: 'Instituição de Ensino', room: '101', shift: 'Manhã', bimester: '1º Período', students: [], history: {}, notes: {} });
+const active = () => state.classes.find(c => c.id === state.activeClassId) || state.classes[0];
 
-  /* ---------- Criptografia SHA-256 ---------- */
-  async function hashPwd(text) {
-    if (window.crypto && crypto.subtle) {
-      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
-      return 'sha256:' + Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
-    }
-    return btoa(text);
-  }
-  async function verifyPwd(entered) {
-    const stored = state.password || btoa('1234');
-    if (stored.startsWith('sha256:')) {
-      const h = await hashPwd(entered);
-      return h === stored;
-    }
-    let expected = '1234';
-    try { expected = atob(stored); } catch { expected = '1234'; }
-    if (entered === expected) {
-      state.password = await hashPwd(entered);
-      save();
-      return true;
-    }
-    return false;
-  }
+let filter = '', sort = 'name', undoFn = null, toastTimer, currentStudent = null, noteTarget = null, kbIdx = -1;
+const month = new Date(); month.setDate(1);
+let impRows = [], impSep = ',';
 
-  /* ---------- Estado principal ---------- */
-  let state = { password: btoa('1234'), requireLogin: false, activeClassId: null, lastBackup: null, classes: [] };
-  const newClass = name => ({
-    id: uid(), name, institution: 'Instituição de Ensino', room: '101', shift: 'Manhã', bimester: '1º Período',
-    students: [], history: {}, notes: {}
-  });
-  const active = () => state.classes.find(c => c.id === state.activeClassId) || state.classes[0];
-  let filter = '', sort = 'name', undoFn = null, toastTimer, currentStudent = null, noteStudentId = null, kbIndex = -1;
-  const month = new Date(); month.setDate(1);
+function save() { if (!write(KEY, JSON.stringify(state))) toast('Erro ao salvar no navegador.', 'error'); }
+function load() {
+  try { const p = JSON.parse(read(KEY)); if (p && Array.isArray(p.classes)) state = { ...state, ...p }; } catch {}
+  if (!state.classes.length) state.classes.push(newClass('Turma A'));
+  state.classes.forEach(c => { c.history ||= {}; c.notes ||= {}; c.students ||= []; });
+  state.activeClassId = active().id;
+  save();
+}
 
-  /* ---------- Estado do Cartão de Frequência ---------- */
-  const nowInit = new Date();
-  let fc = {
-    userName: '', nb: '', course: '', institution: '', period: '', defaultRubric: '',
-    year: nowInit.getFullYear(), month: nowInit.getMonth(), days: {}
-  };
+/* ---------- Toast e Diálogos ---------- */
+function toast(msg, type = '', undo = null) {
+  const t = $('#toast');
+  $('#toast-msg').textContent = msg;
+  undoFn = undo;
+  $('#undo-btn').hidden = !undo;
+  t.className = `toast show ${type}`;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.classList.remove('show'); undoFn = null; }, undo ? 6000 : 2800);
+}
+const open = id => { closeTools(); $(id).showModal(); };
+function ask(title, msg, label, fn) {
+  $('#c-title').textContent = title; $('#c-msg').textContent = msg; $('#c-ok').textContent = label;
+  $('#c-ok').onclick = () => { $('#confirmDlg').close(); fn(); };
+  open('#confirmDlg');
+}
+const openTools = () => { $('#tools').classList.add('open'); $('#scrim').hidden = false; };
+const closeTools = () => { $('#tools').classList.remove('open'); $('#scrim').hidden = true; };
 
-  function save() {
-    if (!write(KEY, JSON.stringify(state))) {
-      toast('Não foi possível salvar. Verifique o armazenamento do navegador.', 'error');
-    }
-  }
-  function load() {
-    try {
-      const p = JSON.parse(read(KEY));
-      if (p && Array.isArray(p.classes)) state = { ...state, ...p };
-    } catch (e) {}
-    if (!state.classes.length) state.classes.push(newClass('Turma A'));
-    state.classes.forEach(c => {
-      if (!c.notes || typeof c.notes !== 'object') c.notes = {};
-      if (!c.history || typeof c.history !== 'object') c.history = {};
-      if (!Array.isArray(c.students)) c.students = [];
-    });
-    state.activeClassId = active().id;
-    save();
-  }
-  function loadFc() {
-    try {
-      const p = JSON.parse(read(FC_KEY));
-      if (p && typeof p === 'object') {
-        fc = { ...fc, ...p };
-        if (!fc.days || typeof fc.days !== 'object') fc.days = {};
-      }
-    } catch (e) {}
-  }
-  const saveFc = () => write(FC_KEY, JSON.stringify(fc));
-  const saveFcDebounced = debounce(saveFc, 250);
+function updateMetaTheme() {
+  const dark = document.documentElement.dataset.theme === 'dark';
+  $('#meta-theme').content = dark ? '#1c1c1e' : '#f4f4f6';
+}
 
-  /* ---------- Avisos e modais ---------- */
-  function toast(msg, type = '', undo = null) {
-    const t = $('#toast');
-    $('#toast-msg').textContent = msg;
-    undoFn = undo;
-    $('#undo-btn').hidden = !undo;
-    t.className = `toast show ${type}`;
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => { t.classList.remove('show'); undoFn = null; }, undo ? 6000 : 2600);
-  }
-  const openModal = id => { closeTools(); $(id).showModal(); };
-  function ask(title, msg, label, fn) {
-    $('#c-title').textContent = title;
-    $('#c-msg').textContent = msg;
-    $('#c-ok').textContent = label;
-    $('#c-ok').onclick = () => { $('#confirmDlg').close(); fn(); };
-    openModal('#confirmDlg');
-  }
-  const openTools = () => { $('#tools').classList.add('open'); $('#scrim').hidden = false; };
-  function closeTools() { $('#tools').classList.remove('open'); $('#scrim').hidden = true; }
+/* ---------- Chamada ---------- */
+const dateVal = () => $('#attendanceDate').value;
+const daily = () => active().history[dateVal()] || {};
+const dailyNotes = () => active().notes[dateVal()] || {};
+function counts() {
+  const d = daily(), n = { P: 0, F: 0, J: 0, U: 0 };
+  active().students.forEach(s => n[ST[d[s.id]] ? d[s.id] : 'U']++);
+  return n;
+}
+function render() {
+  const c = active(), d = daily(), nt = dailyNotes(), n = counts(), total = c.students.length;
+  $('#class-selector').innerHTML = state.classes.map(k => `<option value="${esc(k.id)}" ${k.id === c.id ? 'selected' : ''}>${esc(k.name)}</option>`).join('');
+  $('#classSchool').textContent = c.school || '—';
+  $('#classSchoolWrap').hidden = !c.school;
+  $('#classRoom').textContent = c.room || '–';
+  $('#classShift').textContent = c.shift || '–';
+  $('#classBimester').textContent = c.bimester || '';
 
-  /* ---------- Chamada ---------- */
-  const dateVal = () => $('#attendanceDate').value;
-  const daily = () => active().history[dateVal()] || {};
-  const dailyNotes = () => active().notes[dateVal()] || {};
-  function counts() {
-    const d = daily(), n = { P: 0, F: 0, J: 0, U: 0 };
-    active().students.forEach(s => n[ST[d[s.id]] ? d[s.id] : 'U']++);
-    return n;
-  }
-  function getVisibleStudents() {
-    const c = active(), d = daily();
-    const q = $('#searchStudent').value.trim().toLowerCase();
-    const sorted = [...c.students].sort(byName);
-    if (sort === 'name-desc') sorted.reverse();
-    if (sort === 'status') sorted.sort((a, b) => (d[a.id] || 'Z').localeCompare(d[b.id] || 'Z') || byName(a, b));
-    return sorted.filter(s => s.name.toLowerCase().includes(q) && (!filter || (d[s.id] || 'U') === filter));
-  }
-  function render() {
-    const c = active(), d = daily(), notes = dailyNotes(), n = counts(), total = c.students.length;
-    $('#class-selector').innerHTML = state.classes.map(k => `<option value="${esc(k.id)}" ${k.id === c.id ? 'selected' : ''}>${esc(k.name)}</option>`).join('');
-    $('#classInstitution').textContent = c.institution || '';
-    $('#classInstitutionWrap').hidden = !c.institution;
-    $('#classRoom').textContent = c.room || '–';
-    $('#classShift').textContent = c.shift || '–';
-    $('#classBimester').textContent = c.bimester || '';
+  const dt = fromIso(dateVal()), wd = dt.toLocaleDateString('pt-BR', { weekday: 'long' });
+  $('#date-main').textContent = dt.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' });
+  $('#date-sub').textContent = dateVal() === iso(new Date()) ? `Hoje, ${wd}` : `${wd}, ${dt.getFullYear()}`;
 
-    const dt = fromIso(dateVal()), wd = dt.toLocaleDateString('pt-BR', { weekday: 'long' });
-    $('#date-main').textContent = dt.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' });
-    $('#date-sub').textContent = dateVal() === iso(new Date()) ? `Hoje, ${wd}` : `${wd}, ${dt.getFullYear()}`;
+  ['P', 'F', 'J'].forEach(k => $(`#m-${k}`).style.width = total ? `${n[k] / total * 100}%` : '0');
+  $('#tally').innerHTML = [['P','Presentes','#22c55e'],['F','Faltas','#ef4444'],['J','Justific.','#f5b800'],['U','Sem marca','#a8a8b3']]
+    .map(([k, l, col]) => `<button data-f="${k}" aria-pressed="${filter === k}" style="--dot:${col}"><b>${n[k]}</b>${l}</button>`).join('');
 
-    ['P', 'F', 'J'].forEach(k => $(`#m-${k}`).style.width = total ? `${(n[k] / total) * 100}%` : '0');
-    $('#tally').innerHTML = [
-      ['P', 'Presentes', '#22c55e'],
-      ['F', 'Faltas', '#ef4444'],
-      ['J', 'Justific.', '#f5b800'],
-      ['U', 'Sem marca', '#9ca3af']
-    ].map(([k, l, col]) => `<button data-f="${k}" aria-pressed="${filter === k}" style="--dot:${col}"><b>${n[k]}</b>${l}</button>`).join('');
+  const q = $('#searchStudent').value.trim().toLowerCase();
+  const sorted = [...c.students].sort(byName);
+  const number = new Map(sorted.map((s, i) => [s.id, i + 1]));
+  if (sort === 'name-desc') sorted.reverse();
+  if (sort === 'status') sorted.sort((a, b) => (d[a.id] || 'Z').localeCompare(d[b.id] || 'Z') || byName(a, b));
+  const list = sorted.filter(s => s.name.toLowerCase().includes(q) && (!filter || (d[s.id] || 'U') === filter));
 
-    const sortedAll = [...c.students].sort(byName);
-    const number = new Map(sortedAll.map((s, i) => [s.id, i + 1]));
-    const list = getVisibleStudents();
-    if (kbIndex >= list.length) kbIndex = list.length - 1;
-
-    $('#roll').innerHTML = list.map((s, idx) => {
-      const note = notes[s.id] || '';
-      return `
-      <li class="student ${idx === kbIndex ? 'kb-active' : ''}" data-id="${esc(s.id)}" data-s="${d[s.id] || ''}">
-        <div class="who-row">
-          <button class="who" aria-label="Abrir ficha de ${esc(s.name)}">
-            <span class="num">${number.get(s.id)}</span>
-            <span class="n">${esc(s.name)}</span>
-            ${note ? `<span class="note-badge" title="${esc(note)}">${esc(note)}</span>` : ''}
-          </button>
-          <button class="icon-btn note-btn ${note ? 'has' : ''}" data-note="${esc(s.id)}" title="${note ? 'Editar observação' : 'Adicionar observação'}" aria-label="Observação de ${esc(s.name)}">
-            <svg class="i" style="width:18px;height:18px"><use href="#i-note"/></svg>
-          </button>
-        </div>
-        <div class="keys">
-          ${['P', 'F', 'J'].map(k => `<button class="key ${k}" data-st="${k}" aria-pressed="${d[s.id] === k}" aria-label="${ST[k]}">${k}<small>${k === 'J' ? 'Justif.' : ST[k]}</small></button>`).join('')}
-        </div>
-      </li>`;
-    }).join('');
-
-    const empty = $('#empty');
-    empty.hidden = list.length > 0;
-    if (!total) empty.innerHTML = '<h3>Turma sem alunos</h3><p class="muted">Adicione um nome ou cole a lista completa da turma.</p><button class="btn primary" data-paste>Colar lista</button>';
-    else empty.innerHTML = '<h3>Nenhum aluno nesta seleção</h3><p class="muted">Mude a busca ou o filtro.</p><button class="btn" data-reset>Mostrar todos</button>';
-  }
-
-  function bulk(change, msg) {
-    const c = active(), d = dateVal();
-    if (!c.students.length) return toast('Adicione alunos primeiro.');
-    const before = c.history[d] ? { ...c.history[d] } : null;
-    const day = { ...(before || {}) };
-    change(day, c.students);
-    if (Object.keys(day).length) c.history[d] = day; else delete c.history[d];
-    save(); render(); closeTools();
-    toast(msg, '', () => { if (before) c.history[d] = before; else delete c.history[d]; });
-  }
-  function copyPreviousDay() {
-    const c = active(), cur = dateVal();
-    const prevDate = Object.keys(c.history).filter(d => d < cur && Object.keys(c.history[d]).length > 0).sort().pop();
-    if (!prevDate) return toast('Nenhum dia anterior registrado.');
-    bulk((day, list) => {
-      const prev = c.history[prevDate];
-      list.forEach(s => { if (prev[s.id]) day[s.id] = prev[s.id]; });
-    }, `Marcações copiadas de ${br(prevDate)}.`);
-  }
-  function mark(c, date, id, value) {
-    const day = c.history[date] || (c.history[date] = {});
-    if (value) day[id] = value; else delete day[id];
-    if (!Object.keys(day).length) delete c.history[date];
-    save();
-  }
-  function setNote(c, date, id, text) {
-    const t = text.trim();
-    const d = c.notes[date] || (c.notes[date] = {});
-    if (t) d[id] = t; else delete d[id];
-    if (!Object.keys(d).length) delete c.notes[date];
-    save();
-  }
-  function addNames(names) {
-    const c = active(), seen = new Set(c.students.map(s => s.name.toLowerCase()));
-    let added = 0;
-    names.map(n => n.trim()).filter(Boolean).forEach(name => {
-      if (seen.has(name.toLowerCase())) return;
-      seen.add(name.toLowerCase());
-      c.students.push({ id: uid(), name });
-      added++;
-    });
-    save(); render();
-    return added;
-  }
-
-  /* ---------- Ficha, Relatório, Diário ---------- */
-  function freq(c, id) {
-    const n = { P: 0, F: 0, J: 0 };
-    Object.values(c.history).forEach(day => { if (day[id] in n) n[day[id]]++; });
-    const t = n.P + n.F + n.J;
-    return { ...n, t, pct: t ? Math.round(((n.P + n.J) / t) * 100) : null };
-  }
-  function openStudent(id) {
-    const c = active(), s = c.students.find(x => x.id === id);
-    if (!s) return;
-    currentStudent = id;
-    $('#s-name').value = s.name;
-    const dates = [...new Set([...Object.keys(c.history), ...Object.keys(c.notes)])].sort().reverse()
-      .filter(d => c.history[d]?.[id] || c.notes[d]?.[id]);
-    const f = freq(c, id);
-    $('#s-summary').textContent = f.t ? `${f.t} registro(s), frequência de ${f.pct}%` : '';
-    $('#s-history').innerHTML = dates.length
-      ? dates.map(d => {
-          const v = c.history[d]?.[id] || '';
-          const note = c.notes[d]?.[id] || '';
-          return `<li><div><span>${br(d)}</span>${note ? `<div class="muted" style="font-size:.78rem">${esc(note)}</div>` : ''}</div>${v ? `<span class="pill ${esc(v)}">${ST[v]}</span>` : '<span class="muted">Nota</span>'}</li>`;
-        }).join('')
-      : '<li class="muted">Nenhum registro ainda.</li>';
-    openModal('#studentDlg');
-  }
-  function openReports() {
-    const c = active();
-    if (!c.students.length) return toast('Adicione alunos para gerar o relatório.');
-    const all = [...c.students].sort(byName).map(s => ({ s, ...freq(c, s.id) }));
-    const low = all.filter(r => r.pct !== null && r.pct < 75);
-    const sum = k => all.reduce((a, r) => a + r[k], 0), p = sum('P'), f = sum('F'), j = sum('J'), t = p + f + j;
-    const a = t ? (p / t) * 360 : 0, b = t ? a + (f / t) * 360 : 0;
-
-    $('#reports-content').innerHTML = `
-      ${low.length ? `<div class="warn-banner">
-        <div class="row-between">
-          <span><b>Atenção:</b> ${low.length} aluno(s) abaixo de 75% de frequência.</span>
-          <button class="btn sm" id="copy-low-btn">Copiar lista</button>
-        </div>
-        <div style="margin-top:6px;font-size:.82rem">${low.map(r => `${esc(r.s.name)} (${r.pct}%)`).join(', ')}</div>
-      </div>` : ''}
-      <div class="donut-wrap">
-        <div class="donut" style="background:${t ? `conic-gradient(var(--p) 0 ${a}deg,var(--f) 0 ${b}deg,var(--j) 0)` : 'var(--line)'}"><div><b>${t ? Math.round(((p + j) / t) * 100) + '%' : '–'}</b>frequência</div></div>
-        <ul class="legend">
-          <li><span class="pill P">${p} presenças</span></li>
-          <li><span class="pill F">${f} faltas</span></li>
-          <li><span class="pill J">${j} justificadas</span></li>
-        </ul>
+  $('#roll').innerHTML = list.map((s, idx) => `
+    <li class="student ${idx === kbIdx ? 'kb-active' : ''}" data-id="${esc(s.id)}" data-s="${d[s.id] || ''}">
+      <div class="who-row">
+        <button class="who" aria-label="Abrir ficha de ${esc(s.name)}">
+          <span class="num">${number.get(s.id)}</span>
+          <span class="n">${esc(s.name)}${nt[s.id] ? `<small class="note-tag">${esc(nt[s.id])}</small>` : ''}</span>
+        </button>
+        <button class="icon-btn note-btn ${nt[s.id] ? 'has' : ''}" data-note="${esc(s.id)}" title="Observação do dia" aria-label="Observação de ${esc(s.name)}"><svg class="i"><use href="#i-note"/></svg></button>
       </div>
-      <ul class="rows">${all.map(r => `<li><div class="freq ${r.pct !== null && r.pct < 75 ? 'low' : ''}">
-        <div class="row-between"><b>${esc(r.s.name)}</b><b>${r.pct === null ? 'sem registro' : r.pct + '%'}</b></div>
-        <div class="muted">${r.P} P, ${r.F} F, ${r.J} J${r.pct !== null && r.pct < 75 ? ' (abaixo de 75%)' : ''}</div>
-        <div class="bar"><i style="width:${r.pct ?? 0}%"></i></div></div></li>`).join('')}</ul>`;
+      <div class="keys">${['P','F','J'].map(k => `<button class="key ${k}" data-st="${k}" aria-pressed="${d[s.id] === k}" aria-label="${ST[k]}">${k}<small>${k === 'J' ? 'Justif.' : ST[k]}</small></button>`).join('')}</div>
+    </li>`).join('');
 
-    const copyBtn = $('#copy-low-btn');
-    if (copyBtn) copyBtn.onclick = async () => {
-      const txt = `Alunos abaixo de 75% (${c.name}):\n` + low.map(r => `- ${r.s.name}: ${r.pct}% (${r.F} falta(s))`).join('\n');
-      try { await navigator.clipboard.writeText(txt); toast('Lista de atenção copiada.'); }
-      catch { toast('Não foi possível copiar.', 'error'); }
-    };
-    openModal('#reportsDlg');
-  }
-  function renderDiary() {
-    const c = active(), y = month.getFullYear(), m = month.getMonth(), days = new Date(y, m + 1, 0).getDate();
-    const label = month.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
-    $('#month-label').textContent = label[0].toUpperCase() + label.slice(1);
-    const info = Array.from({ length: days }, (_, i) => { const dt = new Date(y, m, i + 1); return { n: i + 1, key: iso(dt), w: dt.getDay() }; });
-    const box = $('#diary-content'), pos = [box.scrollLeft, box.scrollTop];
-    box.innerHTML = !c.students.length
-      ? '<p style="padding:20px">Adicione alunos para usar o diário.</p>'
-      : `<table>
-          <thead><tr><th>Aluno</th>${info.map(d => `<th>${d.n}<br>${'DSTQQSS'[d.w]}</th>`).join('')}</tr></thead>
-          <tbody>${[...c.students].sort(byName).map(s => `<tr><th title="${esc(s.name)}">${esc(s.name)}</th>${info.map(d => {
-            const v = c.history[d.key]?.[s.id] || '';
-            return `<td class="${d.w % 6 === 0 ? 'we' : ''}" data-s="${esc(v)}"><button data-id="${esc(s.id)}" data-date="${d.key}" aria-label="${esc(s.name)}, ${br(d.key)}: ${ST[v] || 'vazio'}">${esc(v) || '·'}</button></td>`;
-          }).join('')}</tr>`).join('')}</tbody></table>`;
-    [box.scrollLeft, box.scrollTop] = pos;
-  }
+  const empty = $('#empty');
+  empty.hidden = list.length > 0;
+  if (!total) empty.innerHTML = '<h3>Turma sem alunos</h3><p class="muted">Adicione um nome, cole uma lista ou use a importação inteligente.</p><button class="btn primary" data-paste>Colar lista</button>';
+  else empty.innerHTML = '<h3>Nenhum aluno nesta seleção</h3><p class="muted">Mude a busca ou o filtro.</p><button class="btn" data-reset>Mostrar todos</button>';
+}
 
-  /* ---------- Exportações (com fallback offline @media print) ---------- */
-  const fileName = s => String(s || 'arquivo').replace(/[^\p{L}\p{N}]+/gu, '_');
-  function download(name, content, type) {
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([content], { type }));
-    a.download = name;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-  }
-  function pdf(html, filename, orientation) {
-    if (!window.html2pdf) {
-      $('#print-area').innerHTML = html;
-      toast('Sem internet: abrindo impressão do navegador...');
-      setTimeout(() => window.print(), 200);
-      return;
-    }
-    const el = document.createElement('div');
-    el.style.cssText = 'padding:16px;background:#fff;color:#111;font-family:Arial,sans-serif';
-    el.innerHTML = html;
-    toast('Gerando PDF…');
-    html2pdf().from(el).set({
-      margin: .35, filename, image: { type: 'jpeg', quality: .98 },
-      html2canvas: { scale: 2, scrollY: 0 },
-      jsPDF: { unit: 'in', format: 'a4', orientation },
-      pagebreak: { mode: ['css', 'legacy'], avoid: 'tr' }
-    }).save();
-  }
-  const cellCss = 'border:1px solid #d1d5db;padding:7px;font-size:12px';
+function bulk(change, msg) {
+  const c = active(), d = dateVal();
+  if (!c.students.length) return toast('Adicione alunos primeiro.');
+  const before = c.history[d] ? { ...c.history[d] } : null;
+  const day = { ...(before || {}) };
+  change(day, c.students);
+  if (Object.keys(day).length) c.history[d] = day; else delete c.history[d];
+  save(); render(); closeTools();
+  toast(msg, '', () => { if (before) c.history[d] = before; else delete c.history[d]; });
+}
+function mark(c, date, id, value) {
+  const day = c.history[date] || (c.history[date] = {});
+  if (value) day[id] = value; else delete day[id];
+  if (!Object.keys(day).length) delete c.history[date];
+  save();
+}
+function addNames(names) {
+  const c = active(), seen = new Set(c.students.map(s => s.name.toLowerCase()));
+  let added = 0;
+  names.map(n => String(n || '').trim()).filter(Boolean).forEach(name => {
+    if (seen.has(name.toLowerCase())) return;
+    seen.add(name.toLowerCase()); c.students.push({ id: uid(), name }); added++;
+  });
+  save(); render();
+  return added;
+}
 
-  function exportPdf() {
-    const c = active(), d = daily(), notes = dailyNotes();
-    pdf(`<h1 style="font-size:19px;text-align:center">Lista de Presença - ${esc(c.name)}</h1>
-      <p style="font-size:12px;text-align:center;margin:6px 0 14px">${c.institution ? esc(c.institution) + ' | ' : ''}Sala: ${esc(c.room)} | Turno: ${esc(c.shift)} | ${esc(c.bimester)} | Data: ${br(dateVal())}</p>
-      <table style="width:100%;border-collapse:collapse">
-        <tr>${['#', 'Nome do aluno', 'Situação', 'Observação'].map(h => `<th style="${cellCss};text-align:left;background:#f3f4f6">${h}</th>`).join('')}</tr>
-        ${[...c.students].sort(byName).map((s, i) => `<tr><td style="${cellCss}">${i + 1}</td><td style="${cellCss}">${esc(s.name)}</td><td style="${cellCss}">${ST[d[s.id]] || 'Não marcado'}</td><td style="${cellCss}">${esc(notes[s.id] || '')}</td></tr>`).join('')}
-      </table>`,
-      `presenca_${fileName(c.name)}_${dateVal()}.pdf`, 'portrait');
-  }
-  function exportCsv() {
-    const c = active();
-    if (!c.students.length) return toast('Nenhum aluno para exportar.');
-    const dates = Object.keys(c.history).sort();
-    const rows = [['Nome', ...dates], ...[...c.students].sort(byName).map(s => [`"${s.name.replace(/"/g, '""')}"`, ...dates.map(d => c.history[d][s.id] || '')])];
-    download(`presenca_${fileName(c.name)}.csv`, '\ufeff' + rows.map(r => r.join(',')).join('\n'), 'text/csv;charset=utf-8');
-    toast('CSV exportado.');
-  }
-  function importCsv(text) {
-    const lines = text.replace(/^\ufeff/, '').split(/\r?\n/).filter(l => l.trim());
-    const names = lines.map(l => {
-      const q = l.match(/^\s*"((?:[^"]|"")*)"/);
-      return q ? q[1].replace(/""/g, '"') : l.split(/[,;]/)[0];
-    });
-    if (/^\s*(nome|aluno|nome do aluno)\s*$/i.test(names[0] || '')) names.shift();
-    toast(`${addNames(names)} aluno(s) importado(s).`);
-  }
+/* ---------- Ficha, Relatório, Diário ---------- */
+function freq(c, id) {
+  const n = { P: 0, F: 0, J: 0 };
+  Object.values(c.history).forEach(day => { if (day[id] in n) n[day[id]]++; });
+  const t = n.P + n.F + n.J;
+  return { ...n, t, pct: t ? Math.round((n.P + n.J) / t * 100) : null };
+}
+function openStudent(id) {
+  const c = active(), s = c.students.find(x => x.id === id); if (!s) return;
+  currentStudent = id;
+  $('#s-name').value = s.name;
+  const f = freq(c, id);
+  const rows = Object.keys(c.history).sort().reverse().filter(d => c.history[d][id] || c.notes[d]?.[id]);
+  $('#s-summary').textContent = f.t ? `${f.t} registro(s), frequência de ${f.pct}%` : 'Sem registros ainda.';
+  $('#s-history').innerHTML = rows.length
+    ? rows.map(d => {
+        const v = c.history[d]?.[id] || '', nt = c.notes[d]?.[id] || '';
+        return `<li><div><b>${br(d)}</b>${nt ? `<div class="muted">${esc(nt)}</div>` : ''}</div>${v ? `<span class="pill ${esc(v)}">${ST[v]}</span>` : ''}</li>`;
+      }).join('')
+    : '<li class="muted">Nenhum registro ainda.</li>';
+  open('#studentDlg');
+}
+function renderReports() {
+  const c = active(), onlyLow = $('#rep-only-low').checked;
+  const all = [...c.students].sort(byName).map(s => ({ s, ...freq(c, s.id) }));
+  const sum = k => all.reduce((a, r) => a + r[k], 0), p = sum('P'), f = sum('F'), j = sum('J'), t = p + f + j;
+  const a = t ? p / t * 360 : 0, b = t ? a + f / t * 360 : 0;
+  const shown = onlyLow ? all.filter(r => r.pct !== null && r.pct < 75) : all;
+  $('#reports-content').innerHTML = `
+    <div class="donut-wrap">
+      <div class="donut" style="background:${t ? `conic-gradient(var(--p) 0 ${a}deg,var(--f) 0 ${b}deg,var(--j) 0)` : 'var(--line)'}"><div><b>${t ? Math.round((p + j) / t * 100) + '%' : '–'}</b>frequência</div></div>
+      <ul class="legend"><li><span class="pill P">${p} presenças</span></li><li><span class="pill F">${f} faltas</span></li><li><span class="pill J">${j} justificadas</span></li></ul>
+    </div>
+    <ul class="rows">${shown.length ? shown.map(r => `<li><div class="freq ${r.pct !== null && r.pct < 75 ? 'low' : ''}">
+      <div class="row-between"><b>${esc(r.s.name)}</b><b>${r.pct === null ? 'sem registro' : r.pct + '%'}</b></div>
+      <div class="muted">${r.P} P, ${r.F} F, ${r.J} J${r.pct !== null && r.pct < 75 ? ' (abaixo de 75%)' : ''}</div>
+      <div class="bar"><i style="width:${r.pct ?? 0}%"></i></div></div></li>`).join('') : '<li class="muted">Nenhum aluno abaixo de 75%.</li>'}</ul>`;
+}
+function renderDiary() {
+  const c = active(), y = month.getFullYear(), m = month.getMonth(), days = new Date(y, m + 1, 0).getDate();
+  const label = month.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+  $('#month-label').textContent = label[0].toUpperCase() + label.slice(1);
+  const info = Array.from({ length: days }, (_, i) => { const dt = new Date(y, m, i + 1); return { n: i + 1, key: iso(dt), w: dt.getDay() }; });
+  const box = $('#diary-content'), pos = [box.scrollLeft, box.scrollTop];
+  box.innerHTML = !c.students.length ? '<p style="padding:20px">Adicione alunos para usar o diário.</p>' : `<table>
+    <thead><tr><th>Aluno</th>${info.map(d => `<th>${d.n}<br>${'DSTQQSS'[d.w]}</th>`).join('')}</tr></thead>
+    <tbody>${[...c.students].sort(byName).map(s => `<tr><th title="${esc(s.name)}">${esc(s.name)}</th>${info.map(d => {
+      const v = c.history[d.key]?.[s.id] || '';
+      return `<td class="${d.w % 6 === 0 ? 'we' : ''}" data-s="${esc(v)}"><button data-id="${esc(s.id)}" data-date="${d.key}">${esc(v) || '·'}</button></td>`;
+    }).join('')}</tr>`).join('')}</tbody></table>`;
+  [box.scrollLeft, box.scrollTop] = pos;
+}
 
-  /* ---------- Importação Inteligente (CSV, JSON, TXT e PDF) ---------- */
-  let siState = { mode: 'names', names: [], headers: [], rows: [], nameCol: 0, statusCol: -1, noteCol: -1 };
-  const normTxt = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+/* ---------- Exportações ---------- */
+const fileName = s => String(s || 'export').replace(/[^\p{L}\p{N}]+/gu, '_');
+function download(name, content, type) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([content], { type })); a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+function pdf(html, filename, orientation) {
+  if (!window.html2pdf) {
+    toast('Sem internet: abrindo impressão do navegador...');
+    return window.print();
+  }
+  const el = document.createElement('div');
+  el.style.cssText = 'padding:16px;background:#fff;color:#111;font-family:Arial,sans-serif';
+  el.innerHTML = html;
+  toast('Gerando PDF…');
+  html2pdf().from(el).set({ margin: .35, filename, image: { type: 'jpeg', quality: .98 }, html2canvas: { scale: 2, scrollY: 0 }, jsPDF: { unit: 'in', format: 'a4', orientation } }).save();
+}
+const cellCss = 'border:1px solid #ccc;padding:7px;font-size:12px';
 
-  function detectDelimiter(text) {
-    const first = text.split(/\r?\n/).slice(0, 5).join('\n');
-    const c = (first.match(/,/g) || []).length;
-    const sc = (first.match(/;/g) || []).length;
-    const tb = (first.match(/\t/g) || []).length;
-    if (tb >= sc && tb >= c && tb > 0) return '\t';
-    if (sc >= c && sc > 0) return ';';
-    return ',';
+/* ---------- Importação Inteligente e Modelos ---------- */
+function parseCsvLine(line, sep) {
+  const out = []; let cur = '', inQ = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (ch === '"') { if (inQ && line[i + 1] === '"') { cur += '"'; i++; } else inQ = !inQ; }
+    else if (ch === sep && !inQ) { out.push(cur.trim()); cur = ''; }
+    else cur += ch;
   }
-  function parseCsvLine(line, delim) {
-    const out = []; let cur = '', q = false;
-    for (let i = 0; i < line.length; i++) {
-      const ch = line[i];
-      if (ch === '"') {
-        if (q && line[i + 1] === '"') { cur += '"'; i++; }
-        else q = !q;
-      } else if (ch === delim && !q) { out.push(cur.trim()); cur = ''; }
-      else cur += ch;
-    }
-    out.push(cur.trim());
-    return out;
+  out.push(cur.trim());
+  return out;
+}
+function normKey(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+function handleCsvImport(text) {
+  const lines = text.replace(/^\ufeff/, '').split(/\r?\n/).filter(l => l.trim());
+  if (!lines.length) return toast('CSV vazio.', 'error');
+  const first = lines[0];
+  impSep = [',', ';', '\t'].sort((a, b) => first.split(b).length - first.split(a).length)[0];
+  impRows = lines.map(l => parseCsvLine(l, impSep));
+  const hdr = impRows[0].map(normKey);
+  const findCol = keys => hdr.findIndex(h => keys.some(k => h.includes(k)));
+  const opts = impRows[0].map((h, i) => `<option value="${i}">${esc(h || `Coluna ${i + 1}`)}</option>`).join('');
+  $('#imp-col-name').innerHTML = opts;
+  $('#imp-col-status').innerHTML = `<option value="-1">Nenhum</option>` + opts;
+  $('#imp-col-note').innerHTML = `<option value="-1">Nenhum</option>` + opts;
+  const nIdx = findCol(['nome', 'aluno', 'estudante', 'name']);
+  $('#imp-col-name').value = nIdx >= 0 ? nIdx : 0;
+  $('#imp-col-status').value = findCol(['situacao', 'status', 'presenca']);
+  $('#imp-col-note').value = findCol(['obs', 'nota', 'observacao']);
+  $('#imp-csv-controls').hidden = false;
+  renderImpPreview();
+  open('#importDlg');
+}
+function renderImpPreview() {
+  const ni = +$('#imp-col-name').value, si = +$('#imp-col-status').value, oi = +$('#imp-col-note').value;
+  const data = impRows.slice(1, 6);
+  $('#imp-preview').innerHTML = `<table><thead><tr><th>Nome</th><th>Situação</th><th>Observação</th></tr></thead><tbody>${
+    data.map(r => `<tr><td>${esc(r[ni] || '')}</td><td>${si >= 0 ? esc(r[si] || '') : '—'}</td><td>${oi >= 0 ? esc(r[oi] || '') : '—'}</td></tr>`).join('')
+  }</tbody></table>`;
+}
+async function handleSmartFile(file) {
+  const ext = file.name.split('.').pop().toLowerCase();
+  if (ext === 'csv') return handleCsvImport(await file.text());
+  if (ext === 'txt') {
+    $('#pasteTextarea').value = await file.text();
+    return open('#pasteDlg');
   }
-  function mapStatus(val) {
-    const v = normTxt(val);
-    if (['p', 'presente', 'ok', '1', 'sim', 'compareceu'].includes(v)) return 'P';
-    if (['f', 'falta', 'ausente', '0', 'nao', 'a'].includes(v)) return 'F';
-    if (['j', 'justificado', 'justificativa', 'atestado', 'abono'].includes(v)) return 'J';
-    return '';
-  }
-  function renderSmartImportPreview() {
-    const body = $('#si-body');
-    if (siState.mode === 'csv') {
-      const opts = (sel) => `<option value="-1" ${sel === -1 ? 'selected' : ''}>— Ignorar —</option>` +
-        siState.headers.map((h, i) => `<option value="${i}" ${sel === i ? 'selected' : ''}>${esc(h || `Coluna ${i + 1}`)}</option>`).join('');
-      const sample = siState.rows.slice(0, 5);
-      body.innerHTML = `
-        <div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">
-          <div><label class="lbl" for="si-name-col">Coluna do Nome</label><select class="field" id="si-name-col">${opts(siState.nameCol)}</select></div>
-          <div><label class="lbl" for="si-status-col">Coluna da Situação (opcional)</label><select class="field" id="si-status-col">${opts(siState.statusCol)}</select></div>
-          <div><label class="lbl" for="si-note-col">Coluna de Observação (opcional)</label><select class="field" id="si-note-col">${opts(siState.noteCol)}</select></div>
-        </div>
-        <div class="diary" style="max-height:240px">
-          <table>
-            <thead><tr><th>Nome detectado</th><th>Situação (hoje)</th><th>Observação</th></tr></thead>
-            <tbody>${sample.map(r => `<tr>
-              <td style="text-align:left;padding:6px 10px">${esc(r[siState.nameCol] || '')}</td>
-              <td>${siState.statusCol >= 0 ? esc(mapStatus(r[siState.statusCol]) || r[siState.statusCol] || '—') : '—'}</td>
-              <td style="text-align:left;padding:6px 10px">${siState.noteCol >= 0 ? esc(r[siState.noteCol] || '') : '—'}</td>
-            </tr>`).join('')}</tbody>
-          </table>
-        </div>
-        <p class="muted">Total de linhas encontradas: <b>${siState.rows.length}</b>. As situações serão aplicadas na data atual da chamada (${br(dateVal())}).</p>`;
-      $('#si-name-col').onchange = e => { siState.nameCol = +e.target.value; renderSmartImportPreview(); };
-      $('#si-status-col').onchange = e => { siState.statusCol = +e.target.value; renderSmartImportPreview(); };
-      $('#si-note-col').onchange = e => { siState.noteCol = +e.target.value; renderSmartImportPreview(); };
-    } else {
-      body.innerHTML = `
-        <label class="lbl" for="si-names-area">Um nome por linha (edite ou remova o que não for aluno):</label>
-        <textarea class="field" id="si-names-area" style="min-height:220px">${esc(siState.names.join('\n'))}</textarea>
-        <p class="muted">Detectamos <b>${siState.names.length}</b> nome(s) no arquivo.</p>`;
-    }
-  }
-  function handleSmartCsv(text) {
-    const clean = text.replace(/^\ufeff/, '');
-    const lines = clean.split(/\r?\n/).filter(l => l.trim());
-    if (!lines.length) return toast('O arquivo CSV está vazio.', 'error');
-    const delim = detectDelimiter(clean);
-    const parsed = lines.map(l => parseCsvLine(l, delim));
-    const firstNorm = parsed[0].map(normTxt);
-    const nameRe = /(nome|aluno|estudante|discente|name|student)/;
-    const statusRe = /(status|situacao|presenca|falta|frequencia|attendance)/;
-    const noteRe = /(obs|nota|observacao|justificativa|comentario)/;
-    const hasHeader = firstNorm.some(h => nameRe.test(h) || statusRe.test(h) || noteRe.test(h));
-    const headers = hasHeader ? parsed[0] : parsed[0].map((_, i) => `Coluna ${i + 1}`);
-    const rows = hasHeader ? parsed.slice(1) : parsed;
-    let nameCol = hasHeader ? firstNorm.findIndex(h => nameRe.test(h)) : 0;
-    let statusCol = hasHeader ? firstNorm.findIndex(h => statusRe.test(h)) : -1;
-    let noteCol = hasHeader ? firstNorm.findIndex(h => noteRe.test(h)) : -1;
-    if (nameCol < 0) nameCol = 0;
-    siState = { mode: 'csv', headers, rows, nameCol, statusCol, noteCol, names: [] };
-    $('#si-subtitle').textContent = `CSV detectado (separador: ${delim === '\t' ? 'Tab' : `"${delim}"`})`;
-    renderSmartImportPreview();
-    openModal('#smartImportDlg');
-  }
-  function extractNamesFromJson(obj) {
-    const found = [];
-    const pick = arr => {
-      arr.forEach(item => {
-        if (typeof item === 'string' && item.trim()) found.push(item.trim());
-        else if (item && typeof item === 'object') {
-          const k = Object.keys(item).find(key => /(nome|name|fullname|aluno|estudante|student)/i.test(key));
-          if (k && typeof item[k] === 'string' && item[k].trim()) found.push(item[k].trim());
-        }
-      });
-    };
-    if (Array.isArray(obj)) pick(obj);
-    else if (obj && typeof obj === 'object') {
-      for (const v of Object.values(obj)) {
-        if (Array.isArray(v)) pick(v);
-        if (found.length) break;
-      }
-    }
-    return [...new Set(found)];
-  }
-  function handleSmartJson(text) {
+  if (ext === 'json') {
     let data;
-    try { data = JSON.parse(text); } catch { return toast('JSON inválido ou corrompido.', 'error'); }
-    const isBackup = data && Array.isArray(data.classes) && data.classes.length && data.classes.every(c => c && typeof c.name === 'string' && Array.isArray(c.students));
-    if (isBackup) {
-      return ask('Backup completo detectado', 'Este arquivo é um backup oficial do app. Deseja restaurar todos os dados?', 'Restaurar tudo', () => {
-        const { schedule, freqCard, ...rest } = data;
-        state = { ...state, ...rest };
-        state.classes.forEach(c => { if (!c.notes) c.notes = {}; });
-        state.activeClassId = active().id; save();
-        if (schedule) write(SCH_KEY, JSON.stringify(schedule));
-        if (freqCard && typeof freqCard === 'object') { fc = { ...fc, ...freqCard }; saveFc(); }
-        render(); renderSchedule(); renderFc(); toast('Backup restaurado.');
-      });
+    try { data = JSON.parse(await file.text()); } catch { return toast('JSON inválido.', 'error'); }
+    if (Array.isArray(data.classes) && data.classes.length) {
+      return ask('Restaurar backup?', 'Backup completo detectado. Deseja substituir os dados atuais?', 'Restaurar', () => applyBackup(data));
     }
-    const names = extractNamesFromJson(data);
-    if (!names.length) return toast('Não encontramos nomes de alunos neste JSON.', 'error');
-    siState = { mode: 'names', names, headers: [], rows: [], nameCol: 0, statusCol: -1, noteCol: -1 };
-    $('#si-subtitle').textContent = 'JSON externo normalizado automaticamente';
-    renderSmartImportPreview();
-    openModal('#smartImportDlg');
+    const arr = Array.isArray(data) ? data : (data.alunos || data.students || data.lista || []);
+    const names = arr.map(x => typeof x === 'string' ? x : (x?.name || x?.nome || x?.fullName || '')).filter(Boolean);
+    if (!names.length) return toast('Nenhum nome encontrado no JSON.', 'error');
+    $('#pasteTextarea').value = names.join('\n');
+    return open('#pasteDlg');
   }
-  async function handleSmartPdf(file) {
-    if (!window.pdfjsLib) return toast('Leitor de PDF indisponível (verifique a internet).', 'error');
+  if (ext === 'pdf') {
+    if (!window.pdfjsLib) return toast('Leitor de PDF precisa de internet.', 'error');
     toast('Lendo PDF...');
     try {
-      window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-      const pdfDoc = await window.pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
-      let fullText = '';
-      for (let i = 1; i <= pdfDoc.numPages; i++) {
-        const page = await pdfDoc.getPage(i);
-        const tc = await page.getTextContent();
-        fullText += tc.items.map(it => it.str).join('\n') + '\n';
+      const buf = await file.arrayBuffer();
+      const doc = await pdfjsLib.getDocument({ data: buf }).promise;
+      let text = '';
+      for (let i = 1; i <= doc.numPages; i++) {
+        const page = await doc.getPage(i);
+        const content = await page.getTextContent();
+        text += content.items.map(it => it.str).join('\n') + '\n';
       }
-      const names = [...new Set(fullText.split(/\r?\n/)
-        .map(l => l.replace(/^\s*\d{1,3}[\.\)\-\s]+/, '').trim())
-        .filter(l => l.length >= 3 && l.length <= 60 && /[A-Za-zÀ-ÿ]/.test(l) && !/^(nome|aluno|turma|data|pagina|página|assinatura|sala|turno|presen)/i.test(l)))];
-      if (!names.length) return toast('Nenhum nome legível encontrado no PDF.', 'error');
-      siState = { mode: 'names', names, headers: [], rows: [], nameCol: 0, statusCol: -1, noteCol: -1 };
-      $('#si-subtitle').textContent = `PDF lido (${pdfDoc.numPages} página(s)) — revise os nomes`;
-      renderSmartImportPreview();
-      openModal('#smartImportDlg');
-    } catch {
-      toast('Não foi possível ler este PDF.', 'error');
-    }
+      const cleaned = text.split(/\r?\n/).map(l => l.replace(/^\s*\d+\s*[-.)]\s*/, '').trim()).filter(l => l.length > 2 && !/^(nome|aluno|lista|data|pagina)/i.test(l));
+      $('#pasteTextarea').value = cleaned.join('\n');
+      open('#pasteDlg');
+    } catch { toast('Não foi possível ler este PDF.', 'error'); }
   }
-  async function smartImportFile(file) {
-    const ext = (file.name.split('.').pop() || '').toLowerCase();
-    closeTools();
-    if (ext === 'pdf') return handleSmartPdf(file);
-    const text = await file.text();
-    if (ext === 'json') return handleSmartJson(text);
-    if (ext === 'csv') return handleSmartCsv(text);
-    const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-    if (!lines.length) return toast('Arquivo vazio.', 'error');
-    siState = { mode: 'names', names: lines, headers: [], rows: [], nameCol: 0, statusCol: -1, noteCol: -1 };
-    $('#si-subtitle').textContent = 'Lista de texto detectada';
-    renderSmartImportPreview();
-    openModal('#smartImportDlg');
-  }
-  async function share() {
-    const c = active(), d = daily();
-    const group = k => c.students.filter(s => d[s.id] === k).sort(byName).map(s => s.name);
-    const line = (l, a) => `*${l} (${a.length}):* ${a.join(', ') || '-'}`;
-    const text = `*Lista de Presença - ${br(dateVal())}*\n${c.institution ? `*Instituição:* ${c.institution}\n` : ''}*Turma:* ${c.name} (Sala ${c.room} - ${c.shift})\n\n✅ ${line('Presentes', group('P'))}\n❌ ${line('Faltas', group('F'))}\n⚠️ ${line('Justificados', group('J'))}`;
-    closeTools();
-    if (navigator.share) return navigator.share({ title: `Presença - ${c.name}`, text }).catch(() => {});
-    try { await navigator.clipboard.writeText(text); toast('Resumo copiado.'); }
-    catch {
-      const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select();
-      toast(document.execCommand('copy') ? 'Resumo copiado.' : 'Não foi possível copiar.');
-      t.remove();
-    }
-  }
+}
 
-  /* ---------- Grade Escolar (genérica) ---------- */
-  const BASE = [
-    [['Disciplina 1','Professor A'],['Disciplina 2','Professor B'],['Disciplina 3','Professor C'],['Disciplina 4','Professor D'],['Disciplina 5','Professor E']],
-    [['Disciplina 6','Professor F'],['Disciplina 7','Professor G'],['Disciplina 2','Professor B'],['Disciplina 3','Professor C'],['Disciplina 8','Professor H']],
-    'Intervalo',
-    [['Disciplina 3','Professor C'],['Disciplina 9','Professor I'],['Disciplina 10','Professor J'],['Disciplina 2','Professor B'],['Disciplina 11','Professor K']],
-    [['Disciplina 2','Professor B'],['Disciplina 3','Professor C'],['Disciplina 12','Professor L'],['Disciplina 5','Professor E'],['Disciplina 13','Professor M']]
-  ];
-  const todayIdx = () => new Date().getDay() - 1;
-  let selDay = todayIdx() >= 0 && todayIdx() < 5 ? todayIdx() : 0, editing = false, slots = [], rowsCache = [];
-  const sch = () => { try { return JSON.parse(read(SCH_KEY)) || {}; } catch { return {}; } };
-  const saveSch = (k, v) => { if (!write(SCH_KEY, JSON.stringify({ ...sch(), [k]: v }))) toast('Não foi possível salvar a grade.', 'error'); };
-  const putRows = rows => saveSch('rows', rows);
-  const putRowsDebounced = debounce(putRows, 250);
-  const okT = t => /^\d{2}:\d{2}$/.test(t || '');
-  const mins = t => { const [h, m] = String(t).split(':').map(Number); return h * 60 + m; };
-  const hm = n => { n = ((Math.round(n) % 1440) + 1440) % 1440; return `${pad(Math.floor(n / 60))}:${pad(n % 60)}`; };
-
-  function getRows() {
-    const d = sch();
-    if (Array.isArray(d.rows) && d.rows.length) return d.rows;
-    let cur = mins(okT(d.t1) ? d.t1 : '07:30');
-    return BASE.map(row => {
-      const brk = typeof row === 'string', st = cur;
-      cur += brk ? 20 : 50;
-      return brk
-        ? { type: 'break', s: hm(st), e: hm(cur), label: row }
-        : { type: 'class', s: hm(st), e: hm(cur), cells: row.map(c => [...c]) };
-    });
-  }
-  const tbox = (r, i) => editing
-    ? `<div class="tedit"><input type="time" data-t="s" data-r="${i}" value="${esc(r.s)}" aria-label="Início"><input type="time" data-t="e" data-r="${i}" value="${esc(r.e)}" aria-label="Fim"></div>`
-    : `<div class="slot-time"><b>${esc(r.s)}</b>${esc(r.e)}</div>`;
-  const delBtn = i => editing ? `<button class="icon-btn del-row" data-del="${i}" aria-label="Remover linha"><svg class="i"><use href="#i-x"/></svg></button>` : '';
-  const inputs = (r, i, c) => `<div class="cell">${[0, 1].map(k => `<input data-r="${i}" data-c="${c}" data-k="${k}" value="${esc(r.cells?.[c]?.[k] ?? '')}" placeholder="${k ? 'Professor' : 'Disciplina'}" aria-label="${k ? 'Professor' : 'Disciplina'}, ${DAYS[c]}" ${editing ? '' : 'readonly'}>`).join('')}</div>`;
-  const labelInput = i => `<input data-label="${i}" value="${esc(rowsCache[i]?.label ?? '')}" placeholder="Nome do intervalo" aria-label="Nome do intervalo">`;
-
-  function renderSchedule() {
-    const rows = getRows(); rowsCache = rows;
-    let num = 0, prev = 0;
-    slots = rows.map(r => {
-      let st = mins(r.s); while (st < prev) st += 1440;
-      let en = mins(r.e); while (en < st) en += 1440;
-      prev = st;
-      return { s: st, e: en, label: r.type === 'break' ? (r.label || 'Intervalo') : `${++num}º horário` };
-    });
-    $('#sch-start').value = rows[0].s;
-    $('#sch-end').value = rows.at(-1).e;
-    const dur = slots.at(-1).e - slots[0].s;
-    $('#sch-duration').textContent = `${Math.floor(dur / 60)}h${pad(dur % 60)}`;
-    $('#sch-addbar').hidden = !editing;
-    $('#week-table').classList.toggle('editing', editing);
-
-    $('#days').innerHTML = DAYS.map((d, i) => `<button role="tab" data-d="${i}" aria-selected="${i === selDay}" class="${i === todayIdx() ? 'today' : ''}" aria-label="${d}">${d.slice(0, 3)}</button>`).join('');
-    $('#day-list').innerHTML = rows.map((r, i) => r.type === 'break'
-      ? `<div class="break${editing ? ' edit' : ''}" data-slot="${i}">${editing
-          ? `<div class="brk-edit">${labelInput(i)}${delBtn(i)}</div>${tbox(r, i)}`
-          : `<b>${esc(r.label)}</b><br>Intervalo das ${esc(r.s)} às ${esc(r.e)}`}</div>`
-      : `<div class="lesson${editing ? ' edit' : ''}" data-slot="${i}" data-day="${selDay}">${editing
-          ? `<div class="lesson-head">${tbox(r, i)}${delBtn(i)}</div>` : tbox(r, i)}${inputs(r, i, selDay)}</div>`).join('');
-    $('#week-table').innerHTML = `<table><thead><tr><th>Horário</th>${DAYS.map((d, i) => `<th class="${i === todayIdx() ? 'today' : ''}">${d}</th>`).join('')}</tr></thead><tbody>${rows.map((r, i) => `<tr><td class="slot-time" data-slot="${i}">${tbox(r, i)}${delBtn(i)}</td>${r.type === 'break'
-      ? `<td colspan="5" data-slot="${i}">${editing ? labelInput(i) : `<b>${esc(r.label)}</b>`}</td>`
-      : DAYS.map((_, c) => `<td data-slot="${i}" data-day="${c}">${inputs(r, i, c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
-    tick();
-  }
-  function tick() {
-    const now = new Date(), d = todayIdx(), week = d >= 0 && d < 5;
-    $('#currentTime').textContent = now.toLocaleTimeString('pt-BR');
-    if (!slots.length) return;
-    let n = now.getHours() * 60 + now.getMinutes();
-    const first = slots[0].s, last = slots.at(-1).e;
-    if (n < 180 && n < first) n += 1440;
-    const idx = week ? slots.findIndex(x => n >= x.s && n < x.e) : -1;
-    const pct = week && n >= first && last > first ? Math.min(100, Math.round(((n - first) / (last - first)) * 100)) : 0;
-    $('#sch-bar').style.width = `${pct}%`;
-    $('#sch-pct').textContent = `${pct}%`;
-    $('#sch-status').textContent = !week ? 'Fim de semana, sem aulas' : idx >= 0 ? `Agora: ${slots[idx].label}` : n < first ? `As aulas começam às ${hm(first)}` : 'Aulas encerradas por hoje';
-    $$('[data-slot]').forEach(el => el.classList.toggle('now', idx >= 0 && +el.dataset.slot === idx && (el.dataset.day === undefined || +el.dataset.day === d)));
-  }
-  function schedulePdf() {
-    const rows = getRows();
-    pdf(`<h1 style="font-size:19px;text-align:center;margin-bottom:12px">Grade Escolar - ${esc(active().name)}</h1>
-      <table style="width:100%;border-collapse:collapse;text-align:center;table-layout:fixed">
-        <tr><th style="${cellCss};background:#f3f4f6">Horário</th>${DAYS.map(d => `<th style="${cellCss};background:#f3f4f6">${d}</th>`).join('')}</tr>
-        ${rows.map(r => `<tr><td style="${cellCss}">${esc(r.s)} - ${esc(r.e)}</td>${r.type === 'break'
-          ? `<td colspan="5" style="${cellCss};background:#fef3c7"><b>${esc(r.label)}</b></td>`
-          : DAYS.map((_, c) => `<td style="${cellCss}"><b>${esc(r.cells?.[c]?.[0] ?? '')}</b><br>${esc(r.cells?.[c]?.[1] ?? '')}</td>`).join('')}</tr>`).join('')}
-      </table>`,
-      'grade_escolar.pdf', 'landscape');
-  }
-  function addRow(type) {
-    const rows = getRows(), last = rows.at(-1), st = last ? last.e : '07:30', brk = type === 'break';
-    rows.push(brk ? { type, s: st, e: hm(mins(st) + 20), label: 'Intervalo' } : { type, s: st, e: hm(mins(st) + 50), cells: Array.from({ length: 5 }, () => ['', '']) });
-    putRows(rows); renderSchedule();
-    toast(brk ? 'Intervalo adicionado.' : 'Aula adicionada.');
-  }
-
-  /* ---------- Cartão de Frequência Mensal ---------- */
-  const FC_ST = { '': '—', P: 'Presente', A: 'Ausente', V: 'Férias', H: 'Feriado', W: 'Fim de semana' };
-  const fcDaysIn = (y, m) => new Date(y, m + 1, 0).getDate();
-  const fcKey = (y, m, d) => `${y}-${pad(m + 1)}-${pad(d)}`;
-  const isWe = (y, m, d) => { const w = new Date(y, m, d).getDay(); return w === 0 || w === 6; };
-  const fcGetStatus = (k, y, m, d) => (Object.prototype.hasOwnProperty.call(fc.days, k) ? (fc.days[k].status || '') : (isWe(y, m, d) ? 'W' : ''));
-  const fcGetRubric = k => (fc.days[k] && fc.days[k].rubric) || '';
-
-  function fcSetStatus(k, status) {
-    if (!fc.days[k]) fc.days[k] = {};
-    fc.days[k].status = status;
-    if (fc.defaultRubric && ['P', 'A', 'V'].includes(status) && !fc.days[k].rubric) {
-      fc.days[k].rubric = fc.defaultRubric;
-    }
-    saveFc();
-  }
-  function fcCounts() {
-    const total = fcDaysIn(fc.year, fc.month);
-    const c = { P: 0, A: 0, V: 0, H: 0, W: 0, total };
-    for (let d = 1; d <= total; d++) {
-      const s = fcGetStatus(fcKey(fc.year, fc.month, d), fc.year, fc.month, d);
-      if (s in c) c[s]++;
-    }
-    c.workdays = total - c.W - c.H;
-    const tracked = c.P + c.A + c.V;
-    c.freq = tracked > 0 ? Math.round(((c.P + c.V) / tracked) * 100) : null;
-    return c;
-  }
-  function initFcSelectors() {
-    $('#fc-month').innerHTML = MONTHS.map((m, i) => `<option value="${i}">${m}</option>`).join('');
-    const cy = new Date().getFullYear();
-    $('#fc-year').innerHTML = Array.from({ length: 9 }, (_, i) => cy - 3 + i).map(y => `<option value="${y}">${y}</option>`).join('');
-  }
-  function renderFc() {
-    $('#fc-userName').value = fc.userName || '';
-    $('#fc-nb').value = fc.nb || '';
-    $('#fc-course').value = fc.course || '';
-    $('#fc-institution').value = fc.institution || '';
-    $('#fc-period').value = fc.period || '';
-    $('#fc-rubric').value = fc.defaultRubric || '';
-    $('#fc-month').value = fc.month;
-    $('#fc-year').value = fc.year;
-
-    const c = fcCounts();
-    $('#fc-chips').innerHTML = `
-      <span class="fc-chip">Total: ${c.total}</span>
-      <span class="fc-chip P">Presentes: ${c.P}</span>
-      <span class="fc-chip A">Ausentes: ${c.A}</span>
-      <span class="fc-chip V">Férias: ${c.V}</span>
-      <span class="fc-chip H">Feriados: ${c.H}</span>
-      <span class="fc-chip W">Fins de semana: ${c.W}</span>
-      <span class="fc-chip">Dias úteis: ${c.workdays}</span>
-    `;
-    $('#fc-freq-val').textContent = c.freq === null ? '—' : `${c.freq}%`;
-    $('#fc-freq-bar').style.width = c.freq === null ? '0%' : `${c.freq}%`;
-
-    const t = new Date();
-    const todayKey = fcKey(t.getFullYear(), t.getMonth(), t.getDate());
-    const viewingCurrent = fc.year === t.getFullYear() && fc.month === t.getMonth();
-    const todayMarked = fc.days[todayKey] && fc.days[todayKey].status;
-    $('#fc-alert').hidden = !(viewingCurrent && !todayMarked);
-    $('#fc-alert-date').textContent = `${pad(t.getDate())}/${pad(t.getMonth() + 1)}`;
-
-    const total = fcDaysIn(fc.year, fc.month);
-    const buildRow = d => {
-      const k = fcKey(fc.year, fc.month, d);
-      const wd = new Date(fc.year, fc.month, d).getDay();
-      const s = fcGetStatus(k, fc.year, fc.month, d);
-      const r = fcGetRubric(k);
-      const ph = s === 'H' ? 'Nome do feriado' : s === 'W' ? '—' : 'Rubrica / Obs';
-      return `<div class="fc-row ${k === todayKey ? 'today' : ''}" data-status="${s}">
-        <div class="fc-day"><b>${pad(d)}</b><small>${WD_SHORT[wd]}</small></div>
-        <select data-fc-status="${k}">
-          ${Object.entries(FC_ST).map(([val, lbl]) => `<option value="${val}" ${s === val ? 'selected' : ''}>${lbl}</option>`).join('')}
-        </select>
-        <input type="text" data-fc-rubric="${k}" value="${esc(r)}" placeholder="${ph}">
-      </div>`;
-    };
-    let left = '', right = '';
-    for (let d = 1; d <= total; d++) {
-      if (d <= 15) left += buildRow(d);
-      else right += buildRow(d);
-    }
-    $('#fc-col-left').innerHTML = left;
-    $('#fc-col-right').innerHTML = right;
-  }
-  function fcMarkToday(status) {
-    const t = new Date();
-    fc.year = t.getFullYear();
-    fc.month = t.getMonth();
-    fcSetStatus(fcKey(t.getFullYear(), t.getMonth(), t.getDate()), status);
-    renderFc();
-    toast(`Hoje marcado como ${FC_ST[status]}.`);
-  }
-  function fcPdf() {
-    const total = fcDaysIn(fc.year, fc.month), c = fcCounts();
-    const thead = `<tr>${['Dia','Sem','Status','Rubrica'].map(h => `<th style="${cellCss};text-align:left;background:#f3f4f6">${h}</th>`).join('')}</tr>`;
-    const rows = (from, to) => {
-      let h = '';
-      for (let d = from; d <= to; d++) {
-        const k = fcKey(fc.year, fc.month, d);
-        const wd = new Date(fc.year, fc.month, d).getDay();
-        const s = fcGetStatus(k, fc.year, fc.month, d);
-        h += `<tr style="${wd % 6 === 0 ? 'background:#f8fafc' : ''}"><td style="${cellCss}">${pad(d)}</td><td style="${cellCss}">${WD_SHORT[wd]}</td><td style="${cellCss}">${esc(FC_ST[s] || '—')}</td><td style="${cellCss}">${esc(fcGetRubric(k))}</td></tr>`;
-      }
-      return h;
-    };
-    pdf(`<h1 style="font-size:19px;text-align:center">Cartão de Frequência - ${MONTHS[fc.month]} / ${fc.year}</h1>
-      <p style="font-size:12px;margin:8px 0 12px"><b>Nome:</b> ${esc(fc.userName) || '—'} | <b>Matrícula:</b> ${esc(fc.nb) || '—'}<br><b>Curso:</b> ${esc(fc.course) || '—'} | <b>Instituição:</b> ${esc(fc.institution) || '—'} | <b>Período:</b> ${esc(fc.period) || '—'}</p>
-      <div style="display:flex;gap:12px">
-        <table style="flex:1;border-collapse:collapse">${thead}${rows(1, 15)}</table>
-        <table style="flex:1;border-collapse:collapse">${thead}${rows(16, total)}</table>
-      </div>
-      <p style="font-size:12px;margin-top:12px"><b>Presentes:</b> ${c.P} | <b>Ausentes:</b> ${c.A} | <b>Férias:</b> ${c.V} | <b>Feriados:</b> ${c.H} | <b>Frequência:</b> ${c.freq === null ? '—' : c.freq + '%'}</p>`,
-      `cartao_frequencia_${pad(fc.month + 1)}_${fc.year}.pdf`, 'portrait');
-  }
-  function fcCsv() {
-    const total = fcDaysIn(fc.year, fc.month);
-    const rows = [['Data','Semana','Status','Rubrica']];
-    for (let d = 1; d <= total; d++) {
-      const k = fcKey(fc.year, fc.month, d);
-      const wd = new Date(fc.year, fc.month, d).getDay();
-      rows.push([`${pad(d)}/${pad(fc.month + 1)}/${fc.year}`, WD_SHORT[wd], FC_ST[fcGetStatus(k, fc.year, fc.month, d)] || '', fcGetRubric(k)]);
-    }
-    download(`cartao_${MONTHS[fc.month].toLowerCase()}_${fc.year}.csv`, '\ufeff' + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n'), 'text/csv;charset=utf-8');
-    toast('CSV do cartão exportado.');
-  }
-
-  /* ---------- Navegação e eventos ---------- */
-  function setView(v) {
-    $('#view-attendance').hidden = v !== 'attendance';
-    $('#view-schedule').hidden = v !== 'schedule';
-    $('#view-freqcard').hidden = v !== 'freqcard';
-    $('#hero').hidden = v !== 'attendance';
-    $('#fab').hidden = v !== 'attendance';
-    $$('[data-nav]').forEach(b => b.dataset.nav === v ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
-    closeTools();
-    scrollTo(0, 0);
-  }
-  function auth() {
-    const ok = !state.requireLogin || sessionStorage.getItem(SESSION) === 'true';
-    $('#login-screen').hidden = ok;
-    $('#app').hidden = !ok;
-    if (ok) render();
-  }
-
-  $('.nav').addEventListener('click', e => {
-    const v = e.target.closest('[data-nav]')?.dataset.nav;
-    if (v === 'attendance' || v === 'schedule' || v === 'freqcard') {
-      setView(v);
-      if (v === 'freqcard') renderFc();
-    }
-    if (v === 'diary') { renderDiary(); openModal('#diaryDlg'); }
-    if (v === 'reports') openReports();
-    if (v === 'more') {
-      if ($('#tools').classList.contains('open')) return closeTools();
-      if ($('#view-attendance').hidden) setView('attendance');
-      openTools();
-    }
+/* ---------- Grade Escolar ---------- */
+const BASE = [
+  [['Disciplina 1','Professor A'],['Disciplina 2','Professor B'],['Disciplina 3','Professor C'],['Disciplina 4','Professor D'],['Disciplina 5','Professor E']],
+  [['Disciplina 6','Professor F'],['Disciplina 7','Professor G'],['Disciplina 2','Professor B'],['Disciplina 3','Professor C'],['Disciplina 8','Professor H']],
+  'Intervalo',
+  [['Disciplina 3','Professor C'],['Disciplina 9','Professor I'],['Disciplina 10','Professor J'],['Disciplina 2','Professor B'],['Disciplina 11','Professor K']],
+  [['Disciplina 2','Professor B'],['Disciplina 3','Professor C'],['Disciplina 12','Professor L'],['Disciplina 5','Professor E'],['Disciplina 13','Professor M']]
+];
+const todayIdx = () => new Date().getDay() - 1;
+let selDay = todayIdx() >= 0 && todayIdx() < 5 ? todayIdx() : 0, editing = false, slots = [], rowsCache = [];
+const sch = () => { try { return JSON.parse(read(SCH_KEY)) || {}; } catch { return {}; } };
+const putRows = rows => write(SCH_KEY, JSON.stringify({ ...sch(), rows }));
+let schTimer;
+const putRowsDebounced = rows => { clearTimeout(schTimer); schTimer = setTimeout(() => putRows(rows), 200); };
+const okT = t => /^\d{2}:\d{2}$/.test(t || '');
+const mins = t => { const [h, m] = String(t).split(':').map(Number); return h * 60 + m; };
+const hm = n => { n = ((Math.round(n) % 1440) + 1440) % 1440; return `${pad(Math.floor(n / 60))}:${pad(n % 60)}`; };
+function getRows() {
+  const d = sch();
+  if (Array.isArray(d.rows) && d.rows.length) return d.rows;
+  let cur = mins('07:30');
+  return BASE.map(row => {
+    const brk = typeof row === 'string', st = cur;
+    cur += brk ? 20 : 50;
+    return brk ? { type:'break', s:hm(st), e:hm(cur), label:row } : { type:'class', s:hm(st), e:hm(cur), cells:row.map(c => [...c]) };
   });
-  $('#fab').onclick = () => { openTools(); setTimeout(() => $('#studentName').focus(), 220); };
-  $('#scrim').onclick = closeTools;
-  $('.tools-close').onclick = closeTools;
-  $$('dialog').forEach(d => d.addEventListener('click', e => {
-    if (e.target === d) {
-      const r = d.getBoundingClientRect();
-      if (e.clientY < r.top || e.clientY > r.bottom || e.clientX < r.left || e.clientX > r.right) d.close();
-    }
-  }));
-  $$('[data-close]').forEach(b => b.onclick = () => b.closest('dialog').close());
-
-  /* ---------- Atalhos de teclado na Chamada ---------- */
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') { closeTools(); return; }
-    if ($('#view-attendance').hidden || $('dialog[open]')) return;
-    if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
-
-    const list = getVisibleStudents();
-    if (!list.length) return;
-    if (e.key === 'ArrowDown') {
-      e.preventDefault();
-      kbIndex = Math.min(list.length - 1, kbIndex + 1);
-      render();
-      $(`#roll [data-id="${CSS.escape(list[kbIndex].id)}"]`)?.scrollIntoView({ block: 'nearest' });
-    } else if (e.key === 'ArrowUp') {
-      e.preventDefault();
-      kbIndex = Math.max(0, kbIndex <= 0 ? 0 : kbIndex - 1);
-      render();
-      $(`#roll [data-id="${CSS.escape(list[kbIndex].id)}"]`)?.scrollIntoView({ block: 'nearest' });
-    } else if (['p', 'f', 'j'].includes(e.key.toLowerCase()) && kbIndex >= 0 && list[kbIndex]) {
-      e.preventDefault();
-      const st = e.key.toUpperCase();
-      const s = list[kbIndex];
-      mark(active(), dateVal(), s.id, st);
-      toast(`${s.name}: ${ST[st]}`);
-      render();
-    }
+}
+function renderSchedule() {
+  const rows = getRows(); rowsCache = rows;
+  let num = 0, prev = 0;
+  slots = rows.map(r => {
+    let st = mins(r.s); while (st < prev) st += 1440;
+    let en = mins(r.e); while (en < st) en += 1440;
+    prev = st;
+    return { s: st, e: en, label: r.type === 'break' ? (r.label || 'Intervalo') : `${++num}º horário` };
   });
+  $('#sch-start').value = rows[0].s;
+  $('#sch-end').value = rows.at(-1).e;
+  const dur = slots.at(-1).e - slots[0].s;
+  $('#sch-duration').textContent = `${Math.floor(dur / 60)}h${pad(dur % 60)}`;
+  $('#sch-addbar').hidden = !editing;
+  const tbox = (r, i) => editing ? `<div class="tedit"><input type="time" data-t="s" data-r="${i}" value="${esc(r.s)}"><input type="time" data-t="e" data-r="${i}" value="${esc(r.e)}"></div>` : `<div class="slot-time"><b>${esc(r.s)}</b>${esc(r.e)}</div>`;
+  const delB = i => editing ? `<button class="icon-btn del-row" data-del="${i}" aria-label="Remover"><svg class="i"><use href="#i-x"/></svg></button>` : '';
+  const inp = (r, i, c) => `<div class="cell">${[0,1].map(k => `<input data-r="${i}" data-c="${c}" data-k="${k}" value="${esc(r.cells?.[c]?.[k] ?? '')}" placeholder="${k?'Professor':'Disciplina'}" ${editing?'':'readonly'}>`).join('')}</div>`;
+  const lbl = i => `<input data-label="${i}" value="${esc(rowsCache[i]?.label ?? '')}" placeholder="Intervalo">`;
+  $('#days').innerHTML = DAYS.map((d, i) => `<button role="tab" data-d="${i}" aria-selected="${i===selDay}" class="${i===todayIdx()?'today':''}">${d.slice(0,3)}</button>`).join('');
+  $('#day-list').innerHTML = rows.map((r, i) => r.type === 'break'
+    ? `<div class="break${editing?' edit':''}" data-slot="${i}">${editing?`<div class="brk-edit">${lbl(i)}${delB(i)}</div>${tbox(r,i)}`:`<b>${esc(r.label)}</b><br>${esc(r.s)} às ${esc(r.e)}`}</div>`
+    : `<div class="lesson${editing?' edit':''}" data-slot="${i}" data-day="${selDay}">${editing?`<div class="lesson-head">${tbox(r,i)}${delB(i)}</div>`:tbox(r,i)}${inp(r,i,selDay)}</div>`).join('');
+  $('#week-table').innerHTML = `<table><thead><tr><th>Horário</th>${DAYS.map((d,i)=>`<th class="${i===todayIdx()?'today':''}">${d}</th>`).join('')}</tr></thead><tbody>${rows.map((r,i)=>`<tr><td class="slot-time" data-slot="${i}">${tbox(r,i)}${delB(i)}</td>${r.type==='break'?`<td colspan="5" data-slot="${i}">${editing?lbl(i):`<b>${esc(r.label)}</b>`}</td>`:DAYS.map((_,c)=>`<td data-slot="${i}" data-day="${c}">${inp(r,i,c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  tick();
+}
+function tick() {
+  const now = new Date(), d = todayIdx(), week = d >= 0 && d < 5;
+  $('#currentTime').textContent = now.toLocaleTimeString('pt-BR');
+  if (!slots.length) return;
+  let n = now.getHours() * 60 + now.getMinutes();
+  const first = slots[0].s, last = slots.at(-1).e;
+  const idx = week ? slots.findIndex(x => n >= x.s && n < x.e) : -1;
+  const pct = week && n >= first && last > first ? Math.min(100, Math.round((n - first) / (last - first) * 100)) : 0;
+  $('#sch-bar').style.width = `${pct}%`; $('#sch-pct').textContent = `${pct}%`;
+  $('#sch-status').textContent = !week ? 'Fim de semana' : idx >= 0 ? `Agora: ${slots[idx].label}` : n < first ? `Início às ${hm(first)}` : 'Aulas encerradas';
+  $$('[data-slot]').forEach(el => el.classList.toggle('now', idx >= 0 && +el.dataset.slot === idx && (el.dataset.day === undefined || +el.dataset.day === d)));
+}
 
-  $('#login-form').onsubmit = async e => {
-    e.preventDefault();
-    const entered = $('#login-password').value.trim();
-    const ok = await verifyPwd(entered);
-    if (!ok) return $('#login-error').textContent = 'Senha incorreta. Tente novamente.';
-    sessionStorage.setItem(SESSION, 'true');
-    $('#login-error').textContent = '';
-    $('#login-password').value = '';
-    auth();
-  };
-  $('#logout-btn').onclick = () => ask('Bloquear o app?', 'A senha será pedida para entrar novamente.', 'Bloquear', () => {
-    state.requireLogin = true; sessionStorage.removeItem(SESSION); save(); auth();
-  });
-  $('#theme-toggle').onclick = () => {
-    const dark = document.documentElement.dataset.theme !== 'dark';
-    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-    $('#meta-theme-color')?.setAttribute('content', dark ? '#1c1c1e' : '#f4f4f6');
-    write('theme', dark ? 'dark' : 'light');
-  };
+/* ---------- Cartão de Frequência Mensal ---------- */
+let fc = { userName:'', nb:'', course:'', institution:'', period:'', defaultRubric:'', year:new Date().getFullYear(), month:new Date().getMonth(), days:{} };
+let fcTimer;
+function loadFc() { try { const p = JSON.parse(read(FC_KEY)); if (p && typeof p === 'object') fc = { ...fc, ...p, days: p.days || {} }; } catch {} }
+function saveFc(now = false) {
+  clearTimeout(fcTimer);
+  const run = () => write(FC_KEY, JSON.stringify(fc));
+  now ? run() : (fcTimer = setTimeout(run, 250));
+}
+const fcDim = (y, m) => new Date(y, m + 1, 0).getDate();
+const fcKey = (y, m, d) => `${y}-${pad(m + 1)}-${pad(d)}`;
+const fcWknd = (y, m, d) => [0, 6].includes(new Date(y, m, d).getDay());
+const fcGet = (k, y, m, d) => fc.days[k] ? (fc.days[k].status || '') : (fcWknd(y, m, d) ? 'W' : '');
 
-  $('#class-selector').onchange = e => { state.activeClassId = e.target.value; filter = ''; kbIndex = -1; save(); render(); };
-  $('#edit-class-btn').onclick = () => {
-    const c = active();
-    $('#e-inst').value = c.institution || '';
-    $('#e-name').value = c.name;
-    $('#e-room').value = c.room || '';
-    $('#e-shift').value = c.shift || '';
-    $('#e-bim').value = c.bimester || '';
-    openModal('#classDlg');
+function easterDate(y) {
+  const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451);
+  return new Date(y, Math.floor((h+l-7*m+114)/31)-1, ((h+l-7*m+114)%31)+1);
+}
+function brHolidays(y) {
+  const add = (dt, n) => { const x = new Date(dt); x.setDate(x.getDate() + n); return iso(x); };
+  const p = easterDate(y);
+  return {
+    [`${y}-01-01`]: 'Ano Novo', [`${y}-04-21`]: 'Tiradentes', [`${y}-05-01`]: 'Dia do Trabalho',
+    [`${y}-09-07`]: 'Independência', [`${y}-10-12`]: 'N. Sra. Aparecida', [`${y}-11-02`]: 'Finados',
+    [`${y}-11-15`]: 'Proclamação da República', [`${y}-11-20`]: 'Consciência Negra', [`${y}-12-25`]: 'Natal',
+    [add(p, -48)]: 'Carnaval', [add(p, -47)]: 'Carnaval', [add(p, -2)]: 'Sexta-feira Santa', [add(p, 60)]: 'Corpus Christi'
   };
-  $('#meta-bar').onclick = e => { if (!e.target.closest('.clock')) $('#edit-class-btn').click(); };
-  $('#class-form').onsubmit = e => {
-    e.preventDefault();
-    const name = $('#e-name').value.trim();
-    if (!name) return toast('Informe o nome da turma.', 'error');
-    Object.assign(active(), {
-      institution: $('#e-inst').value.trim(),
-      name,
-      room: $('#e-room').value.trim(),
-      shift: $('#e-shift').value.trim(),
-      bimester: $('#e-bim').value.trim()
-    });
-    save(); render(); $('#classDlg').close(); toast('Turma salva.');
-  };
-
-  $('#attendanceDate').onchange = () => { if (!dateVal()) $('#attendanceDate').value = iso(new Date()); render(); };
-  const shiftDay = n => { const d = fromIso(dateVal()); d.setDate(d.getDate() + n); $('#attendanceDate').value = iso(d); render(); };
-  $('#prev-day').onclick = () => shiftDay(-1);
-  $('#next-day').onclick = () => shiftDay(1);
-  $('#searchStudent').oninput = () => { kbIndex = -1; render(); };
-  $('#sort').onchange = e => { sort = e.target.value; render(); };
-  $('#tally').onclick = e => { const b = e.target.closest('[data-f]'); if (b) { filter = filter === b.dataset.f ? '' : b.dataset.f; render(); } };
-  $('#empty').onclick = e => {
-    if (e.target.closest('[data-paste]')) openModal('#pasteDlg');
-    if (e.target.closest('[data-reset]')) { filter = ''; $('#searchStudent').value = ''; render(); }
-  };
-  $('#roll').onclick = e => {
-    const li = e.target.closest('[data-id]'); if (!li) return;
-    const id = li.dataset.id;
-    const noteBtn = e.target.closest('[data-note]');
-    if (noteBtn) {
-      const s = active().students.find(x => x.id === id);
-      noteStudentId = id;
-      $('#note-title').textContent = `Nota — ${s ? s.name : 'Aluno'}`;
-      $('#note-input').value = dailyNotes()[id] || '';
-      openModal('#noteDlg');
-      return;
-    }
-    const key = e.target.closest('[data-st]');
-    if (key) {
-      const st = key.dataset.st;
-      mark(active(), dateVal(), id, daily()[id] === st ? '' : st);
-      render();
-      navigator.vibrate?.(12);
-    } else if (e.target.closest('.who')) openStudent(id);
-  };
-  $('#note-form').onsubmit = e => {
-    e.preventDefault();
-    if (!noteStudentId) return;
-    setNote(active(), dateVal(), noteStudentId, $('#note-input').value);
-    $('#noteDlg').close(); render(); toast('Observação salva.');
-  };
-  $('#note-clear').onclick = () => {
-    if (!noteStudentId) return;
-    setNote(active(), dateVal(), noteStudentId, '');
-    $('#noteDlg').close(); render(); toast('Observação removida.');
-  };
-
-  $('#add-form').onsubmit = e => {
-    e.preventDefault();
-    const name = $('#studentName').value.trim(); if (!name) return;
-    if (!addNames([name])) return toast('Este aluno já está na lista.', 'error');
-    $('#studentName').value = ''; $('#studentName').focus(); toast(`${name} adicionado.`);
-  };
-  $('#pasteListBtn').onclick = () => openModal('#pasteDlg');
-  $('#confirmPasteButton').onclick = () => {
-    const n = addNames($('#pasteTextarea').value.split(/\r?\n/));
-    $('#pasteTextarea').value = ''; $('#pasteDlg').close(); toast(`${n} aluno(s) adicionado(s).`);
-  };
-  $('#importCsvBtn').onclick = () => $('#csvFileInput').click();
-  $('#csvFileInput').onchange = async e => { const f = e.target.files[0]; if (f) await smartImportFile(f); e.target.value = ''; };
-
-  /* ---------- Modelos prontos para download ---------- */
-  $('#templatesBtn').onclick = () => openModal('#templatesDlg');
-  $('#tpl-go-import').onclick = () => { $('#templatesDlg').close(); $('#csvFileInput').click(); };
-  $('#dl-tpl-csv').onclick = () => {
-    const csv = '\ufeffNome;Situação;Observação\nAluno Exemplo 1;P;Observação 1\nAluno Exemplo 2;F;Observação 2\nAluno Exemplo 3;J;Observação 3\n';
-    download('modelo_chamada.csv', csv, 'text/csv;charset=utf-8');
-    toast('Modelo CSV baixado.');
-  };
-  $('#dl-tpl-json').onclick = () => {
-    const sample = {
-      alunos: [
-        { nome: 'Aluno Exemplo 1' },
-        { nome: 'Aluno Exemplo 2' },
-        { nome: 'Aluno Exemplo 3' }
-      ]
-    };
-    download('modelo_alunos.json', JSON.stringify(sample, null, 2), 'application/json');
-    toast('Modelo JSON baixado.');
-  };
-  $('#dl-tpl-txt').onclick = () => {
-    const txt = 'Aluno Exemplo 1\nAluno Exemplo 2\nAluno Exemplo 3\n';
-    download('modelo_alunos.txt', txt, 'text/plain;charset=utf-8');
-    toast('Modelo TXT baixado.');
-  };
-  $('#dl-tpl-pdf').onclick = () => {
-    const html = `<div style="font-family:Arial,sans-serif;padding:24px;color:#111">
-      <h1 style="font-size:18px;margin-bottom:16px">Lista de Alunos - Modelo</h1>
-      <p style="font-size:14px;line-height:2">1. Aluno Exemplo 1<br>2. Aluno Exemplo 2<br>3. Aluno Exemplo 3</p>
+}
+function renderFc() {
+  ['userName','nb','course','institution','period','defaultRubric'].forEach(f => $(`#fc-${f}`).value = fc[f] || '');
+  $('#fc-month').value = fc.month; $('#fc-year').value = fc.year;
+  const total = fcDim(fc.year, fc.month), tk = iso(new Date());
+  const c = { P:0, A:0, V:0, H:0, W:0 };
+  let left = '', right = '';
+  for (let d = 1; d <= total; d++) {
+    const k = fcKey(fc.year, fc.month, d), wd = new Date(fc.year, fc.month, d).getDay();
+    const st = fcGet(k, fc.year, fc.month, d), rub = fc.days[k]?.rubric || '';
+    if (st in c) c[st]++;
+    const row = `<div class="fc-row ${k===tk?'today':''}" data-st="${st}" data-key="${k}">
+      <div class="fc-day">${pad(d)}<small>${WD[wd]}</small></div>
+      <select class="fc-sel" data-key="${k}">${Object.entries(FC_ST).map(([v,l])=>`<option value="${v}" ${v===st?'selected':''}>${l}</option>`).join('')}</select>
+      <input class="fc-rub" data-key="${k}" value="${esc(rub)}" placeholder="${st==='H'?'Feriado':'Rubrica'}">
     </div>`;
-    pdf(html, 'modelo_alunos.pdf', 'portrait');
-  };
-
-  $('#si-confirm').onclick = () => {
-    const c = active(), d = dateVal();
-    if (siState.mode === 'csv') {
-      if (siState.nameCol < 0) return toast('Selecione a coluna do Nome.', 'error');
-      const seen = new Map(c.students.map(s => [s.name.toLowerCase(), s]));
-      let added = 0, marked = 0;
-      siState.rows.forEach(r => {
-        const name = (r[siState.nameCol] || '').trim();
-        if (!name) return;
-        let stObj = seen.get(name.toLowerCase());
-        if (!stObj) { stObj = { id: uid(), name }; c.students.push(stObj); seen.set(name.toLowerCase(), stObj); added++; }
-        if (siState.statusCol >= 0) {
-          const st = mapStatus(r[siState.statusCol]);
-          if (st) { (c.history[d] ||= {})[stObj.id] = st; marked++; }
-        }
-        if (siState.noteCol >= 0 && r[siState.noteCol]?.trim()) {
-          (c.notes[d] ||= {})[stObj.id] = r[siState.noteCol].trim();
-        }
-      });
-      save(); render(); $('#smartImportDlg').close();
-      toast(`${added} aluno(s) adicionado(s)${marked ? `, ${marked} chamada(s) aplicada(s)` : ''}.`);
-    } else {
-      const n = addNames($('#si-names-area').value.split(/\r?\n/));
-      $('#smartImportDlg').close();
-      toast(`${n} aluno(s) importado(s).`);
-    }
-  };
-  $('#deleteAllStudentsBtn').onclick = () => {
-    const c = active(); if (!c.students.length) return toast('A turma já está vazia.');
-    ask('Apagar todos os alunos?', `Os ${c.students.length} alunos desta turma sairão da lista.`, 'Apagar todos', () => {
-      const prev = c.students; c.students = []; save(); render();
-      toast(`${prev.length} alunos apagados.`, '', () => { c.students = prev.concat(c.students); });
-    });
-  };
-  $('#markAllPresentBtn').onclick = () => bulk((day, list) => list.forEach(s => day[s.id] = 'P'), 'Todos marcados como presentes.');
-  $('#markAbsenteesBtn').onclick = () => bulk((day, list) => list.forEach(s => day[s.id] ||= 'F'), 'Falta aplicada aos não marcados.');
-  $('#copyPrevDayBtn').onclick = copyPreviousDay;
-  $('#clearAllBtn').onclick = () => bulk(day => Object.keys(day).forEach(k => delete day[k]), 'Marcações do dia limpas.');
-  $('#undo-btn').onclick = () => { if (!undoFn) return; undoFn(); save(); saveFc(); render(); renderFc(); toast('Ação desfeita.'); };
-  $('#shareBtn').onclick = share;
-  $('#exportPdfBtn').onclick = () => { closeTools(); exportPdf(); };
-  $('#exportCsvBtn').onclick = () => { closeTools(); exportCsv(); };
-
-  $('#rename-form').onsubmit = e => {
-    e.preventDefault();
-    const s = active().students.find(x => x.id === currentStudent), name = $('#s-name').value.trim();
-    if (!s || !name) return;
-    s.name = name; save(); render(); $('#studentDlg').close(); toast('Nome salvo.');
-  };
-  $('#s-delete').onclick = () => {
-    const c = active(), idx = c.students.findIndex(s => s.id === currentStudent); if (idx < 0) return;
-    const s = c.students[idx]; $('#studentDlg').close();
-    ask('Excluir aluno?', `"${s.name}" sairá desta turma.`, 'Excluir', () => {
-      c.students.splice(idx, 1); save(); render();
-      toast(`${s.name} removido.`, '', () => { c.students.splice(idx, 0, s); });
-    });
-  };
-
-  const renderClasses = () => $('#classList').innerHTML = state.classes.map(c => `<li><span><b>${esc(c.name)}</b> <span class="muted">${c.students.length} alunos</span></span><button class="btn danger sm" data-del="${esc(c.id)}">Excluir</button></li>`).join('');
-  $('#manage-classes-btn').onclick = () => { renderClasses(); openModal('#classesDlg'); };
-  $('#new-class-form').onsubmit = e => {
-    e.preventDefault();
-    const name = $('#newClassName').value.trim(); if (!name) return;
-    const c = newClass(name); state.classes.push(c); state.activeClassId = c.id;
-    $('#newClassName').value = ''; save(); renderClasses(); render(); toast(`Turma ${name} criada.`);
-  };
-  $('#classList').onclick = e => {
-    const id = e.target.closest('[data-del]')?.dataset.del; if (!id) return;
-    if (state.classes.length <= 1) return toast('Mantenha pelo menos uma turma.', 'error');
-    ask('Excluir turma?', 'Os alunos e todos os registros desta turma serão apagados.', 'Excluir turma', () => {
-      state.classes = state.classes.filter(c => c.id !== id);
-      state.activeClassId = active().id; save(); renderClasses(); render();
-    });
-  };
-
-  const moveMonth = n => { month.setMonth(month.getMonth() + n); renderDiary(); };
-  $('#prev-month').onclick = () => moveMonth(-1);
-  $('#next-month').onclick = () => moveMonth(1);
-  $('#diary-content').onclick = e => {
-    const b = e.target.closest('button[data-date]'); if (!b) return;
-    const { id, date } = b.dataset, order = ['', 'P', 'F', 'J'];
-    const next = order[(order.indexOf(active().history[date]?.[id] || '') + 1) % 4];
-    mark(active(), date, id, next);
-    b.textContent = next || '·'; b.parentElement.dataset.s = next;
-    render();
-  };
-
-  /* ---------- Eventos da Grade (com debounce) ---------- */
-  $('#days').onclick = e => { const b = e.target.closest('[data-d]'); if (b) { selDay = +b.dataset.d; renderSchedule(); } };
-  $('#view-schedule').addEventListener('click', e => {
-    const t = e.target;
-    if (t.matches?.('input[readonly]')) return toast('Toque em "Editar grade" para alterar.');
-    const del = t.closest('[data-del]'); if (!del) return;
-    const rows = getRows(), i = +del.dataset.del;
-    if (rows.length <= 1) return toast('A grade precisa ter pelo menos uma linha.', 'error');
-    const [r] = rows.splice(i, 1);
-    putRows(rows); renderSchedule();
-    toast('Linha removida.', '', () => { const rs = getRows(); rs.splice(i, 0, r); putRows(rs); renderSchedule(); });
-  });
-  $('#view-schedule').addEventListener('input', e => {
-    const t = e.target, d = t.dataset;
-    if (d.label !== undefined) {
-      rowsCache[+d.label].label = t.value; putRowsDebounced(rowsCache);
-      $$(`[data-label="${d.label}"]`).forEach(o => { if (o !== t) o.value = t.value; });
-    } else if (d.c !== undefined) {
-      const r = rowsCache[+d.r];
-      (r.cells ||= [])[+d.c] ||= ['', '']; r.cells[+d.c][+d.k] = t.value; putRowsDebounced(rowsCache);
-      $$(`[data-r="${d.r}"][data-c="${d.c}"][data-k="${d.k}"]`).forEach(o => { if (o !== t) o.value = t.value; });
-    }
-  });
-  $('#view-schedule').addEventListener('change', e => {
-    const t = e.target, f = t.dataset.t; if (!f) return;
-    if (!okT(t.value)) return renderSchedule();
-    const rows = getRows(), i = +t.dataset.r, oldV = rows[i][f], delta = mins(t.value) - mins(oldV);
-    rows[i][f] = t.value;
-    if (f === 'e' && delta) {
-      let chain = oldV;
-      for (let j = i + 1; j < rows.length && rows[j].s === chain; j++) {
-        chain = rows[j].e; rows[j].s = hm(mins(rows[j].s) + delta); rows[j].e = hm(mins(rows[j].e) + delta);
-      }
-    }
-    putRows(rows); renderSchedule();
-  });
-  $('#sch-start').onchange = e => {
-    if (!okT(e.target.value)) return renderSchedule();
-    const rows = getRows(), delta = mins(e.target.value) - mins(rows[0].s);
-    rows.forEach(r => { r.s = hm(mins(r.s) + delta); r.e = hm(mins(r.e) + delta); });
-    putRows(rows); renderSchedule();
-  };
-  $('#sch-end').onchange = e => {
-    if (!okT(e.target.value)) return renderSchedule();
-    const rows = getRows(); rows.at(-1).e = e.target.value; putRows(rows); renderSchedule();
-  };
-  $('#sch-edit-btn').onclick = e => {
-    editing = !editing;
-    e.currentTarget.textContent = editing ? 'Concluir edição' : 'Editar grade';
-    renderSchedule();
-    toast(editing ? 'Edição ativada.' : 'Grade salva.');
-  };
-  $('#sch-add-class').onclick = () => addRow('class');
-  $('#sch-add-break').onclick = () => addRow('break');
-  $('#sch-reset').onclick = () => ask('Voltar à grade padrão?', 'Os valores serão restaurados para a grade genérica.', 'Restaurar', () => {
-    try { localStorage.removeItem(SCH_KEY); } catch {}
-    renderSchedule(); toast('Grade padrão restaurada.');
-  });
-  $('#sch-pdf-btn').onclick = schedulePdf;
-
-  /* ---------- Eventos do Cartão de Frequência (com Undo & debounce) ---------- */
-  [['fc-userName','userName'], ['fc-nb','nb'], ['fc-course','course'], ['fc-institution','institution'], ['fc-period','period'], ['fc-rubric','defaultRubric']]
-    .forEach(([id, key]) => $('#' + id).addEventListener('input', e => { fc[key] = e.target.value; saveFcDebounced(); }));
-  $('#fc-month').onchange = e => { fc.month = +e.target.value; saveFc(); renderFc(); };
-  $('#fc-year').onchange = e => { fc.year = +e.target.value; saveFc(); renderFc(); };
-  $('#fc-today-btn').onclick = () => { const t = new Date(); fc.year = t.getFullYear(); fc.month = t.getMonth(); saveFc(); renderFc(); };
-  $('#fc-mark-today').onclick = () => fcMarkToday('P');
-  $('#fc-alert').addEventListener('click', e => { const b = e.target.closest('[data-fc-quick]'); if (b) fcMarkToday(b.dataset.fcQuick); });
-  $('#fc-mark-weekdays').onclick = () => ask('Marcar dias úteis?', 'Todos os dias úteis (exceto feriados e fins de semana) serão marcados como Presente.', 'Marcar', () => {
-    const prev = JSON.parse(JSON.stringify(fc.days));
-    const total = fcDaysIn(fc.year, fc.month);
-    for (let d = 1; d <= total; d++) {
-      const k = fcKey(fc.year, fc.month, d);
-      const cur = fcGetStatus(k, fc.year, fc.month, d);
-      if (cur !== 'W' && cur !== 'H') fcSetStatus(k, 'P');
-    }
-    renderFc();
-    toast('Dias úteis marcados como Presente.', '', () => { fc.days = prev; });
-  });
-  $('#fc-vac-btn').onclick = () => {
-    const total = fcDaysIn(fc.year, fc.month);
-    $('#vac-start').max = total; $('#vac-end').max = total; $('#vac-end').value = Math.min(+$('#vac-end').value || total, total);
-    openModal('#vacDlg');
-  };
-  function getBrHolidays(year) {
-    const fixed = {
-      '01-01': 'Confraternização Universal',
-      '04-21': 'Tiradentes',
-      '05-01': 'Dia do Trabalho',
-      '09-07': 'Independência do Brasil',
-      '10-12': 'Nossa Senhora Aparecida',
-      '11-02': 'Finados',
-      '11-15': 'Proclamação da República',
-      '11-20': 'Consciência Negra',
-      '12-25': 'Natal'
-    };
-    const a = year % 19, b = Math.floor(year / 100), c = year % 100;
-    const d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25);
-    const g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30;
-    const i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7;
-    const m = Math.floor((a + 11 * h + 22 * l) / 451);
-    const em = Math.floor((h + l - 7 * m + 114) / 31), ed = ((h + l - 7 * m + 114) % 31) + 1;
-    const easter = new Date(year, em - 1, ed);
-    const addDays = (dt, n) => { const x = new Date(dt); x.setDate(x.getDate() + n); return `${pad(x.getMonth() + 1)}-${pad(x.getDate())}`; };
-    fixed[addDays(easter, -47)] = 'Carnaval';
-    fixed[addDays(easter, -2)] = 'Sexta-feira Santa';
-    fixed[addDays(easter, 60)] = 'Corpus Christi';
-    return fixed;
+    if (d <= 15) left += row; else right += row;
   }
-  $('#fc-holidays-btn').onclick = () => {
-    const map = getBrHolidays(fc.year);
-    const pref = `${pad(fc.month + 1)}-`;
-    const matches = Object.entries(map).filter(([md]) => md.startsWith(pref));
-    if (!matches.length) return toast('Nenhum feriado nacional neste mês.');
-    const prev = JSON.parse(JSON.stringify(fc.days));
-    matches.forEach(([md, name]) => {
-      const k = `${fc.year}-${md}`;
-      fc.days[k] = { status: 'H', rubric: name };
-    });
-    saveFc(); renderFc();
-    toast(`${matches.length} feriado(s) marcado(s) em ${MONTHS[fc.month]}.`, '', () => { fc.days = prev; });
-  };
-  $('#vac-confirm').onclick = () => {
-    const prev = JSON.parse(JSON.stringify(fc.days));
-    const total = fcDaysIn(fc.year, fc.month);
-    let s = Math.max(1, Math.min(total, +$('#vac-start').value || 1));
-    let e = Math.max(1, Math.min(total, +$('#vac-end').value || total));
-    if (s > e) [s, e] = [e, s];
-    for (let d = s; d <= e; d++) fcSetStatus(fcKey(fc.year, fc.month, d), 'V');
-    $('#vacDlg').close(); renderFc();
-    toast('Intervalo marcado como Férias.', '', () => { fc.days = prev; });
-  };
-  $('#fc-fill-rubrics').onclick = () => {
-    if (!fc.defaultRubric.trim()) return toast('Preencha a Rubrica padrão primeiro.', 'error');
-    const total = fcDaysIn(fc.year, fc.month);
-    let n = 0;
-    for (let d = 1; d <= total; d++) {
-      const k = fcKey(fc.year, fc.month, d);
-      if (['P','A','V'].includes(fcGetStatus(k, fc.year, fc.month, d)) && !fcGetRubric(k)) {
-        (fc.days[k] ||= {}).rubric = fc.defaultRubric.trim(); n++;
-      }
-    }
-    saveFc(); renderFc(); toast(`${n} rubrica(s) preenchida(s).`);
-  };
-  $('#fc-clear-month').onclick = () => ask('Limpar mês do cartão?', 'Todas as marcações e rubricas deste mês serão removidas.', 'Limpar', () => {
-    const prev = JSON.parse(JSON.stringify(fc.days));
-    const pref = `${fc.year}-${pad(fc.month + 1)}-`;
-    Object.keys(fc.days).forEach(k => { if (k.startsWith(pref)) delete fc.days[k]; });
-    saveFc(); renderFc();
-    toast('Mês limpo.', '', () => { fc.days = prev; });
-  });
-  $('#view-freqcard').addEventListener('change', e => {
-    const k = e.target.dataset.fcStatus;
-    if (k) { fcSetStatus(k, e.target.value); renderFc(); }
-  });
-  $('#view-freqcard').addEventListener('input', e => {
-    const k = e.target.dataset.fcRubric;
-    if (k) { (fc.days[k] ||= {}).rubric = e.target.value; saveFcDebounced(); }
-  });
-  $('#fc-pdf-btn').onclick = fcPdf;
-  $('#fc-csv-btn').onclick = fcCsv;
+  $('#fc-col-left').innerHTML = left; $('#fc-col-right').innerHTML = right;
+  const tracked = c.P + c.A + c.V, pct = tracked ? Math.round((c.P + c.V) / tracked * 100) : null;
+  $('#fc-summary-chips').innerHTML = `
+    <span class="fc-chip">Total: ${total}</span><span class="fc-chip P">P: ${c.P}</span><span class="fc-chip A">A: ${c.A}</span>
+    <span class="fc-chip V">Férias: ${c.V}</span><span class="fc-chip H">Feriados: ${c.H}</span><span class="fc-chip">FDS: ${c.W}</span>`;
+  $('#fc-freq-pct').textContent = pct === null ? '—' : `${pct}%`;
+  $('#fc-freq-bar').style.width = `${pct || 0}%`;
+  const curMonth = new Date().getFullYear() === fc.year && new Date().getMonth() === fc.month;
+  const unmarked = !fc.days[tk]?.status;
+  $('#fc-today-alert').hidden = !(curMonth && unmarked);
+  $('#fc-today-date').textContent = `${pad(new Date().getDate())}/${pad(new Date().getMonth() + 1)}`;
+}
 
-  /* ---------- Configurações, Lembrete de Backup & Cota ---------- */
-  function updateSettingsInfo() {
-    const rem = $('#backup-reminder');
-    if (!state.lastBackup) {
-      rem.hidden = false;
-      rem.innerHTML = '<span>Você ainda não fez nenhum backup dos seus dados.</span>';
-    } else {
-      const days = Math.floor((Date.now() - state.lastBackup) / 86400000);
-      if (days >= 15) {
-        rem.hidden = false;
-        rem.innerHTML = `<span>Seu último backup foi há <b>${days} dia(s)</b>. Vale exportar uma cópia nova.</span>`;
-      } else {
-        rem.hidden = true;
-      }
-    }
-    let bytes = 0;
-    try {
-      [KEY, SCH_KEY, FC_KEY].forEach(k => { bytes += (localStorage.getItem(k) || '').length * 2; });
-    } catch {}
-    const kb = (bytes / 1024).toFixed(1);
-    $('#storage-meter').innerHTML = `Armazenamento utilizado no navegador: <b>${kb} KB</b>`;
+/* ---------- Backup ---------- */
+function applyBackup(data) {
+  const { schedule, freqCard, ...rest } = data;
+  state = { ...state, ...rest }; state.activeClassId = active().id; save();
+  if (schedule) write(SCH_KEY, JSON.stringify(schedule));
+  if (freqCard) { fc = { ...fc, ...freqCard, days: freqCard.days || {} }; saveFc(true); }
+  $('#settingsDlg').close(); render(); renderSchedule(); renderFc();
+  toast('Backup restaurado com sucesso.');
+}
+function updateStorageInfo() {
+  let bytes = 0;
+  try { for (const k in localStorage) if (localStorage.hasOwnProperty(k)) bytes += (localStorage[k].length + k.length) * 2; } catch {}
+  const last = read(LAST_BK), days = last ? Math.floor((Date.now() - +last) / 86400000) : null;
+  $('#storage-info').textContent = `Uso local: ${(bytes / 1024).toFixed(1)} KB · Último backup: ${days === null ? 'ainda não realizado' : days === 0 ? 'hoje' : `há ${days} dia(s)`}`;
+}
+
+/* ---------- Navegação e Eventos ---------- */
+function setView(v) {
+  $('#view-attendance').hidden = v !== 'attendance';
+  $('#view-schedule').hidden = v !== 'schedule';
+  $('#view-freqcard').hidden = v !== 'freqcard';
+  $('#hero').hidden = v !== 'attendance';
+  $('#fab').hidden = v !== 'attendance';
+  $$('[data-nav]').forEach(b => b.dataset.nav === v ? b.setAttribute('aria-current','page') : b.removeAttribute('aria-current'));
+  closeTools(); scrollTo(0, 0);
+}
+function auth() {
+  const ok = !state.requireLogin || sessionStorage.getItem(SESSION) === 'true';
+  $('#login-screen').hidden = ok; $('#app').hidden = !ok;
+  if (ok) render();
+}
+
+$('.nav').onclick = e => {
+  const v = e.target.closest('[data-nav]')?.dataset.nav; if (!v) return;
+  if (v === 'attendance' || v === 'schedule' || v === 'freqcard') setView(v);
+  if (v === 'diary') { renderDiary(); open('#diaryDlg'); }
+  if (v === 'reports') { renderReports(); open('#reportsDlg'); }
+  if (v === 'more') { $('#tools').classList.contains('open') ? closeTools() : (setView('attendance'), openTools()); }
+};
+$('#fab').onclick = () => { openTools(); setTimeout(() => $('#studentName').focus(), 200); };
+$('#scrim').onclick = closeTools; $('.tools-close').onclick = closeTools;
+$$('[data-close]').forEach(b => b.onclick = () => b.closest('dialog').close());
+$$('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
+
+$('#login-form').onsubmit = async e => {
+  e.preventDefault();
+  const ok = await checkPass($('#login-password').value.trim(), state.password);
+  if (!ok) return $('#login-error').textContent = 'Senha incorreta. Tente novamente.';
+  sessionStorage.setItem(SESSION, 'true'); $('#login-error').textContent = ''; $('#login-password').value = ''; auth();
+};
+$('#logout-btn').onclick = () => ask('Bloquear o app?', 'A senha será pedida para entrar novamente.', 'Bloquear', () => {
+  state.requireLogin = true; sessionStorage.removeItem(SESSION); save(); auth();
+});
+$('#theme-toggle').onclick = () => {
+  const dark = document.documentElement.dataset.theme !== 'dark';
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  write('theme', dark ? 'dark' : 'light'); updateMetaTheme();
+};
+
+$('#class-selector').onchange = e => { state.activeClassId = e.target.value; filter = ''; kbIdx = -1; save(); render(); };
+$('#edit-class-btn').onclick = () => {
+  const c = active();
+  $('#e-name').value = c.name; $('#e-school').value = c.school || ''; $('#e-room').value = c.room || ''; $('#e-shift').value = c.shift || ''; $('#e-bim').value = c.bimester || '';
+  open('#classDlg');
+};
+$('#meta-bar').onclick = e => { if (!e.target.closest('.clock')) $('#edit-class-btn').click(); };
+$('#class-form').onsubmit = e => {
+  e.preventDefault();
+  Object.assign(active(), { name:$('#e-name').value.trim(), school:$('#e-school').value.trim(), room:$('#e-room').value.trim(), shift:$('#e-shift').value.trim(), bimester:$('#e-bim').value.trim() });
+  save(); render(); $('#classDlg').close(); toast('Turma atualizada.');
+};
+
+$('#attendanceDate').onchange = () => { if (!dateVal()) $('#attendanceDate').value = iso(new Date()); render(); };
+$('#prev-day').onclick = () => { const d = fromIso(dateVal()); d.setDate(d.getDate() - 1); $('#attendanceDate').value = iso(d); render(); };
+$('#next-day').onclick = () => { const d = fromIso(dateVal()); d.setDate(d.getDate() + 1); $('#attendanceDate').value = iso(d); render(); };
+$('#searchStudent').oninput = () => { kbIdx = -1; render(); };
+$('#sort').onchange = e => { sort = e.target.value; render(); };
+$('#tally').onclick = e => { const b = e.target.closest('[data-f]'); if (b) { filter = filter === b.dataset.f ? '' : b.dataset.f; render(); } };
+$('#empty').onclick = e => {
+  if (e.target.closest('[data-paste]')) open('#pasteDlg');
+  if (e.target.closest('[data-reset]')) { filter = ''; $('#searchStudent').value = ''; render(); }
+};
+$('#roll').onclick = e => {
+  const li = e.target.closest('[data-id]'); if (!li) return;
+  const id = li.dataset.id, key = e.target.closest('[data-st]'), nt = e.target.closest('[data-note]');
+  if (key) { mark(active(), dateVal(), id, daily()[id] === key.dataset.st ? '' : key.dataset.st); render(); }
+  else if (nt) {
+    noteTarget = id;
+    $('#note-title').textContent = `Nota — ${active().students.find(s => s.id === id)?.name || ''}`;
+    $('#note-text').value = dailyNotes()[id] || '';
+    open('#noteDlg');
+  } else if (e.target.closest('.who')) openStudent(id);
+};
+$('#note-form').onsubmit = e => {
+  e.preventDefault();
+  const c = active(), d = dateVal(), v = $('#note-text').value.trim();
+  const box = c.notes[d] || (c.notes[d] = {});
+  if (v) box[noteTarget] = v; else delete box[noteTarget];
+  save(); render(); $('#noteDlg').close(); toast('Observação salva.');
+};
+$('#note-clear').onclick = () => { $('#note-text').value = ''; $('#note-form').requestSubmit(); };
+
+/* Atalhos de teclado */
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeTools();
+  if ($('#view-attendance').hidden || $('dialog[open]') || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+  const items = [...$$('#roll .student')]; if (!items.length) return;
+  if (e.key === 'ArrowDown') {
+    e.preventDefault(); kbIdx = Math.min(items.length - 1, kbIdx + 1); render();
+    $$('#roll .student')[kbIdx]?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  } else if (e.key === 'ArrowUp') {
+    e.preventDefault(); kbIdx = Math.max(0, kbIdx - 1); render();
+    $$('#roll .student')[kbIdx]?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  } else if (kbIdx >= 0 && ['p','f','j'].includes(e.key.toLowerCase())) {
+    const id = items[kbIdx].dataset.id, st = e.key.toUpperCase();
+    mark(active(), dateVal(), id, st); render();
   }
-  $('#settings-btn').onclick = () => {
-    $('#requireLogin').checked = !!state.requireLogin;
-    $('#newPassword').value = '';
-    updateSettingsInfo();
-    openModal('#settingsDlg');
-  };
-  $('#settings-form').onsubmit = async e => {
-    e.preventDefault();
-    const np = $('#newPassword').value.trim();
-    if (np) {
-      if (np.length < 4) return toast('A senha precisa de pelo menos 4 caracteres.', 'error');
-      state.password = await hashPwd(np);
-    }
-    state.requireLogin = $('#requireLogin').checked;
-    if (state.requireLogin) sessionStorage.setItem(SESSION, 'true');
-    save(); $('#settingsDlg').close(); toast('Definições salvas com segurança.');
-  };
-  $('#exportDataBtn').onclick = () => {
-    state.lastBackup = Date.now();
-    save();
-    download(`backup_diario_pro_${iso(new Date())}.json`, JSON.stringify({ ...state, schedule: sch(), freqCard: fc }, null, 2), 'application/json');
-    updateSettingsInfo();
-    toast('Backup exportado.');
-  };
-  $('#restoreBtn').onclick = () => $('#importDataInput').click();
-  $('#importDataInput').onchange = async e => {
-    const f = e.target.files[0]; e.target.value = ''; if (!f) return;
-    let data;
-    try {
-      data = JSON.parse(await f.text());
-      const valid = Array.isArray(data.classes) && data.classes.length && data.classes.every(c => c && typeof c.name === 'string' && Array.isArray(c.students) && typeof c.history === 'object');
-      if (!valid) throw 0;
-    } catch { return toast('Arquivo de backup inválido ou corrompido.', 'error'); }
-    ask('Restaurar backup?', 'Os dados atuais serão substituídos pelos do arquivo.', 'Restaurar', () => {
-      const { schedule, freqCard, ...rest } = data;
-      state = { ...state, ...rest };
-      state.classes.forEach(c => { if (!c.notes) c.notes = {}; });
-      state.activeClassId = active().id; save();
-      if (schedule) write(SCH_KEY, JSON.stringify(schedule));
-      if (freqCard && typeof freqCard === 'object') { fc = { ...fc, ...freqCard }; saveFc(); }
-      $('#settingsDlg').close(); render(); renderSchedule(); renderFc(); toast('Backup restaurado.');
-    });
-  };
+});
 
-  /* ---------- Inicialização ---------- */
-  load();
-  loadFc();
-  initFcSelectors();
-  $('#attendanceDate').value = iso(new Date());
-  renderSchedule();
-  renderFc();
-  auth();
-  setInterval(tick, 1000);
+$('#add-form').onsubmit = e => {
+  e.preventDefault(); const n = $('#studentName').value.trim(); if (!n) return;
+  if (!addNames([n])) return toast('Aluno já cadastrado.', 'error');
+  $('#studentName').value = ''; $('#studentName').focus(); toast(`${n} adicionado.`);
+};
+$('#pasteListBtn').onclick = () => open('#pasteDlg');
+$('#confirmPasteButton').onclick = () => { const n = addNames($('#pasteTextarea').value.split(/\r?\n/)); $('#pasteTextarea').value = ''; $('#pasteDlg').close(); toast(`${n} aluno(s) adicionado(s).`); };
+$('#smartImportBtn').onclick = () => $('#smartFileInput').click();
+$('#smartFileInput').onchange = e => { if (e.target.files[0]) handleSmartFile(e.target.files[0]); e.target.value = ''; };
+$('#imp-col-name').onchange = $('#imp-col-status').onchange = $('#imp-col-note').onchange = renderImpPreview;
+$('#imp-confirm').onclick = () => {
+  const ni = +$('#imp-col-name').value, si = +$('#imp-col-status').value, oi = +$('#imp-col-note').value;
+  const c = active(), d = dateVal();
+  let count = 0;
+  impRows.slice(1).forEach(r => {
+    const name = (r[ni] || '').trim(); if (!name) return;
+    let s = c.students.find(x => x.name.toLowerCase() === name.toLowerCase());
+    if (!s) { s = { id: uid(), name }; c.students.push(s); count++; }
+    if (si >= 0 && r[si]) { const k = normKey(r[si])[0]?.toUpperCase(); if (ST[k]) (c.history[d] ||= {})[s.id] = k; }
+    if (oi >= 0 && r[oi]) (c.notes[d] ||= {})[s.id] = r[oi].trim();
+  });
+  save(); render(); $('#importDlg').close(); toast(`Importação concluída (${count} novo(s)).`);
+};
+
+$('#templatesBtn').onclick = () => open('#templatesDlg');
+$('#dl-tpl-csv').onclick = () => download('modelo_chamada.csv', '\ufeffNome,Situacao,Observacao\nAluno Exemplo 1,P,Observação 1\nAluno Exemplo 2,F,Observação 2\nAluno Exemplo 3,J,Observação 3', 'text/csv;charset=utf-8');
+$('#dl-tpl-json').onclick = () => download('modelo_alunos.json', JSON.stringify([{ nome:'Aluno Exemplo 1' },{ nome:'Aluno Exemplo 2' },{ nome:'Aluno Exemplo 3' }], null, 2), 'application/json');
+$('#dl-tpl-txt').onclick = () => download('modelo_alunos.txt', 'Aluno Exemplo 1\nAluno Exemplo 2\nAluno Exemplo 3\n', 'text/plain;charset=utf-8');
+$('#dl-tpl-pdf').onclick = () => pdf('<h2>Lista de Alunos (Modelo)</h2><p>1. Aluno Exemplo 1<br>2. Aluno Exemplo 2<br>3. Aluno Exemplo 3</p>', 'modelo_alunos.pdf', 'portrait');
+
+$('#markAllPresentBtn').onclick = () => bulk((d, l) => l.forEach(s => d[s.id] = 'P'), 'Todos marcados como presentes.');
+$('#markAbsenteesBtn').onclick = () => bulk((d, l) => l.forEach(s => d[s.id] ||= 'F'), 'Falta aplicada aos vazios.');
+$('#copyPrevDayBtn').onclick = () => {
+  const c = active(), prev = Object.keys(c.history).sort().filter(k => k < dateVal()).pop();
+  if (!prev) return toast('Nenhum dia anterior encontrado.');
+  bulk(d => Object.assign(d, c.history[prev]), `Copiado de ${br(prev)}.`);
+};
+$('#clearAllBtn').onclick = () => bulk(d => Object.keys(d).forEach(k => delete d[k]), 'Dia limpo.');
+$('#undo-btn').onclick = () => { if (!undoFn) return; undoFn(); save(); render(); renderFc(); toast('Ação desfeita.'); };
+$('#deleteAllStudentsBtn').onclick = () => {
+  const c = active(); if (!c.students.length) return toast('A turma já está vazia.');
+  ask('Apagar todos os alunos?', `Os ${c.students.length} alunos serão removidos.`, 'Apagar', () => {
+    const prev = c.students; c.students = []; save(); render();
+    toast('Alunos apagados.', '', () => { c.students = prev; });
+  });
+};
+$('#shareBtn').onclick = async () => {
+  const c = active(), d = daily();
+  const grp = k => c.students.filter(s => d[s.id] === k).sort(byName).map(s => s.name);
+  const text = `*Chamada - ${br(dateVal())}*\n*${c.name}* (${c.school})\nPresentes (${grp('P').length}): ${grp('P').join(', ')||'-'}\nFaltas (${grp('F').length}): ${grp('F').join(', ')||'-'}\nJustificados (${grp('J').length}): ${grp('J').join(', ')||'-'}`;
+  if (navigator.share) return navigator.share({ title: c.name, text }).catch(() => {});
+  try { await navigator.clipboard.writeText(text); toast('Resumo copiado.'); } catch { toast('Não foi possível copiar.'); }
+};
+$('#exportPdfBtn').onclick = () => {
+  const c = active(), d = daily(), nt = dailyNotes();
+  pdf(`<h2 style="text-align:center">${esc(c.school||'')} — Lista de Presença (${esc(c.name)})</h2>
+    <p style="text-align:center;font-size:12px">Sala ${esc(c.room)} | ${esc(c.shift)} | ${esc(c.bimester)} | Data: ${br(dateVal())}</p>
+    <table style="width:100%;border-collapse:collapse;margin-top:12px"><tr><th style="${cellCss}">#</th><th style="${cellCss}">Aluno</th><th style="${cellCss}">Situação</th><th style="${cellCss}">Observação</th></tr>
+    ${[...c.students].sort(byName).map((s,i)=>`<tr><td style="${cellCss}">${i+1}</td><td style="${cellCss}">${esc(s.name)}</td><td style="${cellCss}">${ST[d[s.id]]||'—'}</td><td style="${cellCss}">${esc(nt[s.id]||'')}</td></tr>`).join('')}</table>`,
+    `presenca_${fileName(c.name)}_${dateVal()}.pdf`, 'portrait');
+};
+$('#exportCsvBtn').onclick = () => {
+  const c = active(), dates = Object.keys(c.history).sort();
+  const rows = [['Nome', ...dates], ...[...c.students].sort(byName).map(s => [`"${s.name.replace(/"/g,'""')}"`, ...dates.map(d => c.history[d][s.id] || '')])];
+  download(`presenca_${fileName(c.name)}.csv`, '\ufeff' + rows.map(r => r.join(',')).join('\n'), 'text/csv;charset=utf-8');
+};
+
+$('#rename-form').onsubmit = e => {
+  e.preventDefault(); const s = active().students.find(x => x.id === currentStudent), n = $('#s-name').value.trim();
+  if (!s || !n) return; s.name = n; save(); render(); $('#studentDlg').close(); toast('Nome salvo.');
+};
+$('#s-delete').onclick = () => {
+  const c = active(), idx = c.students.findIndex(s => s.id === currentStudent); if (idx < 0) return;
+  const s = c.students[idx]; $('#studentDlg').close();
+  ask('Excluir aluno?', `Remover "${s.name}" da turma?`, 'Excluir', () => { c.students.splice(idx, 1); save(); render(); toast('Aluno removido.', '', () => c.students.splice(idx, 0, s)); });
+};
+const renderClasses = () => $('#classList').innerHTML = state.classes.map(c => `<li><span><b>${esc(c.name)}</b> <span class="muted">${c.students.length} alunos</span></span><button class="btn danger sm" data-del="${esc(c.id)}">Excluir</button></li>`).join('');
+$('#manage-classes-btn').onclick = () => { renderClasses(); open('#classesDlg'); };
+$('#new-class-form').onsubmit = e => { e.preventDefault(); const n = $('#newClassName').value.trim(); if (!n) return; const c = newClass(n); state.classes.push(c); state.activeClassId = c.id; $('#newClassName').value = ''; save(); renderClasses(); render(); };
+$('#classList').onclick = e => {
+  const id = e.target.closest('[data-del]')?.dataset.del; if (!id) return;
+  if (state.classes.length <= 1) return toast('Mantenha pelo menos uma turma.', 'error');
+  state.classes = state.classes.filter(c => c.id !== id); state.activeClassId = active().id; save(); renderClasses(); render();
+};
+
+$('#rep-only-low').onchange = renderReports;
+$('#rep-copy-low').onclick = async () => {
+  const low = active().students.filter(s => { const f = freq(active(), s.id); return f.pct !== null && f.pct < 75; }).map(s => s.name);
+  if (!low.length) return toast('Nenhum aluno abaixo de 75%.');
+  try { await navigator.clipboard.writeText(low.join('\n')); toast(`${low.length} nome(s) copiado(s).`); } catch { toast('Não foi possível copiar.'); }
+};
+$('#prev-month').onclick = () => { month.setMonth(month.getMonth() - 1); renderDiary(); };
+$('#next-month').onclick = () => { month.setMonth(month.getMonth() + 1); renderDiary(); };
+$('#diary-content').onclick = e => {
+  const b = e.target.closest('button[data-date]'); if (!b) return;
+  const order = ['', 'P', 'F', 'J'], cur = active().history[b.dataset.date]?.[b.dataset.id] || '';
+  const nxt = order[(order.indexOf(cur) + 1) % 4];
+  mark(active(), b.dataset.date, b.dataset.id, nxt);
+  b.textContent = nxt || '·'; b.parentElement.dataset.s = nxt; render();
+};
+
+$('#settings-btn').onclick = () => { $('#requireLogin').checked = !!state.requireLogin; $('#newPassword').value = ''; updateStorageInfo(); open('#settingsDlg'); };
+$('#settings-form').onsubmit = async e => {
+  e.preventDefault(); const np = $('#newPassword').value.trim();
+  if (np) { if (np.length < 4) return toast('Mínimo de 4 caracteres.', 'error'); state.password = await sha256(np); }
+  state.requireLogin = $('#requireLogin').checked;
+  if (state.requireLogin) sessionStorage.setItem(SESSION, 'true');
+  save(); $('#settingsDlg').close(); toast('Definições salvas.');
+};
+$('#exportDataBtn').onclick = () => {
+  write(LAST_BK, String(Date.now()));
+  download(`backup_diario_pro_${iso(new Date())}.json`, JSON.stringify({ ...state, schedule: sch(), freqCard: fc }, null, 2), 'application/json');
+  updateStorageInfo(); toast('Backup exportado.');
+};
+$('#restoreBtn').onclick = () => $('#importDataInput').click();
+$('#importDataInput').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  try {
+    const data = JSON.parse(await f.text());
+    if (!Array.isArray(data.classes) || !data.classes.length) throw 0;
+    applyBackup(data);
+  } catch { toast('Arquivo de backup inválido.', 'error'); }
+};
+
+/* Eventos Grade */
+$('#days').onclick = e => { const b = e.target.closest('[data-d]'); if (b) { selDay = +b.dataset.d; renderSchedule(); } };
+$('#view-schedule').addEventListener('click', e => {
+  const del = e.target.closest('[data-del]'); if (!del) return;
+  const rows = getRows(); if (rows.length <= 1) return toast('Mantenha pelo menos uma linha.', 'error');
+  rows.splice(+del.dataset.del, 1); putRows(rows); renderSchedule();
+});
+$('#view-schedule').addEventListener('input', e => {
+  const d = e.target.dataset;
+  if (d.label !== undefined) { const rows = getRows(); rows[+d.label].label = e.target.value; putRowsDebounced(rows); }
+  else if (d.c !== undefined) { const rows = getRows(); (rows[+d.r].cells ||= [])[+d.c] ||= ['','']; rows[+d.r].cells[+d.c][+d.k] = e.target.value; putRowsDebounced(rows); }
+});
+$('#view-schedule').addEventListener('change', e => {
+  const f = e.target.dataset.t; if (!f || !okT(e.target.value)) return;
+  const rows = getRows(); rows[+e.target.dataset.r][f] = e.target.value; putRows(rows); renderSchedule();
+});
+$('#sch-start').onchange = e => {
+  if (!okT(e.target.value)) return;
+  const rows = getRows(), delta = mins(e.target.value) - mins(rows[0].s);
+  rows.forEach(r => { r.s = hm(mins(r.s) + delta); r.e = hm(mins(r.e) + delta); });
+  putRows(rows); renderSchedule();
+};
+$('#sch-end').onchange = e => { if (!okT(e.target.value)) return; const rows = getRows(); rows.at(-1).e = e.target.value; putRows(rows); renderSchedule(); };
+$('#sch-edit-btn').onclick = e => { editing = !editing; e.currentTarget.textContent = editing ? 'Concluir edição' : 'Editar grade'; renderSchedule(); };
+$('#sch-add-class').onclick = () => { const rows = getRows(), st = rows.at(-1)?.e || '07:30'; rows.push({ type:'class', s:st, e:hm(mins(st)+50), cells:Array.from({length:5},()=>['','']) }); putRows(rows); renderSchedule(); };
+$('#sch-add-break').onclick = () => { const rows = getRows(), st = rows.at(-1)?.e || '09:10'; rows.push({ type:'break', s:st, e:hm(mins(st)+20), label:'Intervalo' }); putRows(rows); renderSchedule(); };
+$('#sch-reset').onclick = () => ask('Voltar à grade padrão?', 'Os valores personalizados serão substituídos pelos genéricos.', 'Restaurar', () => { localStorage.removeItem(SCH_KEY); renderSchedule(); });
+$('#sch-pdf-btn').onclick = () => {
+  const rows = getRows();
+  pdf(`<h2 style="text-align:center">Grade Escolar — ${esc(active().name)}</h2><table style="width:100%;border-collapse:collapse;text-align:center;margin-top:12px"><tr><th style="${cellCss}">Horário</th>${DAYS.map(d=>`<th style="${cellCss}">${d}</th>`).join('')}</tr>${rows.map(r=>`<tr><td style="${cellCss}">${esc(r.s)}-${esc(r.e)}</td>${r.type==='break'?`<td colspan="5" style="${cellCss};background:#fef3c7"><b>${esc(r.label)}</b></td>`:DAYS.map((_,c)=>`<td style="${cellCss}"><b>${esc(r.cells?.[c]?.[0]||'')}</b><br>${esc(r.cells?.[c]?.[1]||'')}</td>`).join('')}</tr>`).join('')}</table>`, 'grade_escolar.pdf', 'landscape');
+};
+
+/* Eventos Cartão Mensal */
+$('#fc-month').innerHTML = MONTHS.map((m, i) => `<option value="${i}">${m}</option>`).join('');
+const cy = new Date().getFullYear();
+$('#fc-year').innerHTML = Array.from({ length: 9 }, (_, i) => cy - 3 + i).map(y => `<option value="${y}">${y}</option>`).join('');
+['userName','nb','course','institution','period','defaultRubric'].forEach(f => $(`#fc-${f}`).oninput = e => { fc[f] = e.target.value; saveFc(); });
+$('#fc-month').onchange = e => { fc.month = +e.target.value; saveFc(true); renderFc(); };
+$('#fc-year').onchange = e => { fc.year = +e.target.value; saveFc(true); renderFc(); };
+$('#fc-go-today').onclick = () => { const t = new Date(); fc.year = t.getFullYear(); fc.month = t.getMonth(); saveFc(true); renderFc(); };
+$('#view-freqcard').addEventListener('change', e => {
+  if (!e.target.classList.contains('fc-sel')) return;
+  const k = e.target.dataset.key, v = e.target.value;
+  (fc.days[k] ||= {}).status = v;
+  if (fc.defaultRubric && ['P','A','V'].includes(v) && !fc.days[k].rubric) fc.days[k].rubric = fc.defaultRubric;
+  saveFc(true); renderFc();
+});
+$('#view-freqcard').addEventListener('input', e => {
+  if (!e.target.classList.contains('fc-rub')) return;
+  (fc.days[e.target.dataset.key] ||= {}).rubric = e.target.value; saveFc();
+});
+$('#fc-today-alert').onclick = e => {
+  const b = e.target.closest('[data-fc-today]'); if (!b) return;
+  const k = iso(new Date()); (fc.days[k] ||= {}).status = b.dataset.fcToday;
+  if (fc.defaultRubric && !fc.days[k].rubric) fc.days[k].rubric = fc.defaultRubric;
+  saveFc(true); renderFc();
+};
+$('#fc-mark-today').onclick = () => { const k = iso(new Date()); (fc.days[k] ||= {}).status = 'P'; saveFc(true); renderFc(); toast('Hoje marcado como Presente.'); };
+$('#fc-mark-weekdays').onclick = () => {
+  const snap = JSON.parse(JSON.stringify(fc.days)), total = fcDim(fc.year, fc.month);
+  for (let d = 1; d <= total; d++) { const k = fcKey(fc.year, fc.month, d); if (!['W','H'].includes(fcGet(k, fc.year, fc.month, d))) (fc.days[k] ||= {}).status = 'P'; }
+  saveFc(true); renderFc(); toast('Dias úteis marcados como Presente.', '', () => { fc.days = snap; saveFc(true); });
+};
+$('#fc-holidays-btn').onclick = () => {
+  const snap = JSON.parse(JSON.stringify(fc.days)), h = brHolidays(fc.year), pfx = `${fc.year}-${pad(fc.month + 1)}`;
+  let count = 0;
+  Object.entries(h).forEach(([k, name]) => { if (k.startsWith(pfx)) { fc.days[k] = { status:'H', rubric:name }; count++; } });
+  saveFc(true); renderFc(); toast(count ? `${count} feriado(s) marcado(s).` : 'Nenhum feriado nacional neste mês.', '', () => { fc.days = snap; saveFc(true); });
+};
+$('#fc-vacation-btn').onclick = () => open('#vacationDlg');
+$('#vac-confirm').onclick = () => {
+  let s = +$('#vac-start').value, e = +$('#vac-end').value; const total = fcDim(fc.year, fc.month);
+  if (s > e) [s, e] = [e, s];
+  for (let d = Math.max(1, s); d <= Math.min(total, e); d++) (fc.days[fcKey(fc.year, fc.month, d)] ||= {}).status = 'V';
+  saveFc(true); renderFc(); $('#vacationDlg').close(); toast('Férias aplicadas.');
+};
+$('#fc-fill-rubrics').onclick = () => {
+  if (!fc.defaultRubric) return toast('Preencha a Rubrica padrão primeiro.', 'error');
+  const total = fcDim(fc.year, fc.month);
+  for (let d = 1; d <= total; d++) { const k = fcKey(fc.year, fc.month, d); if (['P','A','V'].includes(fcGet(k, fc.year, fc.month, d)) && !fc.days[k]?.rubric) (fc.days[k] ||= {}).rubric = fc.defaultRubric; }
+  saveFc(true); renderFc(); toast('Rubricas preenchidas.');
+};
+$('#fc-clear-month').onclick = () => {
+  const snap = JSON.parse(JSON.stringify(fc.days)), pfx = `${fc.year}-${pad(fc.month + 1)}-`;
+  Object.keys(fc.days).forEach(k => { if (k.startsWith(pfx)) delete fc.days[k]; });
+  saveFc(true); renderFc(); toast('Mês limpo.', '', () => { fc.days = snap; saveFc(true); });
+};
+$('#fc-csv-btn').onclick = () => {
+  const total = fcDim(fc.year, fc.month), rows = [['Data','Dia','Status','Rubrica']];
+  const csvEsc = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  for (let d = 1; d <= total; d++) { const k = fcKey(fc.year, fc.month, d); rows.push([br(k), WD[new Date(fc.year, fc.month, d).getDay()], FC_ST[fcGet(k, fc.year, fc.month, d)], fc.days[k]?.rubric || '']); }
+  download(`cartao_${pad(fc.month + 1)}_${fc.year}.csv`, '\ufeff' + rows.map(r => r.map(csvEsc).join(',')).join('\n'), 'text/csv;charset=utf-8');
+};
+$('#fc-pdf-btn').onclick = () => {
+  const total = fcDim(fc.year, fc.month);
+  let trs = '';
+  for (let d = 1; d <= total; d++) { const k = fcKey(fc.year, fc.month, d); trs += `<tr><td style="${cellCss}">${pad(d)}</td><td style="${cellCss}">${WD[new Date(fc.year, fc.month, d).getDay()]}</td><td style="${cellCss}">${FC_ST[fcGet(k, fc.year, fc.month, d)]}</td><td style="${cellCss}">${esc(fc.days[k]?.rubric||'')}</td></tr>`; }
+  pdf(`<h2 style="text-align:center">Cartão de Frequência — ${MONTHS[fc.month]} / ${fc.year}</h2><p style="font-size:12px;text-align:center">${esc(fc.userName)} | ${esc(fc.course)} | ${esc(fc.institution)}</p><table style="width:100%;border-collapse:collapse;margin-top:10px"><tr><th style="${cellCss}">Dia</th><th style="${cellCss}">Sem</th><th style="${cellCss}">Status</th><th style="${cellCss}">Rubrica</th></tr>${trs}</table>`, `cartao_${pad(fc.month+1)}_${fc.year}.pdf`, 'portrait');
+};
+
+/* ---------- Inicialização ---------- */
+load(); loadFc(); updateMetaTheme();
+$('#attendanceDate').value = iso(new Date());
+renderSchedule(); renderFc(); auth();
+setInterval(tick, 1000);
 });
 </script>
 </body>
