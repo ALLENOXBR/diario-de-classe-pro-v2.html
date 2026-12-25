@@ -308,10 +308,26 @@ dialog::backdrop{background:rgba(10,10,12,.62)}
   .fc-cols{grid-template-columns:1fr 1fr;gap:12px}
 }
 @media print{
-  .nav,.board,.tools,.fab,.scrim,.toast,dialog,.search,.fc-actions,.fc-alert,#sch-addbar{display:none!important}
+  @page{margin:8mm}
+  .nav,.tools,.fab,.scrim,.toast,dialog,.search,.fc-actions,.fc-alert,#sch-addbar,.datebar .icon-btn,.top .icon-btn,.meta .clock,.meter,.tally,.keys,.note-btn{display:none!important}
   .shell{padding:0!important}
-  body{background:#fff!important;color:#000!important}
-  .card,.student,.lesson,.fc-row{box-shadow:none!important;border:1px solid #ccc!important;break-inside:avoid}
+  body{background:#fff!important;color:#000!important;font-size:11px!important;line-height:1.25!important}
+  .board{background:#fff!important;color:#000!important;box-shadow:none!important;border:1px solid #bbb!important;border-radius:8px!important;padding:10px 12px!important;margin:0 0 10px!important}
+  .class-pick select{color:#000!important;font-size:1.25rem!important}
+  .class-pick svg{display:none!important}
+  .meta{color:#222!important;font-size:10px!important;gap:4px 12px!important}
+  .meta b{color:#000!important}
+  .datebar{background:#f4f4f6!important;box-shadow:none!important;border:1px solid #ddd!important;margin-top:6px!important;padding:4px!important}
+  .datebar small{color:#444!important}
+  .content{padding:0!important;max-width:none!important}
+  .card,.student,.lesson,.fc-row{box-shadow:none!important;border:1px solid #ccc!important;border-radius:6px!important;padding:5px 8px!important;margin:0!important;break-inside:avoid;page-break-inside:avoid}
+  .card + .card{margin-top:6px!important}
+  .roll{gap:3px!important}
+  .student{grid-template-columns:1fr!important;border-left-width:3px!important}
+  .fc-cols{grid-template-columns:1fr 1fr!important;gap:6px!important}
+  .fc-list{gap:2px!important}
+  .fc-row{padding:2px 6px!important;font-size:10px!important}
+  .fc-sel,.fc-rub{min-height:22px!important;font-size:10px!important;padding:1px 4px!important;border:0!important;background:transparent!important}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -854,12 +870,19 @@ function pdf(html, filename, orientation) {
     return window.print();
   }
   const el = document.createElement('div');
-  el.style.cssText = 'padding:16px;background:#fff;color:#111;font-family:Arial,sans-serif';
+  el.style.cssText = 'padding:10px 12px;background:#fff;color:#111;font-family:Arial,sans-serif;font-size:11px;line-height:1.25';
   el.innerHTML = html;
   toast('Gerando PDF…');
-  html2pdf().from(el).set({ margin: .35, filename, image: { type: 'jpeg', quality: .98 }, html2canvas: { scale: 2, scrollY: 0 }, jsPDF: { unit: 'in', format: 'a4', orientation } }).save();
+  html2pdf().from(el).set({
+    margin: [.22, .25, .22, .25],
+    filename,
+    image: { type: 'jpeg', quality: .98 },
+    html2canvas: { scale: 2, scrollY: 0, useCORS: true, backgroundColor: '#ffffff' },
+    jsPDF: { unit: 'in', format: 'a4', orientation },
+    pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+  }).save();
 }
-const cellCss = 'border:1px solid #ccc;padding:7px;font-size:12px';
+const cellCss = 'border:1px solid #cbd5e1;padding:3px 6px;font-size:10.5px;line-height:1.2';
 
 /* ---------- Importação Inteligente e Modelos ---------- */
 function parseCsvLine(line, sep) {
@@ -1236,10 +1259,12 @@ $('#shareBtn').onclick = async () => {
 };
 $('#exportPdfBtn').onclick = () => {
   const c = active(), d = daily(), nt = dailyNotes();
-  pdf(`<h2 style="text-align:center">${esc(c.school||'')} — Lista de Presença (${esc(c.name)})</h2>
-    <p style="text-align:center;font-size:12px">Sala ${esc(c.room)} | ${esc(c.shift)} | ${esc(c.bimester)} | Data: ${br(dateVal())}</p>
-    <table style="width:100%;border-collapse:collapse;margin-top:12px"><tr><th style="${cellCss}">#</th><th style="${cellCss}">Aluno</th><th style="${cellCss}">Situação</th><th style="${cellCss}">Observação</th></tr>
-    ${[...c.students].sort(byName).map((s,i)=>`<tr><td style="${cellCss}">${i+1}</td><td style="${cellCss}">${esc(s.name)}</td><td style="${cellCss}">${ST[d[s.id]]||'—'}</td><td style="${cellCss}">${esc(nt[s.id]||'')}</td></tr>`).join('')}</table>`,
+  pdf(`<div style="border-bottom:2px solid #f5b800;padding-bottom:6px;margin-bottom:8px;text-align:center">
+      <h2 style="margin:0;font-size:16px">${esc(c.school||'Instituição de Ensino')} — Lista de Presença</h2>
+      <p style="margin:3px 0 0;font-size:11px"><b>Turma:</b> ${esc(c.name)} &nbsp;|&nbsp; <b>Sala:</b> ${esc(c.room||'—')} &nbsp;|&nbsp; <b>Turno:</b> ${esc(c.shift||'—')} &nbsp;|&nbsp; <b>Período:</b> ${esc(c.bimester||'—')} &nbsp;|&nbsp; <b>Data:</b> ${br(dateVal())}</p>
+    </div>
+    <table style="width:100%;border-collapse:collapse"><tr><th style="${cellCss};width:28px;text-align:center">#</th><th style="${cellCss};text-align:left">Aluno</th><th style="${cellCss};width:82px;text-align:center">Situação</th><th style="${cellCss};text-align:left">Observação</th></tr>
+    ${[...c.students].sort(byName).map((s,i)=>`<tr><td style="${cellCss};text-align:center">${i+1}</td><td style="${cellCss}">${esc(s.name)}</td><td style="${cellCss};text-align:center">${ST[d[s.id]]||'—'}</td><td style="${cellCss}">${esc(nt[s.id]||'')}</td></tr>`).join('')}</table>`,
     `presenca_${fileName(c.name)}_${dateVal()}.pdf`, 'portrait');
 };
 $('#exportCsvBtn').onclick = () => {
@@ -1400,9 +1425,36 @@ $('#fc-csv-btn').onclick = () => {
 };
 $('#fc-pdf-btn').onclick = () => {
   const total = fcDim(fc.year, fc.month);
-  let trs = '';
-  for (let d = 1; d <= total; d++) { const k = fcKey(fc.year, fc.month, d); trs += `<tr><td style="${cellCss}">${pad(d)}</td><td style="${cellCss}">${WD[new Date(fc.year, fc.month, d).getDay()]}</td><td style="${cellCss}">${FC_ST[fcGet(k, fc.year, fc.month, d)]}</td><td style="${cellCss}">${esc(fc.days[k]?.rubric||'')}</td></tr>`; }
-  pdf(`<h2 style="text-align:center">Cartão de Frequência — ${MONTHS[fc.month]} / ${fc.year}</h2><p style="font-size:12px;text-align:center">${esc(fc.userName)} | ${esc(fc.course)} | ${esc(fc.institution)}</p><table style="width:100%;border-collapse:collapse;margin-top:10px"><tr><th style="${cellCss}">Dia</th><th style="${cellCss}">Sem</th><th style="${cellCss}">Status</th><th style="${cellCss}">Rubrica</th></tr>${trs}</table>`, `cartao_${pad(fc.month+1)}_${fc.year}.pdf`, 'portrait');
+  const buildRows = (from, to) => {
+    let html = '';
+    for (let d = from; d <= to; d++) {
+      const k = fcKey(fc.year, fc.month, d);
+      html += `<tr><td style="${cellCss};text-align:center;font-weight:700">${pad(d)}</td><td style="${cellCss};text-align:center">${WD[new Date(fc.year, fc.month, d).getDay()]}</td><td style="${cellCss};text-align:center">${FC_ST[fcGet(k, fc.year, fc.month, d)]}</td><td style="${cellCss}">${esc(fc.days[k]?.rubric||'')}</td></tr>`;
+    }
+    return html;
+  };
+  const head = `<tr><th style="${cellCss};width:30px">Dia</th><th style="${cellCss};width:36px">Sem</th><th style="${cellCss};width:86px">Status</th><th style="${cellCss}">Rubrica</th></tr>`;
+  pdf(`<div style="border-bottom:2px solid #f5b800;padding-bottom:6px;margin-bottom:8px;text-align:center">
+      <h2 style="margin:0;font-size:16px">Cartão de Frequência Mensal — ${MONTHS[fc.month]} / ${fc.year}</h2>
+    </div>
+    <table style="width:100%;border-collapse:collapse;margin-bottom:8px;font-size:11px">
+      <tr>
+        <td style="${cellCss}"><b>Nome:</b> ${esc(fc.userName||'—')}</td>
+        <td style="${cellCss}"><b>Matrícula / ID:</b> ${esc(fc.nb||'—')}</td>
+      </tr>
+      <tr>
+        <td style="${cellCss}"><b>Curso / Atividade:</b> ${esc(fc.course||'—')}</td>
+        <td style="${cellCss}"><b>Instituição:</b> ${esc(fc.institution||'—')}</td>
+      </tr>
+      <tr>
+        <td colspan="2" style="${cellCss}"><b>Período:</b> ${esc(fc.period||'—')}</td>
+      </tr>
+    </table>
+    <div style="display:flex;gap:8px;align-items:flex-start">
+      <table style="flex:1;border-collapse:collapse">${head}${buildRows(1, 15)}</table>
+      <table style="flex:1;border-collapse:collapse">${head}${buildRows(16, total)}</table>
+    </div>`,
+    `cartao_${pad(fc.month+1)}_${fc.year}.pdf`, 'portrait');
 };
 
 /* ---------- Inicialização ---------- */
